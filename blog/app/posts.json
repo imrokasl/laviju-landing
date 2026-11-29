@@ -1,9 +1,17 @@
 {
   "posts": [
     {
+      "url": "/blog/advento-kalendorius/",
+      "title": "Advento sodas: šiemet Kalėdos neateis. Jos užaugs.",
+      "kind": "Savaitės tema",
+      "meta": "Žaidimai · 24 durelės · 8 žaidimai",
+      "image": "/blog/assets/advento-kalendorius/nykstukas.webp",
+      "tint": "sky"
+    },
+    {
       "url": "/blog/pyragu-diena/",
       "title": "Pyragų diena: mažos rankos – didelis pyragas",
-      "kind": "Savaitės tema",
+      "kind": "Straipsnis",
       "meta": "Kasdienybė · 1 receptas · 8 min",
       "image": "/blog/assets/pyragu-diena/pyragas-virsus.webp",
       "tint": "butter"
