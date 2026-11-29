@@ -1,0 +1,928 @@
+/* Varpelių melodija: five brass bells on a straw in a frosty window at the blue hour,
+   a wooden sill with a string of beads, the elf with his teaspoon.
+   Everything here lives inside .adv-game__root--varpeliai. */
+
+.adv-varpeliai {
+  --ink: #2B1D0C;
+  --spring: cubic-bezier(0.34, 1.45, 0.6, 1);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0E1E47;
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.adv-varpeliai svg {
+  display: block;
+}
+
+/* =============================================
+   Behind the glass and the window itself
+   ============================================= */
+.adv-varpeliai__sky,
+.adv-varpeliai__frame,
+.adv-varpeliai__straw,
+.adv-varpeliai__snow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.adv-varpeliai__sky { z-index: 0; }
+
+.adv-varpeliai__snow {
+  z-index: 1;
+  width: var(--w, 100%);
+  height: var(--h, 60%);
+}
+
+.adv-varpeliai__glass {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 100%;
+  height: var(--sill-y, 60%);
+  background:
+    linear-gradient(112deg, rgba(255, 255, 255, 0) 18%, rgba(255, 255, 255, 0.07) 26%, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, 0.045) 64%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(90% 42% at 50% 100%, rgba(255, 196, 120, 0.24), rgba(255, 196, 120, 0) 72%);
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+.adv-varpeliai.is-party .adv-varpeliai__glass {
+  background:
+    radial-gradient(70% 60% at 50% 40%, rgba(255, 222, 140, 0.16), rgba(255, 222, 140, 0) 70%),
+    radial-gradient(90% 42% at 50% 100%, rgba(255, 196, 120, 0.32), rgba(255, 196, 120, 0) 72%);
+}
+
+.adv-varpeliai__frame {
+  z-index: 3;
+  filter: drop-shadow(0 4px 6px rgba(8, 18, 48, 0.35));
+}
+
+.adv-varpeliai__straw {
+  z-index: 6;
+  overflow: visible;
+}
+
+/* the deep wooden sill, warm in the lamp light */
+.adv-varpeliai__sill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--y, 400px) - 3px);
+  bottom: 0;
+  z-index: 4;
+  background:
+    linear-gradient(180deg, rgba(36, 18, 2, 0.5) 0, rgba(36, 18, 2, 0) 16px),
+    radial-gradient(60% 80% at 22% 30%, rgba(255, 210, 130, 0.32), rgba(255, 210, 130, 0) 70%),
+    radial-gradient(60% 80% at 80% 20%, rgba(255, 220, 150, 0.2), rgba(255, 220, 150, 0) 70%),
+    repeating-linear-gradient(179deg, rgba(96, 52, 14, 0) 0 11px, rgba(96, 52, 14, 0.13) 11px 12.5px, rgba(96, 52, 14, 0) 12.5px 27px),
+    repeating-linear-gradient(181deg, rgba(255, 230, 190, 0) 0 17px, rgba(255, 230, 190, 0.1) 17px 18px, rgba(255, 230, 190, 0) 18px 41px),
+    linear-gradient(180deg, #CF9C62 0%, #BC8650 38%, #A06C3B 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 236, 200, 0.5);
+}
+
+.adv-varpeliai__glasses {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 5;
+  width: auto;
+  height: var(--h);
+  pointer-events: none;
+  filter: drop-shadow(0 5px 4px rgba(60, 32, 6, 0.35));
+}
+
+/* =============================================
+   The bells
+   ============================================= */
+.adv-varpeliai__bells {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.adv-varpeliai__bell {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+.adv-varpeliai__bell:focus-visible {
+  outline: none;
+}
+
+.adv-varpeliai__hang {
+  position: absolute;
+  left: var(--hx);
+  top: var(--hy);
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.adv-varpeliai__thread {
+  position: absolute;
+  left: calc(var(--tw) / -2);
+  top: 0;
+  width: var(--tw);
+  height: var(--len);
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7D1427, #D5485F 50%, #8A1A2E);
+}
+
+.adv-varpeliai__body {
+  position: absolute;
+  left: calc(var(--bw) / -2);
+  top: var(--bt);
+  width: var(--bw);
+  height: var(--bh);
+  transform-origin: 50% 7%;
+  will-change: transform;
+}
+
+.adv-varpeliai__art {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 8%;
+  filter: drop-shadow(0 9px 9px rgba(4, 10, 34, 0.5));
+}
+
+.adv-varpeliai__bellsvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.adv-varpeliai__clap {
+  transform-box: view-box;
+  transform-origin: 50px 40px;
+}
+
+.adv-varpeliai__halo,
+.adv-varpeliai__flash {
+  position: absolute;
+  left: calc(var(--bw) * -0.4);
+  top: calc(var(--bh) * 0.52 - var(--bw) * 0.9);
+  width: calc(var(--bw) * 1.8);
+  height: calc(var(--bw) * 1.8);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.adv-varpeliai__halo {
+  background: radial-gradient(circle, rgba(255, 244, 196, 0.95) 0, rgba(255, 226, 140, 0.6) 28%, rgba(255, 214, 120, 0.18) 48%, rgba(255, 214, 120, 0) 64%);
+  transition: opacity 0.4s ease;
+}
+
+.adv-varpeliai__flash {
+  background: radial-gradient(circle, rgba(255, 246, 210, 0.85) 0, rgba(255, 226, 140, 0.32) 30%, rgba(255, 226, 140, 0) 52%);
+  box-shadow: inset 0 0 0 2px rgba(255, 236, 170, 0.55), 0 0 18px rgba(255, 220, 130, 0.3);
+}
+
+.adv-varpeliai__bell.is-want .adv-varpeliai__halo {
+  opacity: 1;
+  animation: adv-varpeliai-halo 1.6s ease-in-out infinite;
+}
+
+.adv-varpeliai.is-bare .adv-varpeliai__bell.is-want:not(.is-show) .adv-varpeliai__halo {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes adv-varpeliai-halo {
+  0%, 100% { scale: 0.88; }
+  50% { scale: 1.06; }
+}
+
+/* the right bell hops up to show itself after two wrong tries */
+.adv-varpeliai__bell.is-show .adv-varpeliai__art {
+  animation: adv-varpeliai-hop 0.9s var(--spring) 2;
+}
+
+.adv-varpeliai__bell.is-show .adv-varpeliai__halo {
+  opacity: 1;
+}
+
+@keyframes adv-varpeliai-hop {
+  0%, 100% { translate: 0 0; }
+  30% { translate: 0 -16%; }
+  55% { translate: 0 2%; }
+  75% { translate: 0 -5%; }
+}
+
+.adv-varpeliai__bell:hover .adv-varpeliai__art {
+  filter: drop-shadow(0 9px 9px rgba(4, 10, 34, 0.5)) brightness(1.08);
+}
+
+/* a soft ring of focus around the bell itself */
+.adv-varpeliai__art::after {
+  content: '';
+  position: absolute;
+  inset: 3% -7% -5%;
+  border-radius: 48% 48% 36% 36%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.adv-varpeliai__bell:focus-visible .adv-varpeliai__art::after {
+  opacity: 1;
+  box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px var(--primary, #3565B0);
+}
+
+/* =============================================
+   The bead string on the sill
+   ============================================= */
+.adv-varpeliai__beads {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 6;
+  width: var(--w);
+  height: var(--h);
+  pointer-events: none;
+}
+
+.adv-varpeliai__string {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+
+.adv-varpeliai__beadrow {
+  position: absolute;
+  inset: 0;
+}
+
+.adv-varpeliai__minetag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 248, 232, 0.86);
+  box-shadow: 0 3px 6px -2px rgba(60, 30, 4, 0.35);
+  color: #6B4A00;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.adv-varpeliai__minetag::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--adv-red, #B3324A);
+  rotate: 45deg;
+}
+
+.adv-varpeliai__beads.is-mine .adv-varpeliai__minetag {
+  display: inline-flex;
+}
+
+.adv-varpeliai__bead {
+  position: absolute;
+  left: var(--bx);
+  top: var(--by);
+  width: var(--s);
+  height: var(--s);
+  rotate: var(--tilt, 0deg);
+}
+
+.adv-varpeliai__gem {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 33% 28%, rgba(255, 255, 255, 0.95) 0 9%, rgba(255, 255, 255, 0) 26%),
+    radial-gradient(circle at 50% 55%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.15) 70%),
+    var(--cl);
+  box-shadow:
+    inset 0 0 0 2px var(--c),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.12),
+    0 3px 4px -1px rgba(52, 26, 4, 0.4);
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.adv-varpeliai__bead.is-done .adv-varpeliai__gem {
+  background:
+    radial-gradient(circle at 33% 28%, #FFFFFF 0 9%, rgba(255, 255, 255, 0) 24%),
+    radial-gradient(circle at 50% 50%, var(--cl) 0, var(--c) 52%, var(--cd) 100%);
+  box-shadow:
+    inset 0 -3px 5px rgba(0, 0, 0, 0.22),
+    0 4px 5px -1px rgba(52, 26, 4, 0.45),
+    0 0 10px -2px var(--c);
+}
+
+.adv-varpeliai__pips {
+  position: absolute;
+  inset: 0;
+}
+
+.adv-varpeliai__pips i {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  width: 20%;
+  height: 20%;
+  border-radius: 50%;
+  background: var(--c);
+  translate: -50% -50%;
+  transition: background 0.3s ease;
+}
+
+.adv-varpeliai__bead.is-done .adv-varpeliai__pips i {
+  background: #FFFFFF;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.15);
+}
+
+/* without hints a bead waiting to be played is a plain pearl */
+.adv-varpeliai.is-bare .adv-varpeliai__bead:not(.is-done) .adv-varpeliai__gem {
+  background:
+    radial-gradient(circle at 33% 28%, #FFFFFF 0 10%, rgba(255, 255, 255, 0) 28%),
+    radial-gradient(circle at 50% 55%, #FBF6EC, #E2D6BF 80%);
+  box-shadow: inset 0 0 0 1.5px rgba(122, 96, 56, 0.45), 0 3px 4px -1px rgba(52, 26, 4, 0.35);
+}
+
+.adv-varpeliai.is-bare .adv-varpeliai__bead:not(.is-done) .adv-varpeliai__pips {
+  opacity: 0;
+}
+
+/* the next bead to play pulses under a golden ring */
+.adv-varpeliai__bead::after {
+  content: '';
+  position: absolute;
+  inset: -22%;
+  border: 2.5px solid #F9E29A;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(249, 226, 154, 0.8);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.adv-varpeliai__bead.is-next::after {
+  opacity: 1;
+  animation: adv-varpeliai-ring 1.2s ease-in-out infinite;
+}
+
+.adv-varpeliai__bead.is-next {
+  animation: adv-varpeliai-next 1.2s ease-in-out infinite;
+}
+
+@keyframes adv-varpeliai-ring {
+  0%, 100% { scale: 0.9; opacity: 0.6; }
+  50% { scale: 1.08; opacity: 1; }
+}
+
+@keyframes adv-varpeliai-next {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.16; }
+}
+
+/* a wrong bell: the bead shakes its head */
+.adv-varpeliai__bead.is-nope .adv-varpeliai__gem,
+.adv-varpeliai__bead.is-nope .adv-varpeliai__pips {
+  animation: adv-varpeliai-nope 0.55s ease;
+}
+
+@keyframes adv-varpeliai-nope {
+  15% { translate: -18% 0; }
+  35% { translate: 16% 0; }
+  55% { translate: -10% 0; }
+  75% { translate: 5% 0; }
+}
+
+/* the elf plays it: the bead lights up */
+.adv-varpeliai__bead.is-lit .adv-varpeliai__gem {
+  animation: adv-varpeliai-lit 0.6s ease-out;
+}
+
+@keyframes adv-varpeliai-lit {
+  0% { scale: 1; box-shadow: 0 0 0 0 rgba(255, 236, 170, 0); }
+  25% { scale: 1.34; box-shadow: 0 0 0 4px rgba(255, 240, 190, 0.85), 0 0 22px 6px rgba(255, 220, 120, 0.75); }
+  100% { scale: 1; }
+}
+
+/* =============================================
+   The elf and his bubble
+   ============================================= */
+.adv-varpeliai__elf {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 8;
+  width: var(--s);
+  height: var(--s);
+  transform-origin: 50% 90%;
+  filter: drop-shadow(0 8px 8px rgba(60, 30, 4, 0.4));
+  pointer-events: none;
+}
+
+.adv-varpeliai__elf.is-playing {
+  animation: adv-varpeliai-elf 0.62s ease-in-out infinite alternate;
+}
+
+@keyframes adv-varpeliai-elf {
+  from { rotate: -4deg; }
+  to { rotate: 4deg; translate: 0 -3px; }
+}
+
+.adv-varpeliai__say {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  width: var(--w);
+  height: var(--h);
+  pointer-events: none;
+}
+
+.adv-varpeliai__bubble {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  margin-left: 10px;
+  padding: 8px 15px 10px;
+  border-radius: 18px;
+  background: linear-gradient(175deg, #FFFDF8 0%, #F8F0E0 100%);
+  box-shadow: 0 10px 22px -10px rgba(50, 24, 2, 0.6), inset 0 0 0 1.5px rgba(214, 190, 146, 0.55);
+}
+
+.adv-varpeliai__bubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 3px;
+  background: #FCF7EE;
+  box-shadow: -1px 1px 0 0 rgba(214, 190, 146, 0.55);
+  rotate: 45deg;
+}
+
+.adv-varpeliai__bubble.is-new {
+  animation: adv-varpeliai-bubble 0.45s var(--spring);
+}
+
+@keyframes adv-varpeliai-bubble {
+  from { scale: 0.92; opacity: 0.4; }
+}
+
+.adv-varpeliai__who {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--adv-red, #B3324A);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.adv-varpeliai__steps {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.adv-varpeliai__steps[hidden] {
+  display: none;
+}
+
+.adv-varpeliai__steps i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #E7DAC2;
+  rotate: 45deg;
+  transition: background 0.3s ease;
+}
+
+.adv-varpeliai__steps i.is-done {
+  background: linear-gradient(135deg, #FBE9A9, #E2A93A);
+  box-shadow: 0 0 6px rgba(237, 190, 78, 0.8);
+}
+
+.adv-varpeliai__steps i.is-now {
+  background: #FFF6DA;
+  box-shadow: inset 0 0 0 2px #E2A93A;
+}
+
+.adv-varpeliai__line {
+  position: relative;
+  margin: 2px 0 0;
+  color: #2A1F12;
+  font: italic 600 clamp(15px, 0.55vw + 12px, 20px) / 1.25 var(--serif, Georgia, serif);
+  text-wrap: balance;
+}
+
+.adv-varpeliai.is-side .adv-varpeliai__bubble {
+  margin-left: 8px;
+  padding: 6px 11px 8px;
+  border-radius: 15px;
+}
+
+.adv-varpeliai.is-side .adv-varpeliai__line {
+  font-size: 14px;
+  line-height: 1.22;
+}
+
+/* =============================================
+   The controls
+   ============================================= */
+.adv-varpeliai__panel {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 9;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  align-content: center;
+  gap: 8px;
+  width: var(--w);
+  height: var(--h);
+}
+
+.adv-varpeliai__panel [hidden] {
+  display: none !important;
+}
+
+.adv-varpeliai__btn,
+.adv-varpeliai__panel .adv-go {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 16px;
+  font-family: inherit;
+  line-height: 1.1;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.adv-varpeliai__btn {
+  background: linear-gradient(180deg, #FFFCF4 0%, #F2E7D2 100%);
+  box-shadow: 0 2px 0 #CDB591, 0 9px 16px -8px rgba(30, 14, 2, 0.6), inset 0 1px 0 #FFFFFF;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 800;
+  transition: translate 0.25s var(--spring), box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.adv-varpeliai__btn:hover {
+  translate: 0 -2px;
+}
+
+.adv-varpeliai__btn:active,
+.adv-varpeliai__panel .adv-go:active {
+  translate: 0 2px;
+}
+
+.adv-varpeliai__btn:focus-visible,
+.adv-varpeliai__panel .adv-go:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--primary, #3565B0);
+}
+
+.adv-varpeliai__panel .adv-go {
+  border-radius: 16px;
+  font-size: 16px;
+}
+
+.adv-varpeliai__start {
+  grid-column: span 2;
+}
+
+.adv-varpeliai__start .adv-varpeliai__ico {
+  color: #7A5300;
+}
+
+.adv-varpeliai__start .adv-varpeliai__ico svg .is-x {
+  display: none;
+}
+
+.adv-varpeliai[data-phase='intro'] .adv-varpeliai__start {
+  animation: adv-varpeliai-call 2s ease-in-out 1s infinite;
+}
+
+.adv-varpeliai__start.is-nudge {
+  animation: adv-varpeliai-nudge 0.6s var(--spring) !important;
+}
+
+@keyframes adv-varpeliai-call {
+  0%, 100% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 0 0 0 0 rgba(249, 226, 154, 0.6); }
+  50% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 0 0 0 9px rgba(249, 226, 154, 0); scale: 1.03; }
+}
+
+@keyframes adv-varpeliai-nudge {
+  30% { scale: 1.1; rotate: -2deg; }
+  60% { scale: 0.98; rotate: 1.5deg; }
+}
+
+.adv-varpeliai__ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+}
+
+.adv-varpeliai__ico svg {
+  width: 100%;
+  height: 100%;
+}
+
+.adv-varpeliai__ico svg .is-x {
+  display: none;
+}
+
+.adv-varpeliai__lbl {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.adv-varpeliai__repeat .adv-varpeliai__ico { color: #2F66C9; }
+.adv-varpeliai__hints .adv-varpeliai__ico { color: #6A5A44; }
+.adv-varpeliai__sound .adv-varpeliai__ico { color: #B8862A; }
+.adv-varpeliai__rec .adv-varpeliai__ico { color: #C8354F; }
+.adv-varpeliai__listen .adv-varpeliai__ico { color: #2B8D5C; }
+.adv-varpeliai__clear .adv-varpeliai__ico { color: #8A6A44; }
+.adv-varpeliai__close .adv-varpeliai__ico { color: #6A5A44; }
+.adv-varpeliai__mine .adv-varpeliai__ico { color: #8A4FC8; }
+.adv-varpeliai__again .adv-varpeliai__ico { color: #7A5300; }
+
+.adv-varpeliai__btn.is-off .adv-varpeliai__lbl,
+.adv-varpeliai__btn.is-off .adv-varpeliai__ico {
+  opacity: 0.42;
+}
+
+.adv-varpeliai__btn.is-live {
+  background: linear-gradient(180deg, #FFF1F1 0%, #F7D9DC 100%);
+  box-shadow: 0 2px 0 #D49AA3, 0 9px 16px -8px rgba(30, 14, 2, 0.6), inset 0 1px 0 #FFFFFF;
+}
+
+.adv-varpeliai__btn.is-live .adv-varpeliai__ico {
+  animation: adv-varpeliai-blink 1s ease-in-out infinite;
+}
+
+@keyframes adv-varpeliai-blink {
+  50% { opacity: 0.35; }
+}
+
+/* the two switches show their state with a little knob and a crossed icon */
+.adv-varpeliai__knob {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 20px;
+  height: 11px;
+  border-radius: 999px;
+  background: #D6C7AA;
+  transition: background 0.25s ease;
+}
+
+.adv-varpeliai__knob::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: translate 0.25s var(--spring);
+}
+
+.adv-varpeliai__btn[aria-checked='true'] .adv-varpeliai__knob {
+  background: #2B8D5C;
+}
+
+.adv-varpeliai__btn[aria-checked='true'] .adv-varpeliai__knob::after {
+  translate: 9px 0;
+}
+
+.adv-varpeliai__sound[aria-checked='false'] .adv-varpeliai__ico svg .is-x,
+.adv-varpeliai__hints[aria-checked='true'] .adv-varpeliai__ico svg .is-x {
+  display: inline;
+}
+
+.adv-varpeliai__sound[aria-checked='false'] .adv-varpeliai__ico,
+.adv-varpeliai__hints[aria-checked='true'] .adv-varpeliai__ico {
+  color: #8C7B62;
+}
+
+.adv-varpeliai.is-small .adv-varpeliai__btn,
+.adv-varpeliai.is-small .adv-varpeliai__panel .adv-go {
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 6px;
+  font-size: 13.5px;
+}
+
+.adv-varpeliai.is-small .adv-varpeliai__panel .adv-go {
+  flex-direction: row;
+  gap: 7px;
+  font-size: 16px;
+}
+
+.adv-varpeliai.is-side .adv-varpeliai__btn,
+.adv-varpeliai.is-side .adv-varpeliai__panel .adv-go {
+  min-height: 48px;
+  font-size: 14px;
+}
+
+.adv-varpeliai.is-side .adv-varpeliai__panel {
+  gap: 7px;
+}
+
+/* =============================================
+   The spoon, sparks and gems
+   ============================================= */
+.adv-varpeliai__fx {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.adv-varpeliai__spoon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--sw, 20px);
+  height: var(--sh, 60px);
+  opacity: 0;
+  transform-origin: 50% 3%;
+  filter: drop-shadow(2px 6px 4px rgba(4, 10, 34, 0.45));
+  transition: opacity 0.3s ease;
+}
+
+.adv-varpeliai__spoon.is-on {
+  opacity: 1;
+}
+
+.adv-varpeliai__spoonsvg {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 3%;
+}
+
+.adv-varpeliai__spark {
+  position: absolute;
+  left: calc(var(--x) - var(--s) / 2);
+  top: calc(var(--y) - var(--s) / 2);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 2px;
+  background: var(--sc, #FFE7A0);
+  box-shadow: 0 0 6px rgba(255, 230, 150, 0.9);
+  rotate: 45deg;
+  animation: adv-varpeliai-spark 0.8s cubic-bezier(0.2, 0.7, 0.4, 1) both;
+}
+
+@keyframes adv-varpeliai-spark {
+  from { opacity: 1; translate: 0 0; scale: 0.4; }
+  to { opacity: 0; translate: var(--dx) var(--dy); scale: 1; }
+}
+
+.adv-varpeliai__glint {
+  position: absolute;
+  left: calc(var(--x) - var(--s) / 2);
+  top: calc(var(--y) - var(--s) / 2);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 24%;
+  background: linear-gradient(135deg, #FFF6D3 0%, var(--adv-gold, #EDBE4E) 55%, #C9922A 100%);
+  box-shadow: 0 0 10px rgba(237, 190, 78, 0.75);
+  opacity: 0;
+  rotate: 45deg;
+  animation: adv-varpeliai-gem 2.8s cubic-bezier(0.2, 0.6, 0.4, 1) var(--d, 0ms) both;
+}
+
+@keyframes adv-varpeliai-gem {
+  0% { opacity: 0; scale: 0.3; translate: 0 0; rotate: 45deg; }
+  18% { opacity: 1; scale: 1; }
+  70% { opacity: 0.9; }
+  100% { opacity: 0; scale: 0.7; translate: 0 calc(var(--rise, 80px) * -1); rotate: calc(45deg + var(--r, 30deg)); }
+}
+
+.adv-varpeliai__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =============================================
+   Calm motion: glows and fades, nothing swings, hops or shakes
+   ============================================= */
+.adv-varpeliai.is-calm .adv-varpeliai__bell.is-want .adv-varpeliai__halo {
+  animation: none;
+}
+
+.adv-varpeliai.is-calm .adv-varpeliai__bell.is-show .adv-varpeliai__art {
+  animation: none;
+}
+
+.adv-varpeliai.is-calm .adv-varpeliai__bell.is-show .adv-varpeliai__halo {
+  animation: adv-varpeliai-glow 0.9s ease-in-out 3;
+}
+
+@keyframes adv-varpeliai-glow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.adv-varpeliai.is-calm .adv-varpeliai__bead.is-next,
+.adv-varpeliai.is-calm .adv-varpeliai__bead.is-next::after,
+.adv-varpeliai.is-calm .adv-varpeliai__elf.is-playing,
+.adv-varpeliai.is-calm .adv-varpeliai__bubble.is-new,
+.adv-varpeliai.is-calm .adv-varpeliai__start {
+  animation: none !important;
+}
+
+.adv-varpeliai.is-calm .adv-varpeliai__bead.is-nope .adv-varpeliai__gem,
+.adv-varpeliai.is-calm .adv-varpeliai__bead.is-nope .adv-varpeliai__pips {
+  animation: adv-varpeliai-dim 0.6s ease;
+}
+
+@keyframes adv-varpeliai-dim {
+  40% { opacity: 0.35; }
+}
+
+.adv-varpeliai.is-calm .adv-varpeliai__bead.is-lit .adv-varpeliai__gem {
+  animation: adv-varpeliai-litcalm 0.6s ease-out;
+}
+
+@keyframes adv-varpeliai-litcalm {
+  25% { box-shadow: 0 0 0 4px rgba(255, 240, 190, 0.85), 0 0 22px 6px rgba(255, 220, 120, 0.75); }
+}
+
+.adv-varpeliai.is-calm .adv-varpeliai__spark {
+  animation-name: adv-varpeliai-twinkle;
+}
+
+.adv-varpeliai.is-calm .adv-varpeliai__glint {
+  animation-name: adv-varpeliai-twinkle;
+}
+
+@keyframes adv-varpeliai-twinkle {
+  0%, 100% { opacity: 0; }
+  40% { opacity: 1; }
+}
+
+.adv-varpeliai.is-calm .adv-varpeliai__btn {
+  transition: opacity 0.2s ease;
+}
+
+.adv-varpeliai.is-calm .adv-varpeliai__btn:hover,
+.adv-varpeliai.is-calm .adv-varpeliai__btn:active {
+  translate: none;
+}

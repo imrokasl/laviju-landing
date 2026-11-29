@@ -1,0 +1,793 @@
+/* Rogučių kalnas: a sledging ride at the blue hour.
+   Everything here lives inside .adv-game__root--rogutes. The scene itself is one
+   canvas; the HUD, the start, the pause and the end are DOM over it. */
+
+.adv-rogutes {
+  --ink: #1E2A3A;
+  --blue-ink: #2D4C8C;
+  --spring: cubic-bezier(0.34, 1.45, 0.6, 1);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background: #0E1E47;
+  color: var(--adv-on-night, #F4F7FC);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.adv-rogutes__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* the night closes in softly at the edges */
+.adv-rogutes::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(130% 105% at 50% 38%, rgba(5, 12, 38, 0) 56%, rgba(5, 12, 38, 0.4) 100%);
+  pointer-events: none;
+}
+
+/* the whole scene is the jump button */
+.adv-rogutes__scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.adv-rogutes__scene:disabled {
+  cursor: default;
+}
+
+.adv-rogutes__scene:focus {
+  outline: none;
+}
+
+.adv-rogutes__scene:focus-visible {
+  box-shadow: inset 0 0 0 3px rgba(249, 226, 154, 0.75);
+}
+
+/* =============================================
+   The HUD: the elf, the way down, the stars, pause
+   ============================================= */
+.adv-rogutes__hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  padding: 8px 10px 0 8px;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.adv-rogutes__face {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  filter: drop-shadow(0 4px 8px rgba(3, 9, 30, 0.45));
+}
+
+.adv-rogutes__face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.adv-rogutes__way {
+  position: relative;
+  flex: 1;
+  min-width: 70px;
+  max-width: 560px;
+  height: 30px;
+  margin: 0 auto;
+}
+
+.adv-rogutes__road {
+  position: absolute;
+  left: 14px;
+  right: 16px;
+  top: 19px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(199, 213, 240, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(199, 213, 240, 0.14);
+}
+
+.adv-rogutes__done {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #F9E29A, #EDBE4E);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.adv-rogutes__mini {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 19px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+  will-change: transform;
+}
+
+.adv-rogutes__home {
+  position: absolute;
+  right: 0;
+  top: 2px;
+  width: 26px;
+  height: 24px;
+  filter: drop-shadow(0 0 6px rgba(249, 210, 120, 0.55));
+}
+
+.adv-rogutes__mini svg,
+.adv-rogutes__home svg,
+.adv-rogutes__staricon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.adv-rogutes__count {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  height: 42px;
+  margin: 0;
+  padding: 0 15px 0 8px;
+  border-radius: 999px;
+  background: rgba(8, 18, 48, 0.58);
+  box-shadow: inset 0 0 0 1.5px rgba(249, 226, 154, 0.38), 0 6px 16px rgba(3, 9, 30, 0.35);
+  color: #FFFFFF;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.3s ease;
+}
+
+.adv-rogutes__staricon {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 6px rgba(249, 226, 154, 0.6));
+}
+
+.adv-rogutes__n {
+  display: inline-block;
+  min-width: 1.25em;
+  text-align: center;
+}
+
+.adv-rogutes__pause {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(8, 18, 48, 0.58);
+  box-shadow: inset 0 0 0 1.5px rgba(199, 213, 240, 0.32), 0 6px 16px rgba(3, 9, 30, 0.35);
+  color: #F4F7FC;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.25s var(--spring), background-color 0.2s ease, opacity 0.3s ease;
+}
+
+.adv-rogutes__pause:hover {
+  background: rgba(25, 52, 111, 0.8);
+  transform: scale(1.06);
+}
+
+.adv-rogutes__pause:active {
+  transform: scale(0.94);
+}
+
+.adv-rogutes__pause:focus-visible {
+  outline: 3px solid var(--adv-gold-light, #F9E29A);
+  outline-offset: 2px;
+}
+
+.adv-rogutes__pause svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* what shows when */
+.adv-rogutes.is-start .adv-rogutes__count,
+.adv-rogutes.is-start .adv-rogutes__pause,
+.adv-rogutes.is-arrived .adv-rogutes__pause {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.adv-rogutes.is-ended .adv-rogutes__hud {
+  opacity: 0;
+}
+
+.adv-rogutes.is-ended .adv-rogutes__pause {
+  visibility: hidden;
+}
+
+/* =============================================
+   The elf's speech bubble
+   ============================================= */
+.adv-rogutes__bubble {
+  position: absolute;
+  top: 66px;
+  left: 12px;
+  z-index: 4;
+  max-width: min(440px, calc(100% - 24px));
+  margin: 0;
+  padding: 7px 15px 8px;
+  border-radius: 6px 18px 18px 18px;
+  background: rgba(244, 247, 252, 0.97);
+  box-shadow: 0 10px 24px rgba(3, 9, 30, 0.38);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(-4px);
+  transform-origin: 18px 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.adv-rogutes__bubble::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: -7px;
+  border: 7px solid transparent;
+  border-top: 0;
+  border-bottom-color: rgba(244, 247, 252, 0.97);
+}
+
+.adv-rogutes__bubble.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.adv-rogutes__who {
+  display: block;
+  color: var(--adv-red, #B3324A);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.adv-rogutes__line {
+  display: block;
+  font: italic 600 17px/1.28 var(--serif, Georgia, serif);
+  text-wrap: pretty;
+}
+
+.adv-rogutes.is-ended .adv-rogutes__bubble {
+  opacity: 0;
+}
+
+/* =============================================
+   The tap hint: a hand over the scene
+   ============================================= */
+.adv-rogutes__hint {
+  position: absolute;
+  left: var(--hx, 50%);
+  top: var(--hy, 50%);
+  z-index: 3;
+  width: var(--hs, 64px);
+  height: calc(var(--hs, 64px) * 1.25);
+  margin-top: calc(var(--hs, 64px) * -0.1875);
+  margin-left: calc(var(--hs, 64px) * -0.375);
+  filter: drop-shadow(0 6px 10px rgba(3, 9, 30, 0.5));
+  pointer-events: none;
+  animation: adv-rogutes-pop 0.5s var(--spring) both;
+}
+
+.adv-rogutes__hint[hidden] {
+  display: none;
+}
+
+.adv-rogutes__hint svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.adv-rogutes__handg {
+  transform-origin: 30px 15px;
+  animation: adv-rogutes-tap 1.15s ease-in-out infinite;
+}
+
+.adv-rogutes__ring {
+  fill: rgba(249, 226, 154, 0.22);
+  stroke: #F9E29A;
+  stroke-width: 3;
+  opacity: 0;
+  transform-origin: 30px 15px;
+  animation: adv-rogutes-ring 1.15s ease-out infinite;
+}
+
+.adv-rogutes__ring--b {
+  animation-delay: 0.2s;
+}
+
+@keyframes adv-rogutes-tap {
+  0%, 100% { transform: translate(7px, 12px) rotate(4deg); }
+  38% { transform: translate(0, 0) scale(0.93); }
+  52% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes adv-rogutes-ring {
+  0%, 34% { opacity: 0; transform: scale(0.3); }
+  44% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.7); }
+}
+
+@keyframes adv-rogutes-pop {
+  from { opacity: 0; scale: 0.5; }
+}
+
+/* =============================================
+   The start: two toys to ride
+   ============================================= */
+.adv-rogutes__start {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  /* --rog-left (set by the game) keeps the cards clear of the rider on the hill */
+  padding: 104px 16px 16px var(--rog-left, 16px);
+  pointer-events: none;
+}
+
+.adv-rogutes__start[hidden] {
+  display: none;
+}
+
+.adv-rogutes__picks {
+  display: flex;
+  gap: clamp(12px, 3cqw, 26px);
+  pointer-events: auto;
+}
+
+.adv-rogutes__pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: clamp(118px, min(40cqw, 42cqh, calc((100cqw - var(--rog-left, 16px) - 42px) / 2)), 212px);
+  padding: 10px 10px 13px;
+  border: 0;
+  border-radius: 28px;
+  background:
+    radial-gradient(90% 70% at 50% 30%, #FFFFFF 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(170deg, #FFFFFF 0%, #E9F0FB 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.8),
+    inset 0 -10px 18px -10px rgba(95, 135, 191, 0.35),
+    0 18px 36px -12px rgba(3, 9, 30, 0.65);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.35s var(--spring), box-shadow 0.3s ease;
+  animation: adv-rogutes-invite 2.6s ease-in-out infinite;
+}
+
+.adv-rogutes__pick + .adv-rogutes__pick {
+  animation-delay: 1.3s;
+}
+
+.adv-rogutes__pick:hover {
+  transform: translateY(-5px) rotate(-1.5deg);
+}
+
+.adv-rogutes__pick + .adv-rogutes__pick:hover {
+  transform: translateY(-5px) rotate(1.5deg);
+}
+
+.adv-rogutes__pick:active {
+  transform: scale(0.95);
+}
+
+.adv-rogutes__pick:focus-visible {
+  outline: 3px solid var(--adv-gold-light, #F9E29A);
+  outline-offset: 4px;
+}
+
+.adv-rogutes__pickart {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.adv-rogutes__pickname {
+  font-size: clamp(16px, 1.2cqw + 11px, 19px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+@keyframes adv-rogutes-invite {
+  0%, 100% {
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 255, 255, 0.8),
+      inset 0 -10px 18px -10px rgba(95, 135, 191, 0.35),
+      0 18px 36px -12px rgba(3, 9, 30, 0.65),
+      0 0 0 0 rgba(249, 226, 154, 0);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 255, 255, 0.8),
+      inset 0 -10px 18px -10px rgba(95, 135, 191, 0.35),
+      0 18px 36px -12px rgba(3, 9, 30, 0.65),
+      0 0 0 7px rgba(249, 226, 154, 0.42);
+  }
+}
+
+/* =============================================
+   Cards: pause and the end
+   ============================================= */
+.adv-rogutes__paused {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(8, 18, 48, 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.adv-rogutes__paused[hidden],
+.adv-rogutes__end[hidden] {
+  display: none;
+}
+
+.adv-rogutes__card {
+  width: min(420px, 100%);
+  padding: 20px 22px;
+  border-radius: 26px;
+  background: linear-gradient(170deg, #FFFFFF 0%, #F4F8FE 100%);
+  box-shadow: inset 0 0 0 1.5px #E1EAF7, 0 28px 60px -20px rgba(3, 9, 30, 0.75);
+  color: var(--ink);
+  text-align: center;
+}
+
+.adv-rogutes__card--pause {
+  animation: adv-rogutes-rise 0.45s var(--spring) both;
+}
+
+@keyframes adv-rogutes-rise {
+  from { opacity: 0; transform: translateY(14px) scale(0.95); }
+}
+
+.adv-rogutes__cardsay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--blue-ink);
+  font: italic 600 clamp(16px, 0.6vw + 12px, 19px) / 1.3 var(--serif, Georgia, serif);
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.adv-rogutes__cardelf {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(36, 75, 135, 0.3));
+}
+
+.adv-rogutes__btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.adv-rogutes__btns .adv-go {
+  min-height: 48px;
+  padding: 0 26px;
+}
+
+.adv-rogutes__btns .adv-go:focus-visible {
+  outline-color: var(--primary, #3565B0);
+}
+
+.adv-rogutes__ghost {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid #C9D8EF;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, translate 0.25s var(--spring);
+}
+
+.adv-rogutes__ghost:hover {
+  border-color: #8EA9D6;
+  translate: 0 -2px;
+}
+
+.adv-rogutes__ghost:focus-visible {
+  outline: 3px solid var(--primary, #3565B0);
+  outline-offset: 3px;
+}
+
+/* the end: the card stands beside the lit house */
+.adv-rogutes__end {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 64px clamp(16px, 5cqw, 64px) 20px;
+  pointer-events: none;
+}
+
+.adv-rogutes__card--end {
+  position: relative;
+  /* the game sets --rog-card so that the house keeps its place beside the card */
+  width: min(var(--rog-card, 400px), 100%);
+  padding-top: 44px;
+  opacity: 0;
+  transform: translateY(18px) scale(0.94);
+  transition: opacity 0.45s ease, transform 0.7s var(--spring);
+  pointer-events: auto;
+}
+
+.adv-rogutes__end.is-on .adv-rogutes__card--end {
+  opacity: 1;
+  transform: none;
+}
+
+.adv-rogutes__endstar {
+  position: absolute;
+  left: 50%;
+  top: -50px;
+  width: 96px;
+  height: 96px;
+  margin-left: -48px;
+  filter: drop-shadow(0 0 14px rgba(249, 226, 154, 0.75));
+  animation: adv-rogutes-twirl 9s linear infinite;
+}
+
+@keyframes adv-rogutes-twirl {
+  to { rotate: 360deg; }
+}
+
+.adv-rogutes__endtitle {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(22px, 1.6cqw + 12px, 30px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.adv-rogutes__record {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0 12px;
+}
+
+.adv-rogutes__best,
+.adv-rogutes__new {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.adv-rogutes__best {
+  background: linear-gradient(135deg, #FBE9A9, var(--adv-gold, #EDBE4E));
+  color: #3D2A00;
+}
+
+.adv-rogutes__new {
+  background: var(--adv-red, #B3324A);
+  color: #FFFFFF;
+}
+
+.adv-rogutes__new[hidden] {
+  display: none;
+}
+
+/* a quick fade between rides */
+.adv-rogutes__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: #0B1A44;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.adv-rogutes.is-veiled .adv-rogutes__veil {
+  opacity: 1;
+}
+
+.adv-rogutes__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =============================================
+   Shapes of the box
+   ============================================= */
+
+/* an upright phone: the sky gets the height; the toys wait on the snow below */
+.adv-rogutes.is-tall .adv-rogutes__start {
+  align-items: end;
+  padding: 0 16px max(24px, 5cqh);
+}
+
+.adv-rogutes.is-tall .adv-rogutes__pick {
+  width: clamp(118px, min(40cqw, 42cqh), 212px);
+}
+
+.adv-rogutes.is-tall .adv-rogutes__end {
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: max(78px, 12cqh);
+}
+
+.adv-rogutes.is-tall .adv-rogutes__line {
+  font-size: 16px;
+}
+
+/* a phone on its side: everything a little smaller */
+.adv-rogutes.is-low .adv-rogutes__hud {
+  height: 56px;
+  padding-top: 6px;
+}
+
+.adv-rogutes.is-low .adv-rogutes__face {
+  width: 46px;
+  height: 46px;
+}
+
+.adv-rogutes.is-low .adv-rogutes__count {
+  height: 38px;
+  font-size: 17px;
+}
+
+.adv-rogutes.is-low .adv-rogutes__staricon {
+  width: 26px;
+  height: 26px;
+}
+
+.adv-rogutes.is-low .adv-rogutes__bubble {
+  top: 58px;
+  max-width: min(400px, calc(100% - 24px));
+  padding: 5px 13px 6px;
+}
+
+.adv-rogutes.is-low .adv-rogutes__line {
+  font-size: 15px;
+}
+
+.adv-rogutes.is-low .adv-rogutes__start {
+  padding-top: 64px;
+  padding-bottom: 10px;
+}
+
+.adv-rogutes.is-low .adv-rogutes__end {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.adv-rogutes.is-low .adv-rogutes__card--end {
+  padding: 14px 18px;
+}
+
+.adv-rogutes.is-low .adv-rogutes__endstar {
+  display: none;
+}
+
+.adv-rogutes.is-low .adv-rogutes__endtitle {
+  font-size: 21px;
+}
+
+.adv-rogutes.is-low .adv-rogutes__record {
+  margin: 7px 0 8px;
+}
+
+.adv-rogutes.is-low .adv-rogutes__cardelf {
+  width: 44px;
+  height: 44px;
+}
+
+.adv-rogutes.is-low .adv-rogutes__btns {
+  margin-top: 10px;
+}
+
+/* =============================================
+   Calm motion: nothing taps, bounces or twirls
+   ============================================= */
+.adv-rogutes.is-calm .adv-rogutes__pick,
+.adv-rogutes.is-calm .adv-rogutes__handg,
+.adv-rogutes.is-calm .adv-rogutes__endstar,
+.adv-rogutes.is-calm .adv-rogutes__hint,
+.adv-rogutes.is-calm .adv-rogutes__card--pause {
+  animation: none;
+}
+
+.adv-rogutes.is-calm .adv-rogutes__pick:hover,
+.adv-rogutes.is-calm .adv-rogutes__pick:active,
+.adv-rogutes.is-calm .adv-rogutes__pause:hover,
+.adv-rogutes.is-calm .adv-rogutes__pause:active {
+  transform: none;
+}
+
+.adv-rogutes.is-calm .adv-rogutes__ring {
+  animation-name: adv-rogutes-glow;
+}
+
+@keyframes adv-rogutes-glow {
+  0%, 100% { opacity: 0.15; transform: scale(1.2); }
+  50% { opacity: 0.9; transform: scale(1.2); }
+}
+
+.adv-rogutes.is-calm .adv-rogutes__card--end {
+  transform: none;
+  transition: opacity 0.5s ease;
+}
+
+.adv-rogutes.is-calm .adv-rogutes__bubble {
+  transform: none;
+}

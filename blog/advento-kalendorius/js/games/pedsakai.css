@@ -1,0 +1,1202 @@
+/* Pėdsakai sniege: a farmyard after fresh snow, seen from above at the blue hour.
+   Everything here lives inside .adv-game__root--pedsakai. */
+
+.adv-pedsakai {
+  --ink: #1E2A3A;
+  --blue-ink: #2D4C8C;
+  --spring: cubic-bezier(0.34, 1.5, 0.6, 1);
+  --soft: cubic-bezier(0.3, 0.7, 0.4, 1);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 60% at 18% 0%, rgba(124, 154, 214, 0.32), rgba(124, 154, 214, 0) 70%),
+    radial-gradient(70% 50% at 100% 100%, rgba(52, 88, 159, 0.5), rgba(52, 88, 159, 0) 70%),
+    linear-gradient(170deg, #19346F 0%, #0E1E47 58%, #0B1838 100%);
+  color: var(--adv-on-night, #F4F7FC);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* a few stars over the night around the yard */
+.adv-pedsakai__sky {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 1px, rgba(255, 255, 255, 0) 1.6px),
+    radial-gradient(circle, rgba(249, 226, 154, 0.75) 0 0.9px, rgba(249, 226, 154, 0) 1.5px),
+    radial-gradient(circle, rgba(199, 213, 240, 0.6) 0 0.8px, rgba(199, 213, 240, 0) 1.3px);
+  background-size: 97px 83px, 151px 127px, 61px 71px;
+  background-position: 11px 7px, 63px 41px, 29px 53px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* =============================================
+   The yard: a page of a picture book
+   ============================================= */
+.adv-pedsakai__yard {
+  position: absolute;
+  left: var(--yx, 0);
+  top: var(--yy, 0);
+  z-index: 1;
+  width: var(--yw, 100%);
+  height: var(--yh, 100%);
+  overflow: hidden;
+  border-radius: 20px;
+  background: #E8EFF9;
+  box-shadow:
+    0 0 0 3px rgba(244, 247, 252, 0.92),
+    0 0 0 5px rgba(124, 154, 214, 0.35),
+    0 26px 50px -18px rgba(0, 0, 0, 0.65);
+  isolation: isolate;
+}
+
+.adv-pedsakai__yard.is-fresh {
+  animation: adv-pedsakai-page 0.6s var(--soft) both;
+}
+
+@keyframes adv-pedsakai-page {
+  from { opacity: 0.2; scale: 0.985; }
+}
+
+.adv-pedsakai__ground,
+.adv-pedsakai__glow,
+.adv-pedsakai__flakes {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.adv-pedsakai__glow {
+  z-index: 1;
+}
+
+.adv-pedsakai__flakes {
+  z-index: 20;
+}
+
+.adv-pedsakai__places,
+.adv-pedsakai__fx {
+  position: absolute;
+  inset: 0;
+}
+
+.adv-pedsakai__places {
+  z-index: 3;
+}
+
+.adv-pedsakai__fx {
+  z-index: 4000;
+  pointer-events: none;
+}
+
+/* the bird feeder in the middle, where every trail begins */
+.adv-pedsakai__feeder {
+  position: absolute;
+  left: calc(var(--cx) - var(--p) * 0.4);
+  top: calc(var(--cy) - var(--p) * 0.7);
+  z-index: 2;
+  width: calc(var(--p) * 0.8);
+  aspect-ratio: 100 / 110;
+  pointer-events: none;
+}
+
+.adv-pedsakai__feedsvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.adv-pedsakai__bird {
+  transform-box: fill-box;
+  transform-origin: 70% 100%;
+  animation: adv-pedsakai-peck 4.2s ease-in-out infinite;
+}
+
+@keyframes adv-pedsakai-peck {
+  0%, 62%, 100% { rotate: 0deg; }
+  68% { rotate: -16deg; }
+  74% { rotate: 0deg; }
+  80% { rotate: -14deg; }
+  86% { rotate: 0deg; }
+}
+
+/* =============================================
+   The hiding places
+   ============================================= */
+.adv-pedsakai__place {
+  position: absolute;
+  left: calc(var(--x) - var(--p) / 2);
+  top: calc(var(--y) - var(--p) / 2);
+  width: var(--p);
+  height: var(--p);
+  padding: 0;
+  border: 0;
+  border-radius: 22%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: translate 0.25s var(--spring), scale 0.18s ease;
+}
+
+.adv-pedsakai__place[hidden] {
+  display: none;
+}
+
+.adv-pedsakai__place:focus-visible {
+  outline: 3px solid var(--primary, #3565B0);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.7);
+}
+
+.adv-pedsakai__place:hover {
+  translate: 0 -3px;
+}
+
+.adv-pedsakai__place:active {
+  scale: 0.94;
+}
+
+.adv-pedsakai__obj {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 90%;
+}
+
+.adv-pedsakai__cap,
+.adv-pedsakai__lid {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* the animal waits behind its place and peeks out over it */
+.adv-pedsakai__peek {
+  position: absolute;
+  left: 50%;
+  bottom: 40%;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: calc(var(--p) * 1.25);
+  height: calc(var(--p) * 1.12);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.adv-pedsakai__ani {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  opacity: 0;
+  transform: translateY(58%) scale(0.45);
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 5px 4px rgba(20, 40, 90, 0.3));
+  transition: transform 0.65s var(--spring), opacity 0.25s ease;
+}
+
+.adv-pedsakai__ani--elf {
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.adv-pedsakai__place.is-open .adv-pedsakai__ani {
+  opacity: 1;
+  transform: none;
+}
+
+.adv-pedsakai__place.is-right .adv-pedsakai__ani {
+  animation: adv-pedsakai-joy 1.1s var(--soft) both;
+}
+
+@keyframes adv-pedsakai-joy {
+  0% { transform: translateY(58%) scale(0.45); }
+  38% { transform: translateY(-16%) scale(1.04, 0.98); }
+  52% { transform: translateY(0) scale(1.08, 0.92); }
+  66% { transform: translateY(-9%) scale(0.97, 1.03); }
+  80% { transform: translateY(0) scale(1.03, 0.97); }
+  100% { transform: none; }
+}
+
+.adv-pedsakai__place.is-wave .adv-pedsakai__ani {
+  animation: adv-pedsakai-wave 1.3s var(--soft) both;
+}
+
+@keyframes adv-pedsakai-wave {
+  0% { transform: translateY(58%) scale(0.45); }
+  35% { transform: translateY(-4%) scale(1.02); }
+  50% { transform: rotate(-7deg); }
+  65% { transform: rotate(6deg); }
+  80% { transform: rotate(-3deg); }
+  100% { transform: none; }
+}
+
+.adv-pedsakai__place.is-open .adv-pedsakai__cap {
+  animation: adv-pedsakai-shake 0.7s var(--soft);
+}
+
+@keyframes adv-pedsakai-shake {
+  25% { transform: translateY(-9%) rotate(-3deg); }
+  55% { transform: translateY(2%) rotate(1.5deg); }
+}
+
+.adv-pedsakai__place.is-open .adv-pedsakai__lid {
+  transform: translate(-16px, -12px) rotate(-28deg);
+  transition: transform 0.55s var(--spring);
+}
+
+.adv-pedsakai__place.is-wobble .adv-pedsakai__obj {
+  animation: adv-pedsakai-wobble 0.6s ease;
+}
+
+@keyframes adv-pedsakai-wobble {
+  20% { rotate: -6deg; }
+  45% { rotate: 5deg; }
+  70% { rotate: -2.5deg; }
+}
+
+.adv-pedsakai__place.is-bump {
+  animation: adv-pedsakai-bump 0.4s var(--spring);
+}
+
+@keyframes adv-pedsakai-bump {
+  40% { scale: 1.07; }
+}
+
+.adv-pedsakai__place.is-arriving {
+  animation: adv-pedsakai-arrive 0.7s var(--spring) both;
+}
+
+@keyframes adv-pedsakai-arrive {
+  from { opacity: 0; scale: 0.3; translate: 0 12px; }
+}
+
+/* the right place glows gold under the snow */
+.adv-pedsakai__place.is-right::before {
+  content: '';
+  position: absolute;
+  left: -18%;
+  top: 10%;
+  width: 136%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 110, 0.7), rgba(255, 214, 110, 0));
+  animation: adv-pedsakai-glow 1.4s ease-out both;
+}
+
+@keyframes adv-pedsakai-glow {
+  from { opacity: 0; scale: 0.5; }
+}
+
+.adv-pedsakai__tag {
+  position: absolute;
+  left: 50%;
+  bottom: -4%;
+  z-index: 3;
+  padding: 3px 9px 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 3px 8px -2px rgba(20, 40, 90, 0.35), inset 0 0 0 1.5px rgba(124, 154, 214, 0.35);
+  color: var(--blue-ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% 30%;
+  transition: opacity 0.3s ease 0.35s, translate 0.45s var(--spring) 0.35s;
+  pointer-events: none;
+}
+
+.adv-pedsakai__place.is-open .adv-pedsakai__tag {
+  opacity: 1;
+  translate: -50% 50%;
+}
+
+.adv-pedsakai__place.is-right .adv-pedsakai__tag {
+  background: linear-gradient(135deg, #FFF6D3, var(--adv-gold, #EDBE4E));
+  box-shadow: 0 3px 10px -2px rgba(150, 100, 0, 0.45);
+  color: #3D2A00;
+}
+
+/* =============================================
+   Snow puffs, sparkles, the start of the first trail
+   ============================================= */
+.adv-pedsakai__puff,
+.adv-pedsakai__spark {
+  position: absolute;
+  left: calc(var(--x) - var(--s) / 2);
+  top: calc(var(--y) - var(--s) / 2);
+  width: var(--s);
+  height: var(--s);
+  opacity: 0;
+}
+
+.adv-pedsakai__puff {
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(52, 88, 159, 0.3);
+  animation: adv-pedsakai-fly 0.8s ease-out var(--d, 0ms) both;
+}
+
+.adv-pedsakai__spark {
+  border-radius: 24%;
+  background: linear-gradient(135deg, #FFF6D3 0%, var(--adv-gold, #EDBE4E) 55%, #C9922A 100%);
+  box-shadow: 0 0 10px rgba(237, 190, 78, 0.8);
+  rotate: 45deg;
+  animation: adv-pedsakai-fly 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) var(--d, 0ms) both;
+}
+
+@keyframes adv-pedsakai-fly {
+  0% { opacity: 0; scale: 0.3; translate: 0 0; }
+  20% { opacity: 1; scale: 1.1; }
+  100% { opacity: 0; scale: 0.5; translate: var(--dx) var(--dy); }
+}
+
+.adv-pedsakai__ring,
+.adv-pedsakai__begin {
+  position: absolute;
+  left: calc(var(--x) - var(--s) / 2);
+  top: calc(var(--y) - var(--s) / 2);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+}
+
+.adv-pedsakai__ring {
+  background: radial-gradient(closest-side, rgba(255, 214, 110, 0.6), rgba(255, 214, 110, 0));
+  animation: adv-pedsakai-fade 1.5s ease both;
+}
+
+@keyframes adv-pedsakai-fade {
+  0%, 100% { opacity: 0; }
+  30% { opacity: 1; }
+}
+
+.adv-pedsakai__begin {
+  border: 3px solid var(--adv-gold, #EDBE4E);
+  box-shadow: 0 0 12px rgba(237, 190, 78, 0.7), inset 0 0 10px rgba(237, 190, 78, 0.5);
+  animation: adv-pedsakai-begin 1.3s ease-out 4 both;
+}
+
+@keyframes adv-pedsakai-begin {
+  0% { opacity: 0; scale: 0.4; }
+  35% { opacity: 1; }
+  100% { opacity: 0; scale: 1.3; }
+}
+
+/* =============================================
+   The panel: the elf, his bubble, the print card
+   ============================================= */
+.adv-pedsakai__panel {
+  position: absolute;
+  left: var(--px, 0);
+  top: var(--py, 0);
+  z-index: 30;
+  display: grid;
+  gap: 10px;
+  width: var(--pw, 300px);
+  height: var(--ph, 100%);
+  min-height: 0;
+}
+
+.adv-pedsakai.is-side .adv-pedsakai__panel {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "talk" "card" "meta";
+}
+
+.adv-pedsakai.is-top .adv-pedsakai__panel {
+  grid-template-columns: clamp(92px, 27vw, 128px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas: "card talk" "card meta";
+  gap: 8px 10px;
+}
+
+.adv-pedsakai__talk {
+  grid-area: talk;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  min-height: 0;
+}
+
+.adv-pedsakai.is-top .adv-pedsakai__talk {
+  align-items: stretch;
+}
+
+.adv-pedsakai__elfwrap {
+  position: relative;
+  flex: none;
+  align-self: flex-end;
+  width: 86px;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.adv-pedsakai__elfwrap::before {
+  content: '';
+  position: absolute;
+  inset: 12% 8% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(249, 226, 154, 0.45), rgba(249, 226, 154, 0));
+}
+
+.adv-pedsakai__elf {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 100%;
+  animation: adv-pedsakai-sway 3.6s ease-in-out infinite;
+  transition: translate 0.5s var(--soft), opacity 0.4s ease;
+}
+
+@keyframes adv-pedsakai-sway {
+  0%, 100% { rotate: -2.5deg; }
+  50% { rotate: 2.5deg; translate: 0 -2px; }
+}
+
+/* while the boots are a mystery, he ducks out of sight */
+.adv-pedsakai.is-elfaway .adv-pedsakai__elf {
+  translate: 0 105%;
+  opacity: 0;
+  animation: none;
+}
+
+.adv-pedsakai__elfwrap::before {
+  transition: opacity 0.4s ease;
+}
+
+.adv-pedsakai.is-elfaway .adv-pedsakai__elfwrap::before {
+  opacity: 0;
+}
+
+.adv-pedsakai.is-top .adv-pedsakai__elfwrap {
+  width: 54px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__elfwrap {
+  width: 58px;
+}
+
+.adv-pedsakai__bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0 0 6px 8px;
+  padding: 11px 14px 12px;
+  border-radius: 18px;
+  background: linear-gradient(170deg, #FFFFFF 0%, #F2F6FD 100%);
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.55), inset 0 0 0 1.5px rgba(213, 226, 246, 0.9);
+  color: var(--blue-ink);
+  font: italic 600 18px / 1.28 var(--serif, Georgia, serif);
+  text-wrap: pretty;
+  overflow: hidden;
+}
+
+/* the tail points at the elf */
+.adv-pedsakai__bubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  bottom: 14px;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: #F6F9FE;
+  box-shadow: -1.5px 1.5px 0 0 rgba(213, 226, 246, 0.9);
+  rotate: 45deg;
+}
+
+.adv-pedsakai__bubble.is-new {
+  animation: adv-pedsakai-say 0.45s var(--spring);
+}
+
+@keyframes adv-pedsakai-say {
+  from { scale: 0.94; opacity: 0.4; }
+}
+
+.adv-pedsakai.is-top .adv-pedsakai__bubble {
+  display: flex;
+  align-items: center;
+  margin: 0 0 0 8px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.24;
+}
+
+.adv-pedsakai.is-top .adv-pedsakai__bubble::before {
+  bottom: auto;
+  top: calc(100% - 26px);
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__bubble {
+  margin-bottom: 2px;
+  padding: 8px 11px 9px;
+  font-size: 15px;
+  line-height: 1.22;
+}
+
+/* the print card: the asked animal's footprints drawn large */
+.adv-pedsakai__card {
+  grid-area: card;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  padding: 10px 10px 12px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 1px, rgba(255, 255, 255, 0) 1.6px) 0 0 / 23px 29px,
+    linear-gradient(165deg, #F4F8FE 0%, #E0E9F7 70%, #D3DFF2 100%);
+  box-shadow:
+    0 14px 30px -14px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.9),
+    inset 0 -10px 20px -12px rgba(52, 88, 159, 0.3);
+  color: var(--ink);
+}
+
+/* a golden diamond knot on the card, as on the calendar's doors */
+.adv-pedsakai__card::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #FBE9A9, var(--adv-gold, #EDBE4E));
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  translate: -50% 0;
+  rotate: 45deg;
+}
+
+.adv-pedsakai__card.is-new {
+  animation: adv-pedsakai-card 0.55s var(--spring);
+}
+
+@keyframes adv-pedsakai-card {
+  from { scale: 0.9; rotate: -3deg; }
+}
+
+.adv-pedsakai__trk {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.adv-pedsakai__track {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.adv-pedsakai__rim path {
+  fill: #FFFFFF;
+}
+
+.adv-pedsakai__dent {
+  fill: rgba(112, 145, 210, 0.42);
+}
+
+.adv-pedsakai__toe {
+  fill: rgba(46, 80, 160, 0.78);
+}
+
+.adv-pedsakai__claw {
+  fill: none;
+  stroke: rgba(46, 80, 160, 0.78);
+  stroke-linecap: round;
+}
+
+.adv-pedsakai__tail {
+  fill: none;
+  stroke: rgba(46, 80, 160, 0.6);
+  stroke-width: 0.07;
+  stroke-linecap: round;
+}
+
+.adv-pedsakai__flour {
+  fill: #FFFAEE;
+  stroke: rgba(150, 120, 80, 0.35);
+  stroke-width: 0.012;
+}
+
+.adv-pedsakai__who {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+  max-width: 100%;
+}
+
+.adv-pedsakai__pic {
+  display: block;
+  width: auto;
+  height: 46px;
+  max-width: 54px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 3px rgba(20, 40, 90, 0.25));
+}
+
+.adv-pedsakai__card.is-elf .adv-pedsakai__pic {
+  display: none;
+}
+
+.adv-pedsakai__name {
+  overflow: hidden;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adv-pedsakai__look {
+  display: none;
+  max-width: 100%;
+  margin-top: 4px;
+  color: var(--text-secondary, #52657E);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.adv-pedsakai.is-side:not(.is-low) .adv-pedsakai__look {
+  display: block;
+}
+
+.adv-pedsakai.is-side:not(.is-low) .adv-pedsakai__panel {
+  grid-template-rows: auto minmax(0, auto) auto;
+  align-content: center;
+  gap: 14px;
+}
+
+.adv-pedsakai.is-side:not(.is-low) .adv-pedsakai__trk {
+  flex: none;
+  height: clamp(150px, 38vh, 290px);
+  padding: 8px 0 4px;
+}
+
+.adv-pedsakai.is-top .adv-pedsakai__card {
+  padding: 8px 6px 8px;
+  border-radius: 18px;
+}
+
+.adv-pedsakai.is-top .adv-pedsakai__who {
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.adv-pedsakai.is-top .adv-pedsakai__pic {
+  height: 30px;
+  max-width: 34px;
+}
+
+.adv-pedsakai.is-top .adv-pedsakai__name {
+  font-size: 15px;
+}
+
+/* a phone on its side: the card lies down, the picture beside the prints */
+.adv-pedsakai.is-low .adv-pedsakai__card {
+  flex-direction: row;
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__trk {
+  flex: 1;
+  height: 100%;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__who {
+  flex-direction: column;
+  margin: 0;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__pic {
+  height: 40px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__name {
+  font-size: 16px;
+}
+
+/* the yards so far, and the button */
+.adv-pedsakai__meta {
+  grid-area: meta;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.adv-pedsakai__dots {
+  display: flex;
+  flex: none;
+  gap: 7px;
+  padding: 0 4px;
+}
+
+.adv-pedsakai__dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2.5px;
+  background: rgba(199, 213, 240, 0.22);
+  box-shadow: inset 0 0 0 1.5px rgba(199, 213, 240, 0.4);
+  rotate: 45deg;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, scale 0.4s var(--spring);
+}
+
+.adv-pedsakai__dots i.is-now {
+  scale: 1.25;
+  box-shadow: inset 0 0 0 2px var(--adv-gold, #EDBE4E), 0 0 8px rgba(237, 190, 78, 0.5);
+}
+
+.adv-pedsakai__dots i.is-done {
+  background: linear-gradient(135deg, #FBE9A9, var(--adv-gold, #EDBE4E));
+  box-shadow: 0 0 8px rgba(237, 190, 78, 0.55);
+}
+
+.adv-pedsakai__hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 18px 0 13px;
+  border: 1.5px solid rgba(199, 213, 240, 0.4);
+  border-radius: 999px;
+  background: rgba(244, 247, 252, 0.1);
+  color: #F4F7FC;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, translate 0.25s var(--spring);
+}
+
+.adv-pedsakai__hint[hidden],
+.adv-pedsakai__next[hidden] {
+  display: none;
+}
+
+.adv-pedsakai__hint:hover {
+  border-color: rgba(249, 226, 154, 0.7);
+  background: rgba(244, 247, 252, 0.16);
+  translate: 0 -2px;
+}
+
+.adv-pedsakai__hint:focus-visible {
+  outline: 3px solid var(--adv-gold-light, #F9E29A);
+  outline-offset: 3px;
+}
+
+.adv-pedsakai__hint.is-used {
+  animation: adv-pedsakai-bump 0.45s var(--spring);
+}
+
+.adv-pedsakai__lens {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--adv-gold-light, #F9E29A);
+}
+
+.adv-pedsakai__next {
+  min-height: 48px;
+  animation: adv-pedsakai-arrive 0.6s var(--spring) both;
+}
+
+.adv-pedsakai.is-top .adv-pedsakai__meta {
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.adv-pedsakai.is-top .adv-pedsakai__dots {
+  margin-right: auto;
+  gap: 6px;
+}
+
+.adv-pedsakai.is-top .adv-pedsakai__dots i {
+  width: 8px;
+  height: 8px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__dots {
+  gap: 5px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__dots i {
+  width: 8px;
+  height: 8px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__hint {
+  padding: 0 14px 0 10px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__next {
+  padding: 0 16px;
+  font-size: 14.5px;
+}
+
+.adv-pedsakai__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =============================================
+   The end: the night's guest book
+   ============================================= */
+.adv-pedsakai__end {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(8, 18, 48, 0);
+  transition: background-color 0.5s ease;
+}
+
+.adv-pedsakai__end[hidden] {
+  display: none;
+}
+
+.adv-pedsakai__end.is-on {
+  background: rgba(8, 18, 48, 0.55);
+}
+
+.adv-pedsakai__book {
+  position: relative;
+  width: min(780px, 100%);
+  max-height: 100%;
+  padding: 20px 22px 20px;
+  overflow: hidden;
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(175deg, #FFFDF6 0%, #F7EFDD 100%);
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.6), inset 0 0 0 1.5px rgba(196, 170, 120, 0.45);
+  color: var(--ink);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(18px) scale(0.95);
+  transition: opacity 0.45s ease, transform 0.7s var(--spring);
+}
+
+.adv-pedsakai__book::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed rgba(196, 150, 60, 0.4);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.adv-pedsakai__end.is-on .adv-pedsakai__book {
+  opacity: 1;
+  transform: none;
+}
+
+.adv-pedsakai__endtitle {
+  margin: 4px 0 12px;
+  color: var(--ink);
+  font-size: clamp(21px, 1.6vw + 12px, 28px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.adv-pedsakai__guests {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adv-pedsakai__guest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 104px;
+  padding: 8px 4px 8px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 1.5px rgba(213, 226, 246, 0.9);
+  opacity: 0;
+  animation: adv-pedsakai-guest 0.55s var(--spring) both;
+}
+
+.adv-pedsakai__end.is-on .adv-pedsakai__guest {
+  opacity: 1;
+}
+
+.adv-pedsakai__guest:nth-child(2) { animation-delay: 0.08s; }
+.adv-pedsakai__guest:nth-child(3) { animation-delay: 0.16s; }
+.adv-pedsakai__guest:nth-child(4) { animation-delay: 0.24s; }
+.adv-pedsakai__guest:nth-child(5) { animation-delay: 0.32s; }
+.adv-pedsakai__guest:nth-child(6) { animation-delay: 0.4s; }
+.adv-pedsakai__guest:nth-child(7) { animation-delay: 0.48s; }
+.adv-pedsakai__guest:nth-child(8) { animation-delay: 0.56s; }
+.adv-pedsakai__guest:nth-child(9) { animation-delay: 0.64s; }
+
+@keyframes adv-pedsakai-guest {
+  from { opacity: 0; scale: 0.6; translate: 0 10px; }
+}
+
+.adv-pedsakai__guest--elf {
+  background: linear-gradient(170deg, #FFF6D3, rgba(249, 226, 154, 0.55));
+  box-shadow: inset 0 0 0 1.5px rgba(237, 190, 78, 0.7);
+}
+
+.adv-pedsakai__gpic {
+  display: block;
+  width: auto;
+  height: 62px;
+  max-width: 84px;
+  object-fit: contain;
+}
+
+.adv-pedsakai__gtrk {
+  display: flex;
+  justify-content: center;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.adv-pedsakai__gtrk .adv-pedsakai__track {
+  height: 100%;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: linear-gradient(165deg, #EEF3FB, #D8E3F4);
+}
+
+.adv-pedsakai__gname {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adv-pedsakai__endline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px auto 0;
+  max-width: 560px;
+  color: var(--blue-ink);
+  font: italic 600 clamp(15.5px, 0.5vw + 12px, 18.5px) / 1.3 var(--serif, Georgia, serif);
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.adv-pedsakai__endelf {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.adv-pedsakai__endbtns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.adv-pedsakai__endbtns .adv-go {
+  min-height: 48px;
+}
+
+.adv-pedsakai__endbtns .adv-go:focus-visible {
+  outline-color: var(--primary, #3565B0);
+}
+
+.adv-pedsakai__close {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid #D9CDB4;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, translate 0.25s var(--spring);
+}
+
+.adv-pedsakai__close:hover {
+  border-color: #B9A27A;
+  translate: 0 -2px;
+}
+
+.adv-pedsakai__close:focus-visible {
+  outline: 3px solid var(--primary, #3565B0);
+  outline-offset: 3px;
+}
+
+/* the guest book on a phone lying on its side: one tight row */
+.adv-pedsakai.is-low .adv-pedsakai__book {
+  padding: 12px 14px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__endtitle {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__guests {
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__guest {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  padding: 5px 2px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__gpic {
+  height: 42px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__gtrk {
+  height: 28px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__gname {
+  font-size: 12.5px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__endline {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__endelf {
+  width: 40px;
+  height: 40px;
+}
+
+.adv-pedsakai.is-low .adv-pedsakai__endbtns {
+  margin-top: 8px;
+}
+
+/* an upright phone: three guests to a row */
+.adv-pedsakai.is-top .adv-pedsakai__guests {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.adv-pedsakai.is-top .adv-pedsakai__guest {
+  width: auto;
+}
+
+.adv-pedsakai.is-top .adv-pedsakai__book {
+  padding: 18px 14px;
+}
+
+/* =============================================
+   Calm motion: fades only, nothing swings or flies
+   ============================================= */
+.adv-pedsakai.is-calm .adv-pedsakai__bird,
+.adv-pedsakai.is-calm .adv-pedsakai__elf,
+.adv-pedsakai.is-calm .adv-pedsakai__cap,
+.adv-pedsakai.is-calm .adv-pedsakai__obj,
+.adv-pedsakai.is-calm .adv-pedsakai__place,
+.adv-pedsakai.is-calm .adv-pedsakai__yard,
+.adv-pedsakai.is-calm .adv-pedsakai__next,
+.adv-pedsakai.is-calm .adv-pedsakai__hint,
+.adv-pedsakai.is-calm .adv-pedsakai__guest,
+.adv-pedsakai.is-calm .adv-pedsakai__begin {
+  animation: none !important;
+  translate: none !important;
+  scale: none !important;
+}
+
+.adv-pedsakai.is-calm .adv-pedsakai__ani,
+.adv-pedsakai.is-calm .adv-pedsakai__place.is-open .adv-pedsakai__ani {
+  animation: none !important;
+  transform: none;
+  transition: opacity 0.45s ease;
+}
+
+.adv-pedsakai.is-calm .adv-pedsakai__lid {
+  transition: none;
+}
+
+.adv-pedsakai.is-calm .adv-pedsakai__tag {
+  translate: -50% 50%;
+  transition: opacity 0.4s ease 0.2s;
+}
+
+.adv-pedsakai.is-calm .adv-pedsakai__elf {
+  transition: opacity 0.4s ease;
+}
+
+.adv-pedsakai.is-calm.is-elfaway .adv-pedsakai__elf {
+  translate: none;
+}
+
+.adv-pedsakai.is-calm .adv-pedsakai__begin {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.adv-pedsakai.is-calm .adv-pedsakai__book {
+  transform: none;
+}
+
+.adv-pedsakai.is-calm .adv-pedsakai__guest {
+  opacity: 1;
+}

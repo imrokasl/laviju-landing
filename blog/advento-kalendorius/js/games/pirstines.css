@@ -1,0 +1,742 @@
+/* Pirštinių poros: knitted mittens, a clothesline and the snow under it.
+   Everything here lives inside .adv-game__root--pirstines. */
+
+.adv-pirstines {
+  --ink: #1E2A3A;
+  --blue-ink: #2D4C8C;
+  --net: #7C9AD6;
+  --spring: cubic-bezier(0.34, 1.45, 0.6, 1);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(130% 62% at 50% -12%, rgba(124, 154, 214, 0.34), rgba(124, 154, 214, 0) 62%),
+    radial-gradient(70% 38% at 8% 106%, #DAE5F6, rgba(218, 229, 246, 0) 70%),
+    radial-gradient(60% 34% at 94% 104%, #E1EAF8, rgba(225, 234, 248, 0) 70%),
+    linear-gradient(180deg, #E6EEFA 0%, #F5F8FE 38%, #FFFFFF 72%, #F0F5FC 100%);
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* glints in the snow */
+.adv-pirstines__snow {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 1.1px, rgba(255, 255, 255, 0) 1.7px),
+    radial-gradient(circle, rgba(124, 154, 214, 0.32) 0 0.9px, rgba(124, 154, 214, 0) 1.4px),
+    radial-gradient(circle, rgba(124, 154, 214, 0.2) 0 0.8px, rgba(124, 154, 214, 0) 1.3px);
+  background-size: 47px 53px, 71px 63px, 113px 97px;
+  background-position: 0 0, 23px 31px, 61px 12px;
+  pointer-events: none;
+}
+
+/* =============================================
+   The clothesline
+   ============================================= */
+.adv-pirstines__line {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: var(--line-h, 120px);
+  pointer-events: none;
+}
+
+.adv-pirstines__shade,
+.adv-pirstines__rope {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+
+.adv-pirstines__shade {
+  filter: blur(5px);
+}
+
+.adv-pirstines__mits,
+.adv-pirstines__pegs {
+  position: absolute;
+  inset: 0;
+}
+
+.adv-pirstines__mit {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  opacity: 0;
+  transform-origin: var(--ox, 50%) 4%;
+  filter: drop-shadow(3px 9px 4px rgba(45, 85, 160, 0.24));
+  will-change: rotate;
+}
+
+.adv-pirstines__mit.is-on {
+  opacity: 1;
+  animation:
+    adv-pirstines-land 1.15s cubic-bezier(0.3, 0.6, 0.4, 1) both,
+    adv-pirstines-sway var(--t, 3.4s) ease-in-out 1.15s infinite;
+}
+
+.adv-pirstines__line.is-cheer .adv-pirstines__mit.is-on {
+  animation: adv-pirstines-cheer 1.3s ease-in-out 2;
+}
+
+@keyframes adv-pirstines-land {
+  0% { rotate: calc(var(--s, 1) * 18deg); }
+  30% { rotate: calc(var(--s, 1) * -10deg); }
+  55% { rotate: calc(var(--s, 1) * 5deg); }
+  78% { rotate: calc(var(--s, 1) * -2deg); }
+  100% { rotate: 0deg; }
+}
+
+@keyframes adv-pirstines-sway {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: calc(var(--a, 3) * 1deg); }
+  75% { rotate: calc(var(--a, 3) * -1deg); }
+}
+
+@keyframes adv-pirstines-cheer {
+  0%, 100% { rotate: 0deg; translate: 0 0; }
+  25% { rotate: calc(var(--s, 1) * 9deg); translate: 0 -3px; }
+  75% { rotate: calc(var(--s, 1) * -9deg); translate: 0 -3px; }
+}
+
+.adv-pirstines__peg {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  opacity: 0;
+  rotate: var(--pr, 0deg);
+  filter: drop-shadow(1px 3px 2px rgba(60, 40, 10, 0.25));
+}
+
+.adv-pirstines__peg.is-on {
+  opacity: 1;
+  animation: adv-pirstines-peg 0.5s var(--spring) both;
+}
+
+/* empty pegs waiting on the rope */
+.adv-pirstines__peg.is-idle {
+  opacity: 0.9;
+  filter: drop-shadow(1px 2px 1.5px rgba(60, 40, 10, 0.2));
+}
+
+@keyframes adv-pirstines-peg {
+  from { opacity: 0; scale: 0.3; translate: 0 -10px; }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+
+.adv-pirstines__svg,
+.adv-pirstines__pegsvg,
+.adv-pirstines__elfsvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* =============================================
+   The cards
+   ============================================= */
+.adv-pirstines__board {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: var(--gap);
+  width: var(--w);
+  height: var(--h);
+}
+
+.adv-pirstines__card {
+  position: relative;
+  flex: none;
+  width: var(--cw);
+  height: var(--ch);
+  padding: 0;
+  border: 0;
+  border-radius: var(--card-r, 14px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  perspective: 900px;
+  touch-action: manipulation;
+  transition: translate 0.25s var(--spring), scale 0.2s ease;
+}
+
+.adv-pirstines__card:focus-visible {
+  outline: 3px solid var(--primary, #3565B0);
+  outline-offset: 3px;
+}
+
+.adv-pirstines__card:not(:disabled):not(.is-up):hover {
+  translate: 0 -3px;
+}
+
+.adv-pirstines__card:not(:disabled):active {
+  scale: 0.97;
+}
+
+.adv-pirstines__flip {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.3, 1.25, 0.5, 1), opacity 0.5s ease;
+}
+
+.adv-pirstines__card.is-up .adv-pirstines__flip {
+  transform: rotateY(180deg);
+}
+
+.adv-pirstines__back,
+.adv-pirstines__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--card-r, 14px);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* the back: snow white with a quiet blue net of diamonds, like the doors */
+.adv-pirstines__back {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Cpath d='M10 0 20 13 10 26 0 13Z' fill='none' stroke='%237C9AD6' stroke-opacity='.3' stroke-width='.9'/%3E%3Ccircle cx='10' cy='0' r='1.1' fill='%237C9AD6' fill-opacity='.35'/%3E%3Ccircle cx='10' cy='26' r='1.1' fill='%237C9AD6' fill-opacity='.35'/%3E%3Ccircle cx='0' cy='13' r='1.1' fill='%237C9AD6' fill-opacity='.35'/%3E%3Ccircle cx='20' cy='13' r='1.1' fill='%237C9AD6' fill-opacity='.35'/%3E%3C/svg%3E") 50% 50% / 25% auto,
+    linear-gradient(150deg, #FFFFFF 0%, #F2F6FD 52%, #DFE9F8 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(95, 135, 191, 0.3),
+    inset 0 -8px 16px -8px rgba(95, 135, 191, 0.28),
+    0 10px 18px -8px rgba(36, 75, 135, 0.35);
+}
+
+.adv-pirstines__emblem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 42%;
+  aspect-ratio: 1;
+  border-radius: 18%;
+  background: linear-gradient(135deg, #F0F5FD, #D6E2F6);
+  box-shadow: inset 0 0 0 1.5px rgba(95, 135, 191, 0.38), 0 6px 12px -4px rgba(36, 75, 135, 0.25), 0 0 0 5px rgba(255, 255, 255, 0.85);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* a red knot on top, as on the calendar's doors */
+.adv-pirstines__emblem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 15%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--adv-red, #B3324A);
+  box-shadow: 0 1px 2px rgba(60, 10, 20, 0.35);
+  translate: -50% -50%;
+}
+
+.adv-pirstines__sil {
+  width: 50%;
+  height: 50%;
+  fill: #7C9AD6;
+  opacity: 0.85;
+  transform: rotate(-45deg);
+}
+
+.adv-pirstines__face {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(80% 60% at 50% 45%, #FFFFFF 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(160deg, #FFFFFF 0%, #F6F2EA 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(196, 170, 120, 0.4),
+    0 10px 18px -8px rgba(36, 75, 135, 0.35);
+}
+
+/* a faint golden diamond behind the mitten */
+.adv-pirstines__face::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 16%;
+  border: 1.5px solid rgba(237, 190, 78, 0.38);
+  background: rgba(249, 226, 154, 0.12);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.adv-pirstines__mitten {
+  position: absolute;
+  left: 50%;
+  top: 51%;
+  width: 82%;
+  aspect-ratio: 108 / 134;
+  transform: translate(-50%, -50%);
+}
+
+.adv-pirstines__card.is-match .adv-pirstines__face {
+  box-shadow:
+    inset 0 0 0 3px var(--adv-gold, #EDBE4E),
+    0 0 0 3px rgba(249, 226, 154, 0.7),
+    0 0 26px 4px rgba(237, 190, 78, 0.55);
+}
+
+.adv-pirstines__card.is-match {
+  animation: adv-pirstines-hop 0.55s var(--spring) 0.3s;
+}
+
+@keyframes adv-pirstines-hop {
+  40% { translate: 0 -10px; scale: 1.06; }
+}
+
+.adv-pirstines__card.is-miss {
+  animation: adv-pirstines-wobble 0.55s ease 0.45s;
+}
+
+@keyframes adv-pirstines-wobble {
+  20% { rotate: -4deg; }
+  45% { rotate: 3deg; }
+  70% { rotate: -1.5deg; }
+}
+
+/* a found card leaves a soft dent in the snow */
+.adv-pirstines__card.is-gone {
+  cursor: default;
+}
+
+.adv-pirstines__card.is-gone .adv-pirstines__flip {
+  opacity: 0;
+}
+
+.adv-pirstines__card::after {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border: 2px dashed rgba(124, 154, 214, 0.32);
+  border-radius: var(--card-r, 14px);
+  background: radial-gradient(ellipse at 50% 42%, rgba(213, 226, 246, 0.7), rgba(213, 226, 246, 0) 72%);
+  opacity: 0;
+  transition: opacity 0.6s ease 0.2s;
+  pointer-events: none;
+}
+
+.adv-pirstines__card.is-gone::after {
+  opacity: 1;
+}
+
+/* the two cards the elf is about to swap */
+.adv-pirstines__card.is-elf {
+  z-index: 3;
+  animation: adv-pirstines-shiver 0.6s ease;
+}
+
+.adv-pirstines__card.is-elf .adv-pirstines__back {
+  box-shadow:
+    inset 0 0 0 2px var(--adv-gold, #EDBE4E),
+    0 0 0 3px rgba(249, 226, 154, 0.8),
+    0 14px 26px -8px rgba(36, 75, 135, 0.45),
+    0 0 24px 2px rgba(237, 190, 78, 0.5);
+}
+
+@keyframes adv-pirstines-shiver {
+  15% { rotate: -6deg; scale: 1.05; }
+  35% { rotate: 5deg; scale: 1.07; }
+  55% { rotate: -4deg; scale: 1.07; }
+  75% { rotate: 2deg; scale: 1.04; }
+}
+
+.adv-pirstines__board.is-dealing .adv-pirstines__card {
+  animation: adv-pirstines-deal 0.6s var(--spring) calc(var(--i) * 38ms) both;
+}
+
+@keyframes adv-pirstines-deal {
+  from { opacity: 0; translate: 0 -22px; scale: 0.82; rotate: -4deg; }
+}
+
+/* =============================================
+   The counter and the elf's line
+   ============================================= */
+.adv-pirstines__hud {
+  position: absolute;
+  left: var(--pad, 16px);
+  right: var(--pad, 16px);
+  bottom: calc(var(--pad, 16px) * 0.5);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--hud-h, 46px);
+}
+
+.adv-pirstines__turns {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  margin: 0;
+  padding: 0 5px 0 14px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #D5E2F6, 0 6px 14px -6px rgba(36, 75, 135, 0.3);
+  color: #3F64A6;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.adv-pirstines__turns-n {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FBE9A9, var(--adv-gold, #EDBE4E));
+  color: #3D2A00;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.adv-pirstines__say {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--blue-ink);
+  font: italic 600 clamp(15px, 0.6vw + 11px, 19px) / 1.25 var(--serif, Georgia, serif);
+  text-align: center;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* at the end the card says it all; the line stays for screen readers */
+.adv-pirstines.is-ended .adv-pirstines__say {
+  opacity: 0;
+}
+
+.adv-pirstines.is-low .adv-pirstines__turns {
+  height: 28px;
+  padding-left: 11px;
+  font-size: 12px;
+}
+
+.adv-pirstines.is-low .adv-pirstines__turns-n {
+  min-width: 22px;
+  height: 22px;
+  font-size: 13px;
+}
+
+.adv-pirstines.is-low .adv-pirstines__say {
+  font-size: 15px;
+  -webkit-line-clamp: 1;
+}
+
+.adv-pirstines.is-narrow .adv-pirstines__say {
+  font-size: 15.5px;
+  text-align: left;
+}
+
+.adv-pirstines__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =============================================
+   Things in the air: flying mittens, the elf, sparkles
+   ============================================= */
+.adv-pirstines__fx {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.adv-pirstines__fly {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  filter: drop-shadow(4px 14px 8px rgba(45, 85, 160, 0.28));
+  will-change: transform;
+}
+
+.adv-pirstines__elf {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 6px 8px rgba(36, 75, 135, 0.3));
+  animation:
+    adv-pirstines-elf-in 0.5s var(--spring) both,
+    adv-pirstines-elf-bob 0.5s ease-in-out 0.5s 3 alternate;
+}
+
+.adv-pirstines__elf.is-leaving {
+  animation: adv-pirstines-elf-out 0.45s ease-in both;
+}
+
+@keyframes adv-pirstines-elf-in {
+  from { opacity: 0; scale: 0.2; translate: 0 30px; rotate: -20deg; }
+}
+
+@keyframes adv-pirstines-elf-bob {
+  from { rotate: -8deg; }
+  to { rotate: 8deg; translate: 0 -6px; }
+}
+
+@keyframes adv-pirstines-elf-out {
+  to { opacity: 0; scale: 0.4; translate: 0 26px; }
+}
+
+.adv-pirstines__spark,
+.adv-pirstines__gem {
+  position: absolute;
+  left: calc(var(--x) - var(--s) / 2);
+  top: calc(var(--y) - var(--s) / 2);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 24%;
+  background: linear-gradient(135deg, #FFF6D3 0%, var(--adv-gold, #EDBE4E) 55%, #C9922A 100%);
+  box-shadow: 0 0 10px rgba(237, 190, 78, 0.75);
+  rotate: 45deg;
+}
+
+.adv-pirstines__spark {
+  opacity: 0;
+  animation: adv-pirstines-spark 0.9s ease-out var(--d, 0ms) both;
+}
+
+@keyframes adv-pirstines-spark {
+  0% { opacity: 0; scale: 0.2; }
+  30% { opacity: 1; scale: 1.1; }
+  100% { opacity: 0; scale: 0.4; translate: 0 -14px; }
+}
+
+.adv-pirstines__gem {
+  opacity: 0;
+  animation: adv-pirstines-gem 2.8s cubic-bezier(0.2, 0.6, 0.4, 1) var(--d, 0ms) 3 both;
+}
+
+@keyframes adv-pirstines-gem {
+  0% { opacity: 0; scale: 0.3; translate: 0 0; rotate: 45deg; }
+  18% { opacity: 1; scale: 1; }
+  70% { opacity: 0.9; }
+  100% { opacity: 0; scale: 0.7; translate: 0 calc(var(--rise, 80px) * -1); rotate: calc(45deg + var(--r, 30deg)); }
+}
+
+/* =============================================
+   The end
+   ============================================= */
+.adv-pirstines__end {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--area-y, 120px);
+  bottom: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 12px 16px;
+  pointer-events: none;
+}
+
+.adv-pirstines__end[hidden] {
+  display: none;
+}
+
+.adv-pirstines__endcard {
+  width: min(460px, 100%);
+  padding: 22px 26px 22px;
+  border-radius: 26px;
+  background: linear-gradient(170deg, #FFFFFF 0%, #F7FAFE 100%);
+  box-shadow: inset 0 0 0 1.5px #E1EAF7, 0 28px 60px -20px rgba(25, 52, 111, 0.5);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(18px) scale(0.94);
+  transition: opacity 0.45s ease, transform 0.7s var(--spring);
+  pointer-events: auto;
+}
+
+.adv-pirstines__end.is-on .adv-pirstines__endcard {
+  opacity: 1;
+  transform: none;
+}
+
+.adv-pirstines__endicon {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  height: 46px;
+  margin-bottom: 6px;
+}
+
+.adv-pirstines__endicon .adv-pirstines__sil {
+  width: auto;
+  height: 100%;
+  fill: var(--adv-gold, #EDBE4E);
+  opacity: 1;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 3px 4px rgba(190, 140, 20, 0.35));
+}
+
+.adv-pirstines__endicon .adv-pirstines__sil + .adv-pirstines__sil {
+  transform: scaleX(-1) rotate(-8deg);
+}
+
+.adv-pirstines__endtitle {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(22px, 2.2vw + 10px, 31px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.adv-pirstines__endline {
+  margin: 8px 0 0;
+  color: var(--blue-ink);
+  font: italic 600 clamp(15.5px, 0.6vw + 12px, 19px) / 1.35 var(--serif, Georgia, serif);
+  text-wrap: balance;
+}
+
+.adv-pirstines__endbtns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.adv-pirstines__endbtns .adv-go {
+  min-height: 48px;
+}
+
+.adv-pirstines__close {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid #C9D8EF;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, translate 0.25s var(--spring);
+}
+
+.adv-pirstines__close:hover {
+  border-color: #8EA9D6;
+  translate: 0 -2px;
+}
+
+.adv-pirstines__close:focus-visible {
+  outline: 3px solid var(--primary, #3565B0);
+  outline-offset: 3px;
+}
+
+.adv-pirstines__endbtns .adv-go:focus-visible {
+  outline-color: var(--primary, #3565B0);
+}
+
+.adv-pirstines.is-low .adv-pirstines__endicon {
+  display: none;
+}
+
+.adv-pirstines.is-low .adv-pirstines__endcard {
+  padding: 14px 18px;
+}
+
+.adv-pirstines.is-low .adv-pirstines__endbtns {
+  margin-top: 10px;
+}
+
+/* =============================================
+   Calm motion: fades instead of flips, nothing swings
+   ============================================= */
+.adv-pirstines.is-calm .adv-pirstines__flip {
+  transform: none !important;
+  transition: opacity 0.4s ease;
+}
+
+.adv-pirstines.is-calm .adv-pirstines__face {
+  transform: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.adv-pirstines.is-calm .adv-pirstines__back {
+  transition: opacity 0.35s ease;
+}
+
+.adv-pirstines.is-calm .is-up .adv-pirstines__face {
+  opacity: 1;
+}
+
+.adv-pirstines.is-calm .is-up .adv-pirstines__back {
+  opacity: 0;
+}
+
+.adv-pirstines.is-calm .adv-pirstines__card,
+.adv-pirstines.is-calm .adv-pirstines__mit,
+.adv-pirstines.is-calm .adv-pirstines__peg,
+.adv-pirstines.is-calm .adv-pirstines__elf,
+.adv-pirstines.is-calm .adv-pirstines__spark {
+  animation: none !important;
+  translate: none !important;
+  scale: none !important;
+}
+
+.adv-pirstines.is-calm .adv-pirstines__mit,
+.adv-pirstines.is-calm .adv-pirstines__peg {
+  transition: opacity 0.5s ease;
+}
+
+.adv-pirstines.is-calm .adv-pirstines__elf {
+  transition: opacity 0.3s ease;
+}
+
+.adv-pirstines.is-calm .adv-pirstines__elf.is-leaving {
+  opacity: 0;
+}
+
+.adv-pirstines.is-calm .adv-pirstines__gem {
+  animation-name: adv-pirstines-twinkle;
+}
+
+@keyframes adv-pirstines-twinkle {
+  0%, 100% { opacity: 0; }
+  40% { opacity: 1; }
+}
+
+.adv-pirstines.is-calm .adv-pirstines__endcard {
+  transform: none;
+}

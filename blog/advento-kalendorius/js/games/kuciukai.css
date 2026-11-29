@@ -1,0 +1,843 @@
+/* Kūčiukų gaudynės: a kitchen at the blue hour, a shelf, a window, the Christmas
+   Eve table under a linen cloth. Everything here lives inside .adv-game__root--kuciukai. */
+
+.adv-kuciukai {
+  --ink: #1E2A3A;
+  --blue-ink: #2D4C8C;
+  --spring: cubic-bezier(0.34, 1.45, 0.6, 1);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #16295A;
+  color: var(--ink);
+  font-family: inherit;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.adv-kuciukai__bg,
+.adv-kuciukai__fx {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.adv-kuciukai__bg { z-index: 0; }
+.adv-kuciukai__fx { z-index: 2; }
+
+/* the candle's breathing light */
+.adv-kuciukai__glow {
+  position: absolute;
+  left: calc(var(--glow-x, 50%) - var(--glow-s, 300px) / 2);
+  top: calc(var(--glow-y, 50%) - var(--glow-s, 300px) / 2);
+  z-index: 1;
+  width: var(--glow-s, 300px);
+  height: var(--glow-s, 300px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 204, 128, 0.42) 0%, rgba(255, 186, 104, 0.14) 38%, rgba(255, 186, 104, 0) 68%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: adv-kuciukai-flicker 3.1s ease-in-out infinite;
+}
+
+@keyframes adv-kuciukai-flicker {
+  0%, 100% { opacity: 0.9; scale: 1; }
+  23% { opacity: 0.78; scale: 0.97; }
+  41% { opacity: 1; scale: 1.03; }
+  63% { opacity: 0.84; scale: 0.99; }
+  80% { opacity: 0.96; scale: 1.02; }
+}
+
+/* the playing field: a finger or a mouse anywhere moves the bowl */
+.adv-kuciukai__field {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  touch-action: none;
+  cursor: grab;
+}
+
+.adv-kuciukai__field:focus {
+  outline: none;
+}
+
+/* =============================================
+   The elf on the shelf, with his baking tray
+   ============================================= */
+.adv-kuciukai__elf {
+  position: absolute;
+  left: 0;
+  top: var(--elf-top, 0);
+  z-index: 4;
+  width: var(--elf-w, 100px);
+  height: var(--elf-w, 100px);
+  transform-origin: 50% 92%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.adv-kuciukai__elfbody {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 95%;
+  animation: adv-kuciukai-sit 4.2s ease-in-out infinite;
+}
+
+@keyframes adv-kuciukai-sit {
+  0%, 100% { rotate: -1.6deg; }
+  50% { rotate: 1.6deg; translate: 0 -1px; }
+}
+
+.adv-kuciukai__elfimg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 6px rgba(4, 10, 30, 0.45));
+  -webkit-user-drag: none;
+}
+
+.adv-kuciukai__tray {
+  position: absolute;
+  left: 11%;
+  top: 74%;
+  width: 78%;
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 20%;
+  filter: drop-shadow(0 3px 3px rgba(4, 10, 30, 0.4));
+}
+
+.adv-kuciukai__elfbody.is-tip {
+  animation: adv-kuciukai-lean 0.42s ease-out;
+}
+
+.adv-kuciukai__elfbody.is-tip .adv-kuciukai__tray {
+  animation: adv-kuciukai-tip 0.42s var(--spring);
+}
+
+@keyframes adv-kuciukai-lean {
+  40% { translate: 0 2px; }
+}
+
+@keyframes adv-kuciukai-tip {
+  0% { rotate: 0deg; translate: 0 0; }
+  35% { rotate: -9deg; translate: 0 4px; scale: 1 0.88; }
+  100% { rotate: 0deg; translate: 0 0; }
+}
+
+.adv-kuciukai__elfbody.is-giggle {
+  animation: adv-kuciukai-giggle 0.95s ease-in-out;
+}
+
+@keyframes adv-kuciukai-giggle {
+  10% { rotate: -7deg; translate: 0 -3px; }
+  25% { rotate: 6deg; translate: 0 -5px; }
+  40% { rotate: -6deg; translate: 0 -3px; }
+  55% { rotate: 5deg; translate: 0 -4px; }
+  72% { rotate: -3deg; translate: 0 -1px; }
+}
+
+.adv-kuciukai__elfbody.is-cheer {
+  animation: adv-kuciukai-cheer 0.55s ease-out 3;
+}
+
+@keyframes adv-kuciukai-cheer {
+  0%, 100% { translate: 0 0; }
+  40% { translate: 0 -12%; rotate: -4deg; }
+  70% { translate: 0 0; rotate: 2deg; }
+}
+
+/* =============================================
+   The elf's speech bubble
+   ============================================= */
+.adv-kuciukai__bubble {
+  position: absolute;
+  left: 0;
+  top: max(6px, var(--elf-top, 6px));
+  z-index: 5;
+  box-sizing: border-box;
+  width: max-content;
+  max-height: var(--bubble-h, 90px);
+  padding: 8px 14px 9px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF7EE 100%);
+  box-shadow: 0 10px 22px -8px rgba(4, 10, 30, 0.55), inset 0 0 0 1.5px rgba(237, 190, 78, 0.35);
+  opacity: 0;
+  scale: 0.85;
+  transform-origin: 0 50%;
+  transition: opacity 0.22s ease, scale 0.35s var(--spring);
+  pointer-events: none;
+}
+
+.adv-kuciukai__bubble.is-left {
+  transform-origin: 100% 50%;
+}
+
+.adv-kuciukai__bubble.is-on {
+  opacity: 1;
+  scale: 1;
+}
+
+/* the tail points at the elf */
+.adv-kuciukai__bubble::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #FDFAF4;
+  box-shadow: -1px 1px 0 0 rgba(237, 190, 78, 0.35);
+  rotate: 45deg;
+}
+
+.adv-kuciukai__bubble.is-left::before {
+  left: auto;
+  right: -5px;
+  box-shadow: 1px -1px 0 0 rgba(237, 190, 78, 0.35);
+}
+
+.adv-kuciukai__say {
+  position: relative;
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font: italic 600 clamp(14.5px, 0.5vw + 12px, 18px) / 1.25 var(--serif, Georgia, serif);
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* =============================================
+   A hint before the first move: the hand slides the bowl
+   ============================================= */
+.adv-kuciukai__hint {
+  position: absolute;
+  left: var(--hint-x, 50%);
+  top: var(--hint-y, 70%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  translate: -50% -20%;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.adv-kuciukai__hint.is-gone {
+  opacity: 0;
+}
+
+.adv-kuciukai__handsvg {
+  width: 40px;
+  height: 48px;
+  fill: #FFFFFF;
+  stroke: var(--blue-ink);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 4px 6px rgba(4, 10, 30, 0.4));
+  animation: adv-kuciukai-slide 2.4s ease-in-out infinite;
+}
+
+@keyframes adv-kuciukai-slide {
+  0%, 100% { translate: -26px 0; rotate: -6deg; }
+  50% { translate: 26px 0; rotate: 6deg; }
+}
+
+.adv-kuciukai__chev {
+  width: 12px;
+  height: 12px;
+  border-top: 3.5px solid #FFFFFF;
+  border-left: 3.5px solid #FFFFFF;
+  border-radius: 2px;
+  filter: drop-shadow(0 2px 3px rgba(4, 10, 30, 0.5));
+  animation: adv-kuciukai-chev 1.2s ease-in-out infinite;
+}
+
+.adv-kuciukai__chev--l {
+  rotate: -45deg;
+  margin-right: 22px;
+}
+
+.adv-kuciukai__chev--r {
+  rotate: 135deg;
+  margin-left: 22px;
+}
+
+@keyframes adv-kuciukai-chev {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+/* =============================================
+   The counter and the arrow buttons, on the cloth
+   ============================================= */
+.adv-kuciukai__hud {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: var(--hud-top, 80%);
+  bottom: 8px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.adv-kuciukai__hud > * {
+  pointer-events: auto;
+}
+
+.adv-kuciukai__count {
+  display: grid;
+  flex: 0 1 auto;
+  grid-template-columns: repeat(12, minmax(0, 24px));
+  gap: 6px;
+  min-width: 0;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: inset 0 0 0 1.5px rgba(179, 50, 74, 0.14), 0 6px 14px -8px rgba(30, 50, 100, 0.35);
+}
+
+/* an empty place for a kūčiukas: a dashed little pillow */
+.adv-kuciukai__slot {
+  display: block;
+  aspect-ratio: 1.28;
+  border: 2px dashed rgba(150, 96, 52, 0.42);
+  border-radius: 42% / 48%;
+  background: rgba(255, 250, 240, 0.5);
+  rotate: -7deg;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.adv-kuciukai__slot:nth-child(even) {
+  rotate: 6deg;
+}
+
+/* a caught one: golden, a lighter top, three poppy seeds */
+.adv-kuciukai__slot.is-on {
+  border: 1.5px solid rgba(110, 56, 18, 0.55);
+  background:
+    radial-gradient(circle at 34% 38%, #2A2534 0 1.1px, rgba(42, 37, 52, 0) 1.6px),
+    radial-gradient(circle at 62% 30%, #2A2534 0 1px, rgba(42, 37, 52, 0) 1.5px),
+    radial-gradient(circle at 54% 58%, #2A2534 0 1px, rgba(42, 37, 52, 0) 1.5px),
+    radial-gradient(ellipse at 38% 30%, #FFE9B4 0%, #E7AE62 45%, #B26E31 100%);
+  box-shadow: 0 2px 3px rgba(110, 60, 20, 0.35);
+}
+
+.adv-kuciukai__arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #4A70B8 0%, #24438A 55%, #19346F 100%);
+  box-shadow:
+    0 8px 16px -6px rgba(14, 30, 71, 0.6),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.16),
+    inset 0 -4px 0 rgba(4, 10, 30, 0.28);
+  color: #FFFFFF;
+  cursor: pointer;
+  touch-action: none;
+  transition: scale 0.18s var(--spring), opacity 0.3s ease, box-shadow 0.2s ease;
+}
+
+.adv-kuciukai__arrow svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.adv-kuciukai__arrow:hover {
+  box-shadow:
+    0 10px 18px -6px rgba(14, 30, 71, 0.65),
+    inset 0 0 0 2px rgba(249, 226, 154, 0.5),
+    inset 0 -4px 0 rgba(4, 10, 30, 0.28);
+}
+
+.adv-kuciukai__arrow:active,
+.adv-kuciukai__arrow.is-held {
+  scale: 0.9;
+  background: radial-gradient(circle at 36% 30%, #5B82CC 0%, #2D4C8C 60%, #19346F 100%);
+}
+
+.adv-kuciukai__arrow:focus-visible {
+  outline: 3px solid var(--adv-gold, #EDBE4E);
+  outline-offset: 3px;
+}
+
+.adv-kuciukai.is-ending .adv-kuciukai__arrow,
+.adv-kuciukai.is-ended .adv-kuciukai__arrow {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* =============================================
+   The start
+   ============================================= */
+.adv-kuciukai__intro {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--zone-top, 20%);
+  height: var(--zone-h, 50%);
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 16px;
+  pointer-events: none;
+  transition: opacity 0.4s ease, translate 0.45s ease;
+}
+
+.adv-kuciukai__intro > * {
+  pointer-events: auto;
+}
+
+.adv-kuciukai__intro.is-gone {
+  opacity: 0;
+  translate: 0 -14px;
+}
+
+.adv-kuciukai__intro.is-gone > * {
+  pointer-events: none;
+}
+
+.adv-kuciukai__start {
+  gap: 10px;
+  min-height: 58px;
+  padding: 0 34px;
+  font-size: 18px;
+  animation: adv-kuciukai-call 1.9s ease-in-out infinite;
+}
+
+.adv-kuciukai__start::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: #3D2A00;
+  rotate: 45deg;
+}
+
+@keyframes adv-kuciukai-call {
+  0%, 100% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 0 0 0 0 rgba(249, 226, 154, 0.55); }
+  60% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 0 0 0 14px rgba(249, 226, 154, 0); }
+}
+
+.adv-kuciukai__start:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+/* level 2: what to catch and what to let fall */
+.adv-kuciukai__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+  max-width: 100%;
+}
+
+.adv-kuciukai__lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 46px;
+  padding: 0 14px 0 8px;
+  border-radius: 999px;
+  background: rgba(8, 18, 48, 0.72);
+  box-shadow: inset 0 0 0 2px rgba(237, 190, 78, 0.55);
+}
+
+.adv-kuciukai__lg--no {
+  box-shadow: inset 0 0 0 2px rgba(216, 71, 92, 0.6);
+}
+
+.adv-kuciukai__lg canvas {
+  width: 34px;
+  height: 34px;
+}
+
+.adv-kuciukai__lg b {
+  margin-left: 6px;
+  color: var(--adv-on-night, #F4F7FC);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.adv-kuciukai__lg--no b {
+  color: #FFC2CC;
+}
+
+/* =============================================
+   The end: the bowl on the table, the elf's word, the numbers
+   ============================================= */
+.adv-kuciukai__end {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--end-top, 20%);
+  height: var(--end-h, 50%);
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  padding: 6px 14px;
+  pointer-events: none;
+}
+
+.adv-kuciukai__end[hidden] {
+  display: none;
+}
+
+.adv-kuciukai__panel {
+  position: relative;
+  box-sizing: border-box;
+  width: min(440px, 100%);
+  padding: 30px 22px 18px;
+  border-radius: 26px;
+  background: linear-gradient(172deg, #FFFFFF 0%, #FBF7EE 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(237, 190, 78, 0.4), 0 30px 60px -20px rgba(4, 10, 30, 0.7);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(18px) scale(0.94);
+  transition: opacity 0.45s ease, transform 0.7s var(--spring);
+  pointer-events: auto;
+}
+
+.adv-kuciukai__end.is-on .adv-kuciukai__panel {
+  opacity: 1;
+  transform: none;
+}
+
+/* the elf in a golden diamond, the page's signature shape */
+.adv-kuciukai__crest {
+  position: absolute;
+  left: calc(50% - 22px);
+  top: -31px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #FBE9A9, var(--adv-gold, #EDBE4E));
+  box-shadow: 0 8px 16px -6px rgba(150, 100, 10, 0.5), inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+  rotate: 45deg;
+  overflow: hidden;
+}
+
+.adv-kuciukai__crest img {
+  position: absolute;
+  left: -14%;
+  top: -10%;
+  width: 128%;
+  height: 128%;
+  rotate: -45deg;
+}
+
+.adv-kuciukai__title {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(26px, 2vw + 16px, 34px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.adv-kuciukai__who {
+  margin: 8px 0 0;
+  color: var(--adv-red, #B3324A);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.adv-kuciukai__line {
+  margin: 2px 0 0;
+  color: var(--blue-ink);
+  font: italic 600 clamp(15.5px, 0.5vw + 12.5px, 19px) / 1.32 var(--serif, Georgia, serif);
+  text-wrap: balance;
+}
+
+.adv-kuciukai__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 12px 0 0;
+  color: var(--text-secondary, #52657E);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.adv-kuciukai__pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #F1F5FC;
+  box-shadow: inset 0 0 0 1.5px #D5E2F6;
+  color: var(--blue-ink);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.adv-kuciukai__pill.is-new {
+  background: linear-gradient(135deg, #FBE9A9, var(--adv-gold, #EDBE4E));
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+  color: #3D2A00;
+}
+
+.adv-kuciukai__btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.adv-kuciukai__btns .adv-go {
+  min-height: 48px;
+}
+
+.adv-kuciukai__btns .adv-go:focus-visible {
+  outline-color: var(--primary, #3565B0);
+}
+
+.adv-kuciukai__close {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid #D9CDB4;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, translate 0.25s var(--spring);
+}
+
+.adv-kuciukai__close:hover {
+  border-color: #B8A47C;
+  translate: 0 -2px;
+}
+
+.adv-kuciukai__close:focus-visible {
+  outline: 3px solid var(--primary, #3565B0);
+  outline-offset: 3px;
+}
+
+.adv-kuciukai__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =============================================
+   An upright phone
+   ============================================= */
+.adv-kuciukai.is-narrow .adv-kuciukai__hud {
+  left: 8px;
+  right: 8px;
+  gap: 6px;
+}
+
+.adv-kuciukai.is-narrow .adv-kuciukai__count {
+  grid-template-columns: repeat(12, minmax(0, 16px));
+  gap: 3px;
+  padding: 8px 9px;
+}
+
+.adv-kuciukai.is-narrow .adv-kuciukai__slot {
+  border-width: 1.5px;
+}
+
+.adv-kuciukai.is-narrow .adv-kuciukai__arrow {
+  width: 56px;
+  height: 56px;
+}
+
+.adv-kuciukai.is-narrow .adv-kuciukai__say {
+  font-size: 15px;
+}
+
+.adv-kuciukai.is-narrow .adv-kuciukai__panel {
+  padding: 18px 18px 18px;
+}
+
+/* =============================================
+   A phone lying on its side: arrows beside the field
+   ============================================= */
+.adv-kuciukai.is-low .adv-kuciukai__hud {
+  inset: 0;
+  display: block;
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__arrow {
+  position: absolute;
+  top: calc(var(--arrow-y, 50%) - 30px);
+  width: 60px;
+  height: 60px;
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__arrow--l {
+  left: calc(var(--col-w, 80px) / 2 - 30px);
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__arrow--r {
+  right: calc(var(--col-w, 80px) / 2 - 30px);
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__count {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--hud-top, 80%) + 3px);
+  grid-template-columns: repeat(12, minmax(0, 17px));
+  gap: 4px;
+  padding: 5px 12px;
+  translate: -50% 0;
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__say {
+  font-size: 14px;
+  -webkit-line-clamp: 2;
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__bubble {
+  padding: 6px 12px 7px;
+  border-radius: 14px;
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__intro {
+  gap: 10px;
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__start {
+  min-height: 52px;
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__end {
+  padding: 2px 14px;
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: min(640px, 100%);
+  padding: 8px 10px 8px 18px;
+  border-radius: 20px;
+  text-align: left;
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__crest {
+  display: none;
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__title {
+  font-size: 21px;
+}
+
+/* the elf says it right above, in his bubble: no name label needed here */
+.adv-kuciukai.is-low .adv-kuciukai__who {
+  display: none;
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__line {
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__words {
+  min-width: 0;
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__stats {
+  justify-content: flex-start;
+  gap: 4px 8px;
+  margin-top: 5px;
+  font-size: 12.5px;
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__pill {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.adv-kuciukai.is-low .adv-kuciukai__btns {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 0;
+}
+
+/* =============================================
+   Calm motion: nothing sways, flickers, hops or slides
+   ============================================= */
+.adv-kuciukai.is-calm .adv-kuciukai__glow,
+.adv-kuciukai.is-calm .adv-kuciukai__elfbody,
+.adv-kuciukai.is-calm .adv-kuciukai__tray,
+.adv-kuciukai.is-calm .adv-kuciukai__handsvg,
+.adv-kuciukai.is-calm .adv-kuciukai__chev,
+.adv-kuciukai.is-calm .adv-kuciukai__start {
+  animation: none !important;
+}
+
+.adv-kuciukai.is-calm .adv-kuciukai__handsvg {
+  translate: none;
+  rotate: none;
+}
+
+.adv-kuciukai.is-calm .adv-kuciukai__elfbody.is-giggle {
+  animation: adv-kuciukai-blink 0.9s ease-in-out !important;
+}
+
+@keyframes adv-kuciukai-blink {
+  50% { opacity: 0.6; }
+}
+
+.adv-kuciukai.is-calm .adv-kuciukai__bubble {
+  scale: 1;
+  transition: opacity 0.3s ease;
+}
+
+.adv-kuciukai.is-calm .adv-kuciukai__intro.is-gone {
+  translate: none;
+}
+
+.adv-kuciukai.is-calm .adv-kuciukai__panel,
+.adv-kuciukai.is-calm .adv-kuciukai__end.is-on .adv-kuciukai__panel {
+  transform: none;
+  transition: opacity 0.45s ease;
+}

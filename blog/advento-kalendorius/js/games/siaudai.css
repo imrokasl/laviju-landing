@@ -1,0 +1,909 @@
+/* Šiaudų vėrimas: a table by the window at the blue hour, a straw figure on one red
+   thread, the bundle of straws on a linen napkin and the elf on the wall.
+   Rectangles that depend on the box (--elf-*, --tools-*, --bundle-*, --end-*, --kb,
+   --ring, --face, --lamp-*) are set from js/games/siaudai.js. */
+
+.adv-game__root--siaudai {
+  background: #0B1638;
+}
+
+.adv-siaudai {
+  --ink: #2A2236;
+  --paper: #FFF8EA;
+  --paper-2: #F3E7CF;
+  --wood-ink: #4A2C12;
+  --spring: cubic-bezier(0.34, 1.45, 0.6, 1);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0B1638;
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.adv-siaudai__scene,
+.adv-siaudai__canvas,
+.adv-siaudai__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.adv-siaudai__scenesvg {
+  display: block;
+}
+
+.adv-siaudai__canvas {
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+/* the lamp's warm breath on the work */
+.adv-siaudai__glow {
+  z-index: 1;
+  background: radial-gradient(circle var(--lamp-r, 400px) at var(--lamp-x, 50%) var(--lamp-y, 60%), rgba(255, 196, 120, 0.16), rgba(255, 180, 96, 0.05) 45%, rgba(255, 180, 96, 0) 70%);
+  animation: adv-siaudai-flicker 5.2s ease-in-out infinite;
+}
+
+@keyframes adv-siaudai-flicker {
+  0%, 100% { opacity: 1; }
+  30% { opacity: 0.86; }
+  34% { opacity: 0.97; }
+  60% { opacity: 0.9; }
+  78% { opacity: 1; }
+}
+
+/* =============================================
+   The knots: real buttons over the drawn balls
+   ============================================= */
+.adv-siaudai__knots {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.adv-siaudai__knots.is-off {
+  visibility: hidden;
+}
+
+.adv-siaudai__knot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--kb, 52px);
+  height: var(--kb, 52px);
+  margin: calc(var(--kb, 52px) / -2) 0 0 calc(var(--kb, 52px) / -2);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.adv-siaudai__knot::before,
+.adv-siaudai__knot::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--ring, 40px);
+  height: var(--ring, 40px);
+  margin: calc(var(--ring, 40px) / -2) 0 0 calc(var(--ring, 40px) / -2);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.adv-siaudai__knot::before {
+  opacity: 0;
+  box-shadow: 0 0 0 2.5px rgba(255, 233, 166, 0.95), 0 0 18px 4px rgba(237, 190, 78, 0.6), inset 0 0 12px rgba(255, 220, 140, 0.45);
+}
+
+.adv-siaudai__knot.is-go::before {
+  animation: adv-siaudai-pulse 1.6s ease-in-out infinite;
+}
+
+.adv-siaudai__knot.is-again::before {
+  box-shadow: 0 0 0 2px rgba(199, 213, 240, 0.9), 0 0 14px 3px rgba(124, 154, 214, 0.55);
+  animation: adv-siaudai-pulse 2.2s ease-in-out infinite;
+}
+
+.adv-siaudai__knot.is-hint::before {
+  box-shadow: 0 0 0 3px #FFF1BF, 0 0 26px 8px rgba(237, 190, 78, 0.8), inset 0 0 14px rgba(255, 230, 160, 0.6);
+  animation: adv-siaudai-hint 1s ease-in-out infinite;
+}
+
+.adv-siaudai__knot.is-nope::before {
+  box-shadow: 0 0 0 2.5px rgba(255, 160, 176, 0.95), 0 0 16px 4px rgba(179, 50, 74, 0.6);
+  animation: adv-siaudai-nope 0.45s ease-out;
+}
+
+/* where the needle waits: a quiet silver halo */
+.adv-siaudai__knot.is-here::after {
+  box-shadow: 0 0 0 1.5px rgba(244, 247, 252, 0.55), 0 0 12px 2px rgba(244, 247, 252, 0.22);
+}
+
+@keyframes adv-siaudai-pulse {
+  0%, 100% { opacity: 0.4; scale: 0.82; }
+  50% { opacity: 1; scale: 1.1; }
+}
+
+@keyframes adv-siaudai-hint {
+  0%, 100% { opacity: 0.75; scale: 0.95; }
+  50% { opacity: 1; scale: 1.28; }
+}
+
+@keyframes adv-siaudai-nope {
+  0% { opacity: 1; scale: 0.9; }
+  100% { opacity: 0; scale: 1.35; }
+}
+
+@media (hover: hover) {
+  .adv-siaudai__knot:hover::before {
+    opacity: 0.7;
+  }
+}
+
+.adv-siaudai__knot:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+/* =============================================
+   The pointing hand (first move, hints)
+   ============================================= */
+.adv-siaudai__hand {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  width: 54px;
+  height: 70px;
+  margin: -3px 0 0 -15px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  filter: drop-shadow(0 6px 8px rgba(4, 10, 30, 0.45));
+}
+
+.adv-siaudai__hand.is-on {
+  opacity: 1;
+}
+
+.adv-siaudai__handin {
+  width: 100%;
+  height: 100%;
+  transform-origin: 15px 3px;
+}
+
+.adv-siaudai__hand.is-on .adv-siaudai__handin {
+  animation: adv-siaudai-tap 1.35s ease-in-out infinite;
+}
+
+@keyframes adv-siaudai-tap {
+  0% { transform: translate(14px, 22px) rotate(4deg); }
+  42% { transform: translate(2px, 4px); }
+  52% { transform: translate(2px, 4px) scale(0.9); }
+  62% { transform: translate(2px, 4px); }
+  100% { transform: translate(14px, 22px) rotate(4deg); }
+}
+
+.adv-siaudai__handsvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* =============================================
+   "Vienu siūlu!" – the gold star
+   ============================================= */
+.adv-siaudai__star {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 30%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.adv-siaudai__starsvg {
+  width: clamp(54px, 7vmin, 78px);
+  height: auto;
+  filter: drop-shadow(0 0 14px rgba(237, 190, 78, 0.85)) drop-shadow(0 6px 8px rgba(4, 10, 30, 0.35));
+}
+
+.adv-siaudai__star span {
+  padding: 3px 14px 5px;
+  border-radius: 999px;
+  background: rgba(8, 18, 48, 0.72);
+  color: var(--adv-gold-light, #F9E29A);
+  font: italic 600 clamp(17px, 1vw + 12px, 23px) / 1.2 var(--serif, Georgia, serif);
+  white-space: nowrap;
+  box-shadow: 0 0 0 1.5px rgba(249, 226, 154, 0.45), 0 8px 18px rgba(4, 10, 30, 0.35);
+}
+
+/* =============================================
+   On the wall: yesterday's work hanging from a nail
+   ============================================= */
+.adv-siaudai__pic {
+  position: absolute;
+  left: var(--pic-x);
+  top: var(--pic-y);
+  z-index: 5;
+  width: var(--pic-w);
+  height: var(--pic-h);
+  pointer-events: none;
+  transform-origin: 50% -14px;
+  animation: adv-siaudai-hang 6.5s ease-in-out infinite;
+}
+
+.adv-siaudai__pic[hidden] {
+  display: none;
+}
+
+.adv-siaudai__pic::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 1.6px;
+  height: 22px;
+  margin-left: -0.8px;
+  background: #B3324A;
+}
+
+.adv-siaudai__pic::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -19px;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F3D58A, #B8862F 60%, #6E4B12);
+  box-shadow: 0 2px 3px rgba(4, 10, 30, 0.5);
+}
+
+.adv-siaudai__picimg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 0;
+  filter: drop-shadow(4px 10px 8px rgba(4, 8, 24, 0.5));
+}
+
+@keyframes adv-siaudai-hang {
+  0%, 100% { rotate: -2deg; }
+  50% { rotate: 2deg; }
+}
+
+/* =============================================
+   The elf and his bubble
+   ============================================= */
+.adv-siaudai__elf {
+  position: absolute;
+  left: var(--elf-x);
+  top: var(--elf-y);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: var(--elf-w);
+  height: var(--elf-h);
+  pointer-events: none;
+}
+
+.adv-siaudai__portrait {
+  position: relative;
+  flex: none;
+  width: var(--face, 64px);
+  height: var(--face, 64px);
+  animation: adv-siaudai-bob 4.6s ease-in-out infinite;
+}
+
+.adv-siaudai__portrait::before {
+  content: '';
+  position: absolute;
+  inset: 8% 6% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 55%, rgba(255, 210, 140, 0.42), rgba(255, 190, 110, 0.12) 55%, rgba(255, 190, 110, 0) 72%);
+}
+
+.adv-siaudai__face {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(4, 10, 30, 0.45));
+}
+
+@keyframes adv-siaudai-bob {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -3px; rotate: -1.5deg; }
+}
+
+.adv-siaudai__bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 520px;
+  margin: 0;
+  padding: 8px 15px 9px;
+  border-radius: 18px;
+  background: linear-gradient(170deg, #FFFCF4 0%, var(--paper) 60%, #F6ECD6 100%);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px rgba(196, 160, 104, 0.35), 0 12px 26px rgba(3, 9, 30, 0.42);
+}
+
+/* the tail, pointing at the elf */
+.adv-siaudai__bubble::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 3px;
+  background: #FFFBF1;
+  box-shadow: -1.5px 1.5px 0 0 rgba(196, 160, 104, 0.32);
+  transform: rotate(45deg);
+}
+
+.adv-siaudai__who {
+  display: block;
+  color: var(--adv-red, #B3324A);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.adv-siaudai__line {
+  display: -webkit-box;
+  overflow: hidden;
+  font: italic 600 clamp(15px, 0.45vw + 12.5px, 18.5px) / 1.27 var(--serif, Georgia, serif);
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* a tall side panel: the elf above, his bubble under him */
+.adv-siaudai.is-side:not(.is-low) .adv-siaudai__elf {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.adv-siaudai.is-side:not(.is-low) .adv-siaudai__portrait {
+  align-self: center;
+}
+
+.adv-siaudai.is-side:not(.is-low) .adv-siaudai__bubble {
+  flex: none;
+  padding: 11px 17px 13px;
+  text-align: center;
+}
+
+.adv-siaudai.is-side:not(.is-low) .adv-siaudai__bubble::before {
+  left: 50%;
+  top: -6px;
+  margin: 0 0 0 -7px;
+  box-shadow: -1.5px -1.5px 0 0 rgba(196, 160, 104, 0.32);
+}
+
+.adv-siaudai.is-side:not(.is-low) .adv-siaudai__line {
+  -webkit-line-clamp: 4;
+}
+
+.adv-siaudai.is-low .adv-siaudai__bubble {
+  padding: 6px 12px 7px;
+}
+
+.adv-siaudai.is-low .adv-siaudai__line {
+  font-size: 14.5px;
+  -webkit-line-clamp: 4;
+}
+
+.adv-siaudai.is-narrow .adv-siaudai__line {
+  font-size: 15.5px;
+}
+
+/* =============================================
+   Tools: Atgal, Patark, Surišk mazgą
+   ============================================= */
+.adv-siaudai__tools {
+  position: absolute;
+  left: var(--tools-x);
+  top: var(--tools-y);
+  z-index: 6;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 8px;
+  width: var(--tools-w);
+  height: var(--tools-h);
+  transition: opacity 0.3s ease;
+}
+
+.adv-siaudai.is-side .adv-siaudai__tools {
+  justify-content: stretch;
+}
+
+.adv-siaudai__tool {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 66px;
+  height: 100%;
+  padding: 0 10px 3px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FFFBF2 0%, #F4E9D3 100%);
+  color: var(--wood-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px rgba(176, 134, 78, 0.35), inset 0 -3px 0 rgba(176, 134, 78, 0.28), 0 8px 16px -6px rgba(10, 4, 0, 0.6);
+  touch-action: manipulation;
+  transition: translate 0.25s var(--spring), scale 0.15s ease, opacity 0.2s ease;
+}
+
+.adv-siaudai.is-side .adv-siaudai__tool {
+  flex: 1;
+  flex-direction: row;
+  gap: 8px;
+  font-size: 14.5px;
+}
+
+.adv-siaudai__tool[hidden] {
+  display: none;
+}
+
+@media (hover: hover) {
+  .adv-siaudai__tool:not(.is-off):hover {
+    translate: 0 -2px;
+  }
+}
+
+.adv-siaudai__tool:not(.is-off):active {
+  scale: 0.95;
+}
+
+.adv-siaudai__tool.is-off {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.adv-siaudai__tool:focus-visible,
+.adv-siaudai__close:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+.adv-siaudai__icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.adv-siaudai__icon--fill {
+  fill: #C9952C;
+  stroke: none;
+}
+
+.adv-siaudai__hint .adv-siaudai__icon--fill {
+  filter: drop-shadow(0 0 3px rgba(237, 190, 78, 0.55));
+}
+
+.adv-siaudai__tie {
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  min-height: 48px;
+  height: 100%;
+  padding: 0 16px;
+  white-space: nowrap;
+  animation: adv-siaudai-glow 1.8s ease-in-out infinite;
+}
+
+.adv-siaudai__tie .adv-siaudai__icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.1;
+}
+
+.adv-siaudai__tie[hidden] {
+  display: none;
+}
+
+@keyframes adv-siaudai-glow {
+  0%, 100% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 0 0 0 0 rgba(249, 226, 154, 0); }
+  50% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 0 0 0 7px rgba(249, 226, 154, 0.22); }
+}
+
+.adv-siaudai.is-stack .adv-siaudai__tools.is-ready .adv-siaudai__undo {
+  min-width: 56px;
+}
+
+.adv-siaudai.is-narrow .adv-siaudai__tools.is-ready .adv-siaudai__undo .adv-siaudai__toolname {
+  display: none;
+}
+
+/* on a narrow phone the golden button keeps only its words, so they never touch its edge */
+.adv-siaudai.is-narrow .adv-siaudai__tie {
+  padding: 0 10px;
+  font-size: 16px;
+}
+
+.adv-siaudai.is-narrow .adv-siaudai__tie .adv-siaudai__icon {
+  display: none;
+}
+
+.adv-siaudai.is-side .adv-siaudai__tools.is-ready .adv-siaudai__undo {
+  flex: 0.55;
+}
+
+.adv-siaudai__tools.is-busy {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* =============================================
+   The bundle of straws with its paper tag
+   ============================================= */
+.adv-siaudai__bundle {
+  position: absolute;
+  left: var(--bundle-x);
+  top: var(--bundle-y);
+  z-index: 5;
+  width: var(--bundle-w);
+  height: var(--bundle-h);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.adv-siaudai__sheaf {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.adv-siaudai__tag {
+  position: absolute;
+  right: 4%;
+  top: 8%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 6px 4px 16px;
+  border-radius: 6px 10px 10px 6px;
+  background: linear-gradient(180deg, #FFFBF1, #F1E3C6);
+  color: #5A3A1A;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgba(176, 134, 78, 0.45), 0 5px 10px -3px rgba(10, 4, 0, 0.5);
+  rotate: 4deg;
+}
+
+/* the punched hole and the red string to the bundle */
+.adv-siaudai__tag::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: #6A4523;
+  box-shadow: 0 0 0 1.5px #C9A15E;
+}
+
+.adv-siaudai__tag::after {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: 50%;
+  width: 26px;
+  height: 2px;
+  margin-top: 2px;
+  border-radius: 2px;
+  background: #B3324A;
+  rotate: 26deg;
+  transform-origin: 100% 50%;
+}
+
+.adv-siaudai__tag-n {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FBE9A9, var(--adv-gold, #EDBE4E));
+  color: #3D2A00;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.adv-siaudai__tag-n[hidden] {
+  display: none;
+}
+
+.adv-siaudai.is-low .adv-siaudai__tag {
+  top: 2%;
+  font-size: 11.5px;
+}
+
+.adv-siaudai.is-low .adv-siaudai__tag-n {
+  min-width: 22px;
+  height: 22px;
+  font-size: 13.5px;
+}
+
+.adv-siaudai.is-ended .adv-siaudai__tools,
+.adv-siaudai.is-ended .adv-siaudai__pic,
+.adv-siaudai.is-ended:not(.is-endroom) .adv-siaudai__bundle {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+/* =============================================
+   The end
+   ============================================= */
+.adv-siaudai__end {
+  position: absolute;
+  left: var(--end-x);
+  top: var(--end-y);
+  z-index: 7;
+  display: grid;
+  place-items: center;
+  width: var(--end-w);
+  height: var(--end-h);
+  pointer-events: none;
+}
+
+.adv-siaudai.is-stack .adv-siaudai__end {
+  align-items: end;
+}
+
+.adv-siaudai__end[hidden] {
+  display: none;
+}
+
+.adv-siaudai__card {
+  width: min(420px, 100%);
+  padding: 18px 20px 18px;
+  border-radius: 24px;
+  background: linear-gradient(170deg, #FFFCF4 0%, var(--paper) 60%, #F5EAD3 100%);
+  text-align: center;
+  box-shadow: inset 0 0 0 1.5px rgba(196, 160, 104, 0.35), 0 26px 56px -18px rgba(3, 9, 30, 0.75);
+  opacity: 0;
+  transform: translateY(16px) scale(0.95);
+  transition: opacity 0.45s ease, transform 0.7s var(--spring);
+  pointer-events: auto;
+}
+
+.adv-siaudai__end.is-on .adv-siaudai__card {
+  opacity: 1;
+  transform: none;
+}
+
+.adv-siaudai__endtitle {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(21px, 1.4vw + 13px, 28px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.adv-siaudai__stars {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 8px 0 0;
+}
+
+.adv-siaudai__starrow {
+  display: flex;
+  gap: 4px;
+}
+
+.adv-siaudai__ministar {
+  width: 26px;
+  height: 26px;
+  fill: rgba(176, 134, 78, 0.18);
+  stroke: rgba(176, 134, 78, 0.6);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.adv-siaudai__ministar.is-on {
+  fill: var(--adv-gold, #EDBE4E);
+  stroke: #A8781E;
+  filter: drop-shadow(0 0 5px rgba(237, 190, 78, 0.65));
+}
+
+.adv-siaudai__startext {
+  color: #6B4A00;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.adv-siaudai__total {
+  margin: 4px 0 0;
+  color: #6E5A44;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.adv-siaudai__total[hidden] {
+  display: none;
+}
+
+.adv-siaudai__endbtns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.adv-siaudai__endbtns .adv-go {
+  min-height: 48px;
+}
+
+.adv-siaudai__endbtns .adv-go:focus-visible {
+  outline-color: var(--primary, #3565B0);
+}
+
+.adv-siaudai__close {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid rgba(176, 134, 78, 0.45);
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, translate 0.25s var(--spring);
+}
+
+.adv-siaudai__close:focus-visible {
+  outline-color: var(--primary, #3565B0);
+}
+
+@media (hover: hover) {
+  .adv-siaudai__close:hover {
+    border-color: rgba(176, 134, 78, 0.8);
+    translate: 0 -2px;
+  }
+}
+
+.adv-siaudai.is-low .adv-siaudai__card {
+  padding: 12px 14px;
+}
+
+.adv-siaudai.is-low .adv-siaudai__endtitle {
+  font-size: 20px;
+}
+
+.adv-siaudai.is-low .adv-siaudai__endbtns {
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.adv-siaudai.is-low .adv-siaudai__ministar {
+  width: 20px;
+  height: 20px;
+}
+
+.adv-siaudai__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =============================================
+   Calm motion: things fade, nothing swings or bounces
+   ============================================= */
+.adv-siaudai.is-calm .adv-siaudai__glow,
+.adv-siaudai.is-calm .adv-siaudai__pic,
+.adv-siaudai.is-calm .adv-siaudai__portrait,
+.adv-siaudai.is-calm .adv-siaudai__tie {
+  animation: none;
+}
+
+.adv-siaudai.is-calm .adv-siaudai__knot.is-go::before,
+.adv-siaudai.is-calm .adv-siaudai__knot.is-again::before,
+.adv-siaudai.is-calm .adv-siaudai__knot.is-hint::before {
+  animation-name: adv-siaudai-fade;
+}
+
+.adv-siaudai.is-calm .adv-siaudai__knot.is-nope::before {
+  animation-name: adv-siaudai-fade-out;
+}
+
+/* the site's own stylesheet cuts every CSS animation short under reduced motion,
+   so in calm mode the rings simply stay lit instead of pulsing */
+.adv-siaudai.is-calm .adv-siaudai__knot.is-go::before,
+.adv-siaudai.is-calm .adv-siaudai__knot.is-again::before {
+  opacity: 0.85;
+}
+
+.adv-siaudai.is-calm .adv-siaudai__knot.is-hint::before,
+.adv-siaudai.is-calm .adv-siaudai__knot.is-nope::before {
+  opacity: 1;
+}
+
+@keyframes adv-siaudai-fade {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes adv-siaudai-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.adv-siaudai.is-calm .adv-siaudai__hand.is-on .adv-siaudai__handin {
+  animation: adv-siaudai-fade 1.6s ease-in-out infinite;
+  transform: translate(6px, 10px);
+}
+
+.adv-siaudai.is-calm .adv-siaudai__tool,
+.adv-siaudai.is-calm .adv-siaudai__close {
+  transition: opacity 0.2s ease;
+  translate: none !important;
+  scale: none !important;
+}
+
+.adv-siaudai.is-calm .adv-siaudai__card {
+  transform: none;
+  transition: opacity 0.45s ease;
+}
