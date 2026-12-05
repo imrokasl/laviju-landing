@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://laviju.lt/</loc>
-    <lastmod>2026-09-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://laviju.lt/docs/</loc>
@@ -51,5 +51,17 @@
   <url>
     <loc>https://laviju.lt/namas/</loc>
     <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://laviju.lt/privacy/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://laviju.lt/terms/</loc>
+    <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://laviju.lt/data-rights/</loc>
+    <lastmod>2026-11-22</lastmod>
   </url>
 </urlset>

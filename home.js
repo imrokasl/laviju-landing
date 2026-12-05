@@ -12,13 +12,59 @@
 
   // ---------------------------------------------
   // The main button follows the device: Google Play on an Android phone or
-  // tablet, sign-up in the browser everywhere else (there is no App Store
-  // version yet). Without this script the button opens sign-up for everyone.
+  // tablet, sign-up in the browser everywhere else. Without this script the
+  // button opens sign-up for everyone.
+  //
+  // The iPhone app is in App Store review. Until it is live, the closing card
+  // shows its badge as „Jau greitai“ (not a link), and an iPhone or iPad gets
+  // the browser route there instead of Google Play: sign-up in Safari and how
+  // to put Laviju on the home screen. When the app is live, this one line is
+  // the change — put the address in, and the badge becomes the store link and
+  // iPhone visitors are sent there:
   // ---------------------------------------------
-  if (/Android/i.test(navigator.userAgent)) {
+  const APP_STORE_URL = null; // when live: 'https://apps.apple.com/app/id6840569679'
+  const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.laviju.app';
+
+  const userAgent = navigator.userAgent;
+  const isAndroid = /Android/i.test(userAgent);
+  // iPadOS Safari introduces itself as a Mac; only the touch screen gives it away
+  const isIOS = /iPhone|iPad|iPod/i.test(userAgent) || (/Macintosh/i.test(userAgent) && navigator.maxTouchPoints > 1);
+  const googlePlayBadge = document.getElementById('cta-google-play');
+  const appStoreBadge = document.getElementById('cta-app-store');
+
+  if (APP_STORE_URL && appStoreBadge) {
+    const storeLink = document.createElement('a');
+    storeLink.id = appStoreBadge.id;
+    storeLink.className = appStoreBadge.className.replace('store-badge--disabled', '').trim();
+    storeLink.href = APP_STORE_URL;
+    storeLink.target = '_blank';
+    storeLink.rel = 'noopener noreferrer';
+    storeLink.setAttribute('aria-label', 'Atsisiųsti Laviju iš App Store');
+    storeLink.innerHTML = appStoreBadge.innerHTML;
+    storeLink.querySelector('small').textContent = 'Atsisiųsti dabar';
+    appStoreBadge.replaceWith(storeLink);
+  }
+
+  const appLink = isAndroid ? GOOGLE_PLAY_URL : (isIOS && APP_STORE_URL) || null;
+  if (appLink) {
     document.querySelectorAll('[data-app-link]').forEach((link) => {
-      link.href = 'https://play.google.com/store/apps/details?id=com.laviju.app';
+      link.href = appLink;
     });
+  }
+
+  // Each phone sees only its own store
+  const appStoreItem = document.getElementById('cta-app-store');
+  if (isAndroid && appStoreItem) appStoreItem.hidden = true;
+
+  if (isIOS) {
+    if (googlePlayBadge) googlePlayBadge.hidden = true;
+    if (!APP_STORE_URL) {
+      document.querySelectorAll('[data-ios-label]').forEach((label) => {
+        label.textContent = label.dataset.iosLabel;
+      });
+      const hint = document.getElementById('cta-ios-hint');
+      if (hint) hint.hidden = false;
+    }
   }
 
   // ---------------------------------------------

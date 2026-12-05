@@ -40,11 +40,27 @@
   handleNavScroll();
 
   // --- Mobile menu toggle ---
+  // The open menu is a modal dialog, so everything a screen reader or the
+  // keyboard can reach while it is open lives inside it, its own close button
+  // included. That button is drawn exactly where the menu button's X was (the
+  // menu button hides meanwhile), focused on open; Tab stays inside, Escape
+  // closes, and focus goes back to the menu button.
   const menuBtn = document.getElementById('nav-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
   const navLogo = document.getElementById('nav-logo');
   const desktopNavLinks = document.getElementById('nav-links');
   const mobileMenuLinks = Array.from(mobileMenu.querySelectorAll('.mobile-menu__link'));
+  let menuClose = mobileMenu.querySelector('.mobile-menu__close');
+  if (!menuClose) {
+    // Pages whose markup predates the button get the same one
+    menuClose = document.createElement('button');
+    menuClose.type = 'button';
+    menuClose.className = 'mobile-menu__close';
+    menuClose.setAttribute('aria-label', 'Uždaryti meniu');
+    menuClose.innerHTML = '<span></span><span></span>';
+    mobileMenu.insertBefore(menuClose, mobileMenu.firstChild);
+  }
+  const menuFocusables = [menuClose].concat(mobileMenuLinks);
   const pageRegions = Array.from(document.body.children).filter(function (element) {
     return element !== nav && element !== mobileMenu && element.tagName !== 'SCRIPT';
   });
@@ -52,59 +68,63 @@
 
   function setMenuOpen(nextOpen) {
     menuOpen = nextOpen;
+    if (menuOpen) {
+      // Put the dialog's X over the menu button, wherever the nav has it now
+      const box = menuBtn.getBoundingClientRect();
+      mobileMenu.style.setProperty('--menu-btn-top', box.top + 'px');
+      mobileMenu.style.setProperty('--menu-btn-left', box.left + 'px');
+    }
     mobileMenu.classList.toggle('mobile-menu--open', menuOpen);
+    nav.classList.toggle('nav--menu-open', menuOpen);
     mobileMenu.setAttribute('aria-hidden', String(!menuOpen));
     menuBtn.setAttribute('aria-expanded', String(menuOpen));
-    menuBtn.setAttribute('aria-label', menuOpen ? 'Uždaryti meniu' : 'Atidaryti meniu');
     navLogo.inert = menuOpen;
     desktopNavLinks.inert = menuOpen;
+    menuBtn.inert = menuOpen;
     pageRegions.forEach(function (element) {
       element.inert = menuOpen;
     });
 
-    const spans = menuBtn.querySelectorAll('span');
     if (menuOpen) {
-      spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-      spans[1].style.opacity = '0';
-      spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
       document.body.style.overflow = 'hidden';
-      window.requestAnimationFrame(function () {
-        mobileMenuLinks[0]?.focus();
-      });
+      menuClose.focus();
     } else {
-      spans[0].style.transform = '';
-      spans[1].style.opacity = '';
-      spans[2].style.transform = '';
       document.body.style.overflow = '';
     }
   }
 
-  function toggleMenu() {
-    setMenuOpen(!menuOpen);
+  function closeMenuToButton() {
+    setMenuOpen(false);
+    menuBtn.focus({ preventScroll: true });
   }
 
-  menuBtn.addEventListener('click', toggleMenu);
+  menuBtn.addEventListener('click', function () {
+    setMenuOpen(!menuOpen);
+  });
+
+  menuClose.addEventListener('click', closeMenuToButton);
 
   // Close mobile menu on link click
   mobileMenuLinks.forEach(function (link) {
     link.addEventListener('click', function () {
-      if (menuOpen) setMenuOpen(false);
+      if (menuOpen) closeMenuToButton();
     });
   });
 
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && menuOpen) {
-      setMenuOpen(false);
-      menuBtn.focus();
+      closeMenuToButton();
       return;
     }
 
     if (event.key === 'Tab' && menuOpen) {
-      const focusableElements = [menuBtn].concat(mobileMenuLinks);
-      const firstElement = focusableElements[0];
-      const lastElement = focusableElements[focusableElements.length - 1];
+      const firstElement = menuFocusables[0];
+      const lastElement = menuFocusables[menuFocusables.length - 1];
 
-      if (event.shiftKey && document.activeElement === firstElement) {
+      if (!mobileMenu.contains(document.activeElement)) {
+        event.preventDefault();
+        firstElement.focus();
+      } else if (event.shiftKey && document.activeElement === firstElement) {
         event.preventDefault();
         lastElement.focus();
       } else if (!event.shiftKey && document.activeElement === lastElement) {
