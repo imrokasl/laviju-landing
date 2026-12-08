@@ -649,6 +649,96 @@
   justify-content: center;
 }
 
+/* ---------- The fifth part, printables: across the grid, three sheets fanned ---------- */
+.lp-feats .lp-print {
+  grid-column: 1 / -1;
+}
+
+.lp-feats .lp-print .feat__media {
+  flex: 1.25 1 0;
+  min-height: 330px;
+}
+
+.lp-feats .lp-print .feat__body {
+  flex: 1 1 0;
+  padding: 32px;
+}
+
+/* The sheets need the whole wide stage, not the square one */
+.lp-print .art__stage {
+  width: 100cqw;
+  height: 100cqh;
+}
+
+.lp-print .art__blob {
+  inset: 12% 16%;
+}
+
+.lp-print__sheet {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 30%;
+  height: auto;
+  border-radius: 3px;
+  rotate: var(--r, 0deg);
+  box-shadow: 0 18px 30px -16px rgba(30, 42, 58, 0.42), 0 2px 6px rgba(30, 42, 58, 0.08);
+  transition: translate 0.8s var(--ease-out), rotate 0.8s var(--ease-out);
+}
+
+.feat__card:hover .lp-print__sheet:nth-of-type(1) { translate: -6px -6px; rotate: calc(var(--r) - 2deg); }
+.feat__card:hover .lp-print__sheet:nth-of-type(2) { translate: 0 -10px; }
+.feat__card:hover .lp-print__sheet:nth-of-type(3) { translate: 6px -6px; rotate: calc(var(--r) + 2deg); }
+
+.lp-print .art__stk {
+  z-index: 2;
+}
+
+.lp-print__link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--lilac-ink);
+  font-size: 15.5px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.lp-print__link svg {
+  width: 18px;
+  height: 18px;
+  transition: translate 0.3s var(--ease-out);
+}
+
+.lp-print__link:hover svg {
+  translate: 4px 0;
+}
+
+/* Stacked, as the other four cards are below 1180px */
+@media (max-width: 1180px) {
+  .lp-feats .lp-print .feat__media {
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .lp-feats .lp-print .feat__body {
+    padding: 26px 26px 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .lp-feats .lp-print .feat__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .lp-print__sheet {
+    width: 32%;
+  }
+}
+
 /* ---------- Price: two sheets ---------- */
 .lp-plans {
   display: grid;
@@ -1117,6 +1207,24 @@
   .lp-page .lp-feats .feat__text {
     font-size: 14.5px;
     line-height: 1.5;
+  }
+
+  /* The printables card shows one sheet, as the others show one sticker */
+  .lp-page .lp-feats .lp-print .art__stk,
+  .lp-page .lp-feats .lp-print .lp-print__sheet:not(:nth-of-type(2)) {
+    display: none;
+  }
+
+  .lp-page .lp-feats .lp-print .lp-print__sheet {
+    left: 50%;
+    top: 50%;
+    width: 64%;
+    translate: -50% -50%;
+    rotate: -4deg;
+  }
+
+  .lp-page .lp-feats .lp-print__link {
+    font-size: 14.5px;
   }
 
   .lp-page .lp-numbers {
