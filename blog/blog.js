@@ -75,6 +75,20 @@
     }, { passive: true });
   }
 
+  // ---------------------------------------------
+  // The closing card: each phone sees only its own store, a computer both.
+  // The home page loads this file too, but its badges have no data-store:
+  // /home.js hides them itself.
+  // ---------------------------------------------
+  const userAgent = navigator.userAgent;
+  const isAndroid = /Android/i.test(userAgent);
+  // iPadOS Safari introduces itself as a Mac; only the touch screen gives it away
+  const isIOS = /iPhone|iPad|iPod/i.test(userAgent) || (/Macintosh/i.test(userAgent) && navigator.maxTouchPoints > 1);
+  const otherStore = isAndroid ? 'app-store' : isIOS ? 'google-play' : null;
+  if (otherStore) {
+    document.querySelectorAll(`[data-store="${otherStore}"]`).forEach((badge) => { badge.hidden = true; });
+  }
+
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const lerp = (a, b, t) => a + (b - a) * t;
   const smoothstep = (edge0, edge1, x) => {

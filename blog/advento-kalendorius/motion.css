@@ -385,9 +385,9 @@
   aspect-ratio: 328 / 596;
   --t: 0.3725;
   --k: 1.06;
-  /* beside the two buttons (together 457px wide, in the middle): his waving mitten, the right edge of
+  /* beside the three buttons (together 625px wide, in the middle): his waving mitten, the right edge of
      the picture, stays 22px short of them at every width */
-  --x: calc(50% - 250px - var(--m) * 0.0613);
+  --x: calc(50% - 334px - var(--m) * 0.0613);
   --s: 0.5;
   --rise: 58px;
   translate: -71.8% calc(var(--low) * var(--rise));

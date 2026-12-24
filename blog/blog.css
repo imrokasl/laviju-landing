@@ -4440,6 +4440,11 @@ a:hover .art__stk:nth-of-type(even) { translate: 0 -3px; scale: 1.06; }
   background: var(--text);
 }
 
+/* A phone sees only its own store (blog.js) */
+.b-cta__store[hidden] {
+  display: none;
+}
+
 .b-cta__stk {
   position: absolute;
   z-index: 2;
