@@ -3,7 +3,7 @@
     {
       "url": "/blog/advento-kalendorius/",
       "title": "Advento sodas: šiemet Kalėdos neateis. Jos užaugs",
-      "kind": "Savaitės tema",
+      "kind": "Žiemos tema",
       "meta": "Žaidimai · 24 durelės · 8 žaidimai",
       "image": "/blog/assets/advento-kalendorius/nykstukas.webp",
       "tint": "sky"
@@ -12,7 +12,7 @@
       "url": "/blog/pyragu-diena/",
       "title": "Pyragų diena: mažos rankos – didelis pyragas",
       "kind": "Straipsnis",
-      "meta": "Kasdienybė · 1 receptas · 8 min",
+      "meta": "Kasdienybė · 1 receptas · 8 min.",
       "image": "/blog/assets/pyragu-diena/pyragas-virsus.webp",
       "tint": "butter"
     },
@@ -20,7 +20,7 @@
       "url": "/blog/velines/",
       "title": "Vėlinės: ką pasakyti vaikui apie tuos, kurių nebėra",
       "kind": "Straipsnis",
-      "meta": "Tėvams · 7 klausimai · 12 min",
+      "meta": "Tėvams · 7 klausimai · 12 min.",
       "image": "/blog/assets/velines/zvakes.webp",
       "tint": "lilac"
     },
@@ -28,7 +28,7 @@
       "url": "/blog/moliugadienis/",
       "title": "Moliūgadienis: vienas moliūgas – visa diena kartu",
       "kind": "Straipsnis",
-      "meta": "Žaidimai · 6 idėjos · 6 min",
+      "meta": "Žaidimai · 6 idėjos · 6 min.",
       "image": "/blog/assets/moliugadienis/moliugai.webp",
       "tint": "peach"
     },
@@ -36,7 +36,7 @@
       "url": "/blog/maziau-veiklu-daugiau-kalbejimosi/",
       "title": "Mažiau veiklų – daugiau kalbėjimosi",
       "kind": "Straipsnis",
-      "meta": "Kalba · 5 situacijos · 5 min",
+      "meta": "Kalba · 5 situacijos · 5 min.",
       "image": "/blog/assets/stickers/book-teddy.webp",
       "tint": "sage"
     },
@@ -44,7 +44,7 @@
       "url": "/blog/kalba-auga-kartu-su-jumis/",
       "title": "Kalba auga kartu su jumis",
       "kind": "Interaktyvus gidas",
-      "meta": "Kalba · Garsai ir „+1“ · 7 min",
+      "meta": "Kalba · Garsai ir „+1“ · 7 min.",
       "image": "/blog/assets/stickers/bird.webp",
       "tint": "sky"
     }
