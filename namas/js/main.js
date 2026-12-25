@@ -85,6 +85,17 @@ async function boot() {
   const calendar = createCalendar({ start: opening, reducedMotion });
 
   const audio = createAudio();
+  // The address remembers the season, so a link can be passed on as it is. After the browser's Back
+  // it is the earlier address again, while the picture stays in the season that was chosen.
+  let chosenSeason = null;
+  const keepSeason = () => {
+    if (!chosenSeason) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('season', chosenSeason);
+    window.history.replaceState(window.history.state, '', url);
+  };
+  window.addEventListener('popstate', keepSeason);
+
   let ambient = null;
   const ui = createExperience(root, {
     season: SEASON_IDS[season.index],
@@ -93,10 +104,8 @@ async function boot() {
     onSound: (on) => audio.toggle(on),
     onSeason: (id) => {
       if (!calendar.go(id)) return;
-      // The address remembers the season, so a link can be passed on as it is
-      const url = new URL(window.location.href);
-      url.searchParams.set('season', id);
-      window.history.replaceState(null, '', url);
+      chosenSeason = id;
+      keepSeason();
     },
     // The hour is the visitor's to set as well: the page opens by day
     onHour: (id) => calendar.hour(id),

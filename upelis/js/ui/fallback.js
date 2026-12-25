@@ -1,5 +1,5 @@
 import { h, icon, sticker } from './dom.js';
-import { AREAS, ICE_NOTE, SEASONS, TEXT, WATER_NOTE, placesIn } from '../data/activities.js';
+import { AREAS, ICE_NOTE, SEASONS, SMALL_NOTE, TEXT, WATER_NOTE, placesIn } from '../data/activities.js';
 
 // When the picture cannot be drawn the ideas are still worth having: the same
 // ten places in each of the four seasons, laid out as plain cards.
@@ -25,7 +25,8 @@ function ideaCard(idea) {
     ),
     h('p', { class: 'ask__bubble' }, `„${idea.ask}“`),
     idea.water && h('p', { class: 'card__water' }, icon('drop', 18), h('span', null, WATER_NOTE)),
-    idea.ice && h('p', { class: 'card__water' }, icon('flake', 18), h('span', null, ICE_NOTE))
+    idea.ice && h('p', { class: 'card__water' }, icon('flake', 18), h('span', null, ICE_NOTE)),
+    idea.small && h('p', { class: 'card__water' }, icon('child', 18), h('span', null, SMALL_NOTE))
   );
 }
 

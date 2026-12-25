@@ -695,6 +695,7 @@ export default {
             ],
             ask: 'Kokios spalvos žiedai pražys?',
             needs: ['Balkono dėžės', 'Žemės', 'Daigai ar sėklos', 'Laistytuvas'],
+            note: 'Balkone vaikas būna tik su jumis.',
           },
         ],
         vasara: [
@@ -712,6 +713,7 @@ export default {
             ],
             ask: 'Kiek žvaigždžių suskaičiavai?',
             needs: ['Pledas'],
+            note: 'Balkone vaikas būna tik su jumis.',
           },
         ],
         ruduo: [
@@ -729,6 +731,7 @@ export default {
             ],
             ask: 'Kur, tavo manymu, skrenda paukščiai?',
             needs: ['Šilti drabužiai'],
+            note: 'Balkone vaikas būna tik su jumis.',
           },
         ],
         ziema: [
@@ -746,6 +749,7 @@ export default {
             ],
             ask: 'Kiek spindulių turi snaigė?',
             needs: ['Tamsus audinys', 'Didinamasis stiklas'],
+            note: 'Balkone vaikas būna tik su jumis.',
           },
         ],
       },

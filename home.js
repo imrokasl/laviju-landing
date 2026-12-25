@@ -29,6 +29,12 @@
     document.querySelectorAll('[data-app-link]').forEach((link) => {
       link.href = appLink;
     });
+
+    // The first screen's button says where it leads, so the store buttons under it are not needed
+    const heroLabel = document.querySelector('#hero-cta span');
+    if (heroLabel) heroLabel.textContent = isAndroid ? 'Atsisiųsti iš „Google Play“' : 'Atsisiųsti iš „App Store“';
+    const heroStores = document.getElementById('hero-stores');
+    if (heroStores) heroStores.hidden = true;
   }
 
   // Each phone sees only its own store

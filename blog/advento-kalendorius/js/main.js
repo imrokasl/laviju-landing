@@ -3,7 +3,7 @@
 // calendar itself never waits for it. Games come one by one, each only when
 // it is first played (js/games/<id>.js and its stylesheet).
 
-import { DAYS, GAMES } from './days.js?v=20261117-1';
+import { DAYS, GAMES } from './days.js?v=20261225-1';
 
 const KEY = 'laviju:advento-kalendorius';
 const VERSION = '20261122-1';
@@ -34,7 +34,7 @@ const PIECES = [
   ['Snaigė', 'snaige', 'Vienintelė snaigė, kuri neištirps ant delno.'],
   ['Karoliukai', 'karoliukai', 'Karoliukus jis vėrė užsimerkęs. Todėl spalvos susimaišė.'],
   ['Antra karoliukų gija', 'karoliukai', 'Šįkart vėrė atsimerkęs. Vis tiek susimaišė.'],
-  ['Kutas', 'kutas', 'Kutas po varpeliu – kad būtų už ko patraukti. Tik švelniai!'],
+  ['Spurgelis', 'kutas', 'Spurgelis po varpeliu – kad būtų už ko pajudinti. Tik švelniai!'],
   ['Meduolis', 'meduolis', 'Kvepia cinamonu. Nykštukas prisiekia, kad nė karto neatsikando.'],
   ['Pirštinės', 'pirstines', 'Dvi pirštinės ant vienos virvelės – kad nepasimestų. Rytoj prireiks: ateina Kūčios.'],
   ['Kalėdų žvaigždė', 'kaledu-zvaigzde', 'Paskutinė dalis – pačiame viršuje. Sodas baigtas. Linksmų Kalėdų!'],
@@ -43,7 +43,7 @@ const PIECES = [
 // A piece's plain name, for the games (the doors call two of a kind "the first" and "the second")
 const KINDS = {
   supynes: 'Nykštukas supynėse', rombas: 'Rombas', paukstelis: 'Paukštelis', zvaigzde: 'Žvaigždė', varpelis: 'Varpelis', karuna: 'Karūna',
-  sirdele: 'Širdelė', dovanele: 'Dovanėlė', snaige: 'Snaigė', karoliukai: 'Karoliukai', kutas: 'Kutas', meduolis: 'Meduolis',
+  sirdele: 'Širdelė', dovanele: 'Dovanėlė', snaige: 'Snaigė', karoliukai: 'Karoliukai', kutas: 'Spurgelis', meduolis: 'Meduolis',
   pirstines: 'Pirštinės', 'kaledu-zvaigzde': 'Kalėdų žvaigždė',
 };
 
@@ -221,14 +221,17 @@ const statusEl = $('[data-status]');
 const goBtn = $('[data-hero-go]');
 const goLabel = $('[data-hero-go-label]');
 
+// "Today's door" exists only until Kūčios; after that every door is simply open
+const inAdvent = preview || (date.month === MONTH && date.day <= DOORS);
+
 function paintStatus() {
-  const waiting = today >= 1 && !opened.has(today);
+  const waiting = inAdvent && today >= 1 && !opened.has(today);
   let text;
   if (today === 0) {
     text = `Pirmosios durelės atsidarys gruodžio 1 d. Liko ${daysLeft} ${daysWord(daysLeft)}.`;
   } else if (opened.size >= DOORS) {
     text = 'Sodas baigtas – visos 24 dalys savo vietose.';
-  } else if (date.month !== MONTH && !preview) {
+  } else if (!inAdvent) {
     text = `Visos durelės atrakintos. Sode jau ${opened.size} iš 24 dalių.`;
   } else if (waiting) {
     text = `Šiandien gruodžio ${today} d. – ${elfName()} jau kažką sumeistravo.`;

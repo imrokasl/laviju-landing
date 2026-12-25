@@ -1,5 +1,5 @@
 import { h, icon, stickerUrl, prefersReducedMotion } from './dom.js';
-import { AREAS, ICE_NOTE, TEXT, WATER_NOTE } from '../data/activities.js';
+import { AREAS, ICE_NOTE, SMALL_NOTE, TEXT, WATER_NOTE } from '../data/activities.js';
 
 // The idea card: a side panel on wide screens, a bottom sheet on phones.
 // Its frame is built once; opening a place, or the same place in another
@@ -21,6 +21,7 @@ export function createCard(el, { total, onClose, onStep, onNextIdea }) {
   const needs = h('ul', { class: 'needs' });
   const water = h('p', { class: 'card__water' }, icon('drop', 18), h('span', null, WATER_NOTE));
   const ice = h('p', { class: 'card__water' }, icon('flake', 18), h('span', null, ICE_NOTE));
+  const small = h('p', { class: 'card__water' }, icon('child', 18), h('span', null, SMALL_NOTE));
 
   const body = h(
     'div',
@@ -35,7 +36,8 @@ export function createCard(el, { total, onClose, onStep, onNextIdea }) {
     h('h3', { class: 'card__label' }, TEXT.needs),
     needs,
     water,
-    ice
+    ice,
+    small
   );
 
   const pips = h('span', { class: 'card__pips', 'aria-hidden': 'true' });
@@ -125,6 +127,7 @@ export function createCard(el, { total, onClose, onStep, onNextIdea }) {
     needs.replaceChildren(...idea.needs.map((text) => h('li', { class: 'needs__item' }, text)));
     water.hidden = !idea.water;
     ice.hidden = !idea.ice;
+    small.hidden = !idea.small;
 
     pips.replaceChildren(...place.ideas.map((_, i) => h('i', { class: i === ideaIndex ? 'is-on' : '' })));
     again.hidden = place.ideas.length < 2;

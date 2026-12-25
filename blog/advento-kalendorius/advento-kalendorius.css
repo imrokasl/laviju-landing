@@ -720,6 +720,8 @@ html.adv-lock {
   background: rgba(255, 255, 255, 0.82);
   color: var(--primary-dark);
   cursor: pointer;
+  /* .adv-hero__inner lets touches through to the garden behind it */
+  pointer-events: auto;
   transition: transform 0.25s var(--ease-spring), background-color 0.2s ease;
 }
 

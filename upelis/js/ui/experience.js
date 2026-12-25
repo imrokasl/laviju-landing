@@ -142,6 +142,22 @@ export function createExperience(root, { season: opening, onCelebrate = () => {}
     inputsAtAim = rig.inputs;
   }
 
+  // The phone's Back button closes the open card instead of leaving the page. Opening a card adds
+  // one step to the browser's history; closing it by hand takes the step back out, so Back never
+  // has to be pressed twice. What the page itself does at the start, or while it answers a Back,
+  // adds nothing.
+  let answering = false;
+  const address = (id) => (id ? `#${id}` : window.location.pathname + window.location.search);
+  window.addEventListener('popstate', () => {
+    if (!rig) return;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    answering = true;
+    if (!indexOf.has(id)) {
+      if (card.isOpen) closePlace();
+    } else if (current !== id) openPlace(id);
+    answering = false;
+  });
+
   // `again` looks at the place afresh, as when its season has just changed.
   function openPlace(id, from, { again = false } = {}) {
     const index = indexOf.get(id);
@@ -149,6 +165,7 @@ export function createExperience(root, { season: opening, onCelebrate = () => {}
     const place = year.places[index];
     if (from) opener = from;
     const samePlace = current === id && !again;
+    const deeper = !card.isOpen;
     current = id;
     year.visited.add(id);
     hotspots.setVisited(id);
@@ -160,7 +177,8 @@ export function createExperience(root, { season: opening, onCelebrate = () => {}
     root.dataset.card = 'open';
     if (!samePlace) aim(place);
     layout();
-    history.replaceState(null, '', `#${id}`);
+    if (deeper && !answering) window.history.pushState({ card: true }, '', address(id));
+    else window.history.replaceState(window.history.state, '', address(id));
 
     if (year.visited.size === year.places.length && !year.done) {
       year.done = true;
@@ -181,7 +199,8 @@ export function createExperience(root, { season: opening, onCelebrate = () => {}
     hotspots?.setActive(null);
     root.dataset.card = 'closed';
     layout();
-    if (wasOpen) history.replaceState(null, '', window.location.pathname + window.location.search);
+    if (wasOpen && !answering && window.history.state?.card) window.history.back();
+    else if (wasOpen) window.history.replaceState(null, '', address());
     // Back to the whole island, unless the visitor has been looking around
     if (home || (wasOpen && rig.inputs === inputsAtAim)) rig?.goHome(1.5);
     if (wasOpen && opener?.isConnected) opener.focus({ preventScroll: true });
@@ -287,8 +306,10 @@ export function createExperience(root, { season: opening, onCelebrate = () => {}
       hotspots.show();
       fetchArt(year.places, ['rainbow']);
       const id = decodeURIComponent(window.location.hash.slice(1));
+      answering = true;
       if (indexOf.has(id)) openPlace(id);
       else chrome.showHint();
+      answering = false;
     },
 
     // The visitor took hold of the picture.

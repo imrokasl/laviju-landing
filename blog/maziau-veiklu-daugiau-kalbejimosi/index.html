@@ -32,8 +32,8 @@
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
   <link href="/fonts/fonts.css?v=20261122-1" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261205-1" />
-  <link rel="stylesheet" href="/blog/blog.css?v=20261224-1" />
+  <link rel="stylesheet" href="/styles.css?v=20261225-1" />
+  <link rel="stylesheet" href="/blog/blog.css?v=20261225-1" />
   <script>document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
     {
@@ -78,12 +78,13 @@
         <span>Laviju</span>
       </a>
       <div class="nav__links" id="nav-links">
-        <a href="/#features" class="nav__link">Funkcijos</a>
-        <a href="/#principles" class="nav__link">Principai</a>
         <a href="/#how-it-works" class="nav__link">Kaip veikia</a>
+        <a href="/#darzeliams" class="nav__link">Darželiams</a>
+        <a href="/veiklos/" class="nav__link">Veiklos</a>
+        <a href="/plus/" class="nav__link">Laviju+</a>
         <a href="/blog/" class="nav__link nav__link--strong" aria-current="page"><span class="nav__perch">Tinklaraštis<img class="nav__bird" src="/blog/assets/stickers/bird-perched-64.webp" width="73" height="64" alt="" decoding="async" /><img class="nav__notes" src="/blog/assets/stickers/notes-36.webp" width="44" height="36" alt="" decoding="async" /></span></a>
-        <a href="/#contact" class="nav__link">Kontaktai</a>
         <a href="https://admin.laviju.lt" class="nav__link">Prisijungti</a>
+        <a href="https://admin.laviju.lt/register" class="nav__link nav__link--signup">Sukurti paskyrą</a>
       </div>
       <button class="nav__menu-btn" id="nav-menu-btn" aria-label="Atidaryti meniu" aria-controls="mobile-menu" aria-expanded="false">
         <span></span>
@@ -94,12 +95,13 @@
   </nav>
 
   <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Pagrindinė navigacija" aria-hidden="true">
-    <a href="/#features" class="mobile-menu__link">Funkcijos</a>
-    <a href="/#principles" class="mobile-menu__link">Principai</a>
     <a href="/#how-it-works" class="mobile-menu__link">Kaip veikia</a>
+    <a href="/#darzeliams" class="mobile-menu__link">Darželiams</a>
+    <a href="/veiklos/" class="mobile-menu__link">Veiklos</a>
+    <a href="/plus/" class="mobile-menu__link">Laviju+</a>
     <a href="/blog/" class="mobile-menu__link mobile-menu__link--strong" aria-current="page"><span class="nav__perch">Tinklaraštis<img class="nav__bird" src="/blog/assets/stickers/bird-perched-64.webp" width="73" height="64" alt="" decoding="async" /><img class="nav__notes" src="/blog/assets/stickers/notes-36.webp" width="44" height="36" alt="" decoding="async" /></span></a>
-    <a href="/#contact" class="mobile-menu__link">Kontaktai</a>
     <a href="https://admin.laviju.lt" class="mobile-menu__link">Prisijungti</a>
+    <a href="https://admin.laviju.lt/register" class="mobile-menu__link">Sukurti paskyrą</a>
   </div>
 
   <main id="main">
@@ -119,7 +121,7 @@
             <span class="byline__mark"><img src="/logo.svg" alt="" width="28" height="25" /></span>
             <span class="byline__text">
               <b>Laviju komanda</b>
-              <span><time datetime="2026-09-27">2026 m. rugsėjo 27 d.</time> · 5 min skaitymo</span>
+              <span><time datetime="2026-09-27">2026 m. rugsėjo 27 d.</time> · 5 min. skaitymo</span>
             </span>
           </div>
         </div>
@@ -475,9 +477,9 @@
                   <a class="contents__item" href="/blog/moliugadienis/" style="--thumb:var(--peach-2)">
                     <span class="contents__thumb" aria-hidden="true"><img src="/blog/assets/moliugadienis/moliugai.webp" width="772" height="691" alt="" loading="lazy" decoding="async" /></span>
                     <span class="contents__text">
-                      <span class="contents__kicker contents__kicker--week">Savaitės tema</span>
+                      <span class="contents__kicker">Straipsnis</span>
                       <b>Moliūgadienis: vienas moliūgas&nbsp;– visa diena kartu</b>
-                      <small>Žaidimai · 6 idėjos · 6 min</small>
+                      <small>Žaidimai · 6 idėjos · 6 min.</small>
                     </span>
                     <svg class="contents__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                   </a>
@@ -488,7 +490,7 @@
                     <span class="contents__text">
                       <span class="contents__kicker">Interaktyvus gidas</span>
                       <b>Kalba auga kartu su jumis</b>
-                      <small>Garsai, „+1“, pokalbiai · 7 min</small>
+                      <small>Garsai, „+1“, pokalbiai · 7 min.</small>
                     </span>
                     <svg class="contents__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                   </a>
@@ -521,7 +523,7 @@
         <img class="b-cta__stk b-cta__stk--sun" src="/blog/assets/stickers/sun.webp" width="480" height="475" alt="" loading="lazy" decoding="async" />
         <div class="cta__content">
           <h2 class="cta__title">Daugiau idėjų kiekvienai dienai</h2>
-          <p class="cta__subtitle">Laviju programėlėje rasite veiklų katalogą, pedagogų pasiūlytas veiklas ir straipsnius – vienoje vietoje. Laviju yra nemokama darželių šeimoms.</p>
+          <p class="cta__subtitle">Laviju programėlėje kasdien rasite po veiklą su vaiku, savaitės planą ir straipsnius. Tėvams ji nemokama – tinka ir be darželio.</p>
           <div class="b-cta__actions">
             <a href="https://play.google.com/store/apps/details?id=com.laviju.app" class="store-badge b-cta__store magnetic" data-store="google-play" target="_blank" rel="noopener noreferrer" aria-label="Atsisiųsti Laviju iš Google Play">
               <svg class="store-badge__icon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
@@ -601,7 +603,7 @@
   </footer>
 
   <script src="/script.js?v=20261205-1"></script>
-  <script src="/blog/blog.js?v=20261224-1"></script>
-  <script src="/insights.js?v=20261122-1"></script>
+  <script src="/blog/blog.js?v=20261224-2"></script>
+  <script src="/insights.js?v=20261225-1"></script>
 </body>
 </html>

@@ -34,7 +34,9 @@
       : window.parent !== window ? (message) => window.parent.postMessage(message, '*')
         : null;
   if (tellApp) {
-    document.addEventListener('click', (event) => {
+    // On the window, so it runs after the page's own handlers on the document:
+    // a card with a quick read opens that first.
+    window.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
@@ -43,7 +45,31 @@
       // The post's own parts stay in the page.
       if (url.origin === window.location.origin && url.pathname === window.location.pathname && url.hash) return;
       event.preventDefault();
+      // The ideas of every post are a part of /blog/, which the app lists
+      // itself; /blog/idejos/ is that part as a page the app opens like a post.
+      if (url.origin === window.location.origin && url.pathname === '/blog/' && url.hash === '#idejos') {
+        url.pathname = '/blog/idejos/';
+        url.hash = '';
+      }
       tellApp({ type: 'laviju:open', url: url.href });
+    });
+
+    // A sheet or a game open over the post is a step of its own: the app's back
+    // button closes it first. The app hears when one opens or closes, and asks
+    // by laviju:back (from the app's frame, or run in the page itself on phones).
+    const openLayer = () => Array.from(document.querySelectorAll('dialog[open]')).pop();
+    let layered = false;
+    new MutationObserver(() => {
+      const open = Boolean(openLayer());
+      if (open === layered) return;
+      layered = open;
+      tellApp({ type: 'laviju:layer', open });
+    }).observe(doc, { subtree: true, attributes: true, attributeFilter: ['open'] });
+    window.addEventListener('message', (event) => {
+      if (event.source !== window.parent || !event.data || event.data.type !== 'laviju:back') return;
+      const layer = openLayer();
+      // The same as Escape: a sheet with a closing of its own does that instead
+      if (layer && layer.dispatchEvent(new Event('cancel', { cancelable: true }))) layer.close();
     });
 
     // The app's back and share buttons float over the top of the post. They

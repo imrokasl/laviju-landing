@@ -537,8 +537,11 @@
     onActivity();
   }
 
+  // The clicks the statistics are read for: however long somebody played or read before, these count.
+  const ALWAYS_COUNTED = ['app_download', 'outbound', 'email', 'phone'];
+
   function track(name, label) {
-    if (!pageviewId || interactionCount >= MAX_INTERACTIONS) return;
+    if (!pageviewId || (interactionCount >= MAX_INTERACTIONS && ALWAYS_COUNTED.indexOf(name) === -1)) return;
     const key = `${name}|${label}`;
     const time = now();
     if (key === lastInteraction && time - lastInteractionAt < 800) return;
@@ -585,6 +588,11 @@
     if (PRODUCTION_HOSTS.indexOf(host) === -1 && host !== window.location.hostname) {
       if (/(^|\.)play\.google\.com$/.test(host)) return ['app_download', 'google_play'];
       if (/(^|\.)apps\.apple\.com$/.test(host)) return ['app_download', 'app_store'];
+      // Our own app: signing up, signing in and ordering Laviju+ are told apart by the page they open
+      if (host === 'admin.laviju.lt') {
+        const page = url.pathname.replace(/^\/app(?=\/)/, '').split('/')[1];
+        return ['outbound', cleanLabel(page ? `${host}/${page}` : host, 60)];
+      }
       return ['outbound', host.replace(/^www\./, '')];
     }
 
@@ -611,6 +619,8 @@
   const TALK_LABELS = { before: 'prieš', after: 'po' };
 
   function describeButton(button) {
+    // Games and the Advent doors: the page promises that what is opened there stays on the device
+    if (button.closest('[data-insights-skip]')) return null;
     const value = (name) => cleanLabel(button.getAttribute(name), 40);
     if (button.hasAttribute('data-filter')) return ['blog_filter', value('data-filter')];
     if (button.hasAttribute('data-sound')) return ['sound', value('data-sound')];

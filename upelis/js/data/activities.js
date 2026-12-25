@@ -15,6 +15,7 @@ export const AREAS = {
 
 // Shown under the ideas marked `water` and `ice`
 export const WATER_NOTE = 'Prie vandens būkite per ištiestą ranką nuo vaiko – net ir seklumoje.';
+export const SMALL_NOTE = 'Smulkūs radiniai – tik vyresniems nei 3 metų vaikams. Mažesniems rinkitės didesnius už jų kumštį.';
 export const ICE_NOTE = 'Ant upelio ar tvenkinio ledo nelipkite: žaiskite nuo kranto ir laikykite vaiką už rankos.';
 
 // The year, spring first. The ids are the ones js/core/season.js walks through;
@@ -157,7 +158,7 @@ export const PLACES = [
             minutes: 5,
             why: 'Tylos minutė moko susikaupti ir išgirsti tai, pro ką dažniausiai praeiname.',
             steps: [
-              'Atsisėskite netoliese ir drauge užsimerkite.',
+              'Atsisėskite netoliese ir paprašykite vaiko užsimerkti. Jūs akių neužmerkite: laikykite vaiką už rankos.',
               'Pusę minutės patylėkite ir tiesiog klausykitės.',
               'Atsimerkę paeiliui pamėgdžiokite, ką girdėjote: šššš, pliaukšt, čiur čiur.',
             ],
@@ -489,6 +490,7 @@ export const PLACES = [
             ],
             ask: 'Kodėl didelis pagalys plaukia, o mažas akmenukas skęsta?',
             needs: ['Keli radiniai', 'Tinka ir kibirėlis vandens'],
+            small: true,
             water: true,
           },
         ],
@@ -549,6 +551,7 @@ export const PLACES = [
             ],
             ask: 'Kodėl ledu akmenukas čiuožia toliau nei žole?',
             needs: ['Keli akmenukai arba kankorėžiai'],
+            small: true,
             ice: true,
           },
           {
@@ -852,6 +855,7 @@ export const PLACES = [
             ],
             ask: 'Kiek kaštonų telpa į tavo kišenę?',
             needs: ['Kaštonai arba gilės'],
+            small: true,
           },
         ],
       },
@@ -873,6 +877,7 @@ export const PLACES = [
             ],
             ask: 'Kaip pavadinsime savo besmegenį?',
             needs: ['Lipnus sniegas', 'Akmenukai', 'Šakelės'],
+            small: true,
           },
           {
             title: 'Sniego taikinys',
@@ -1018,6 +1023,7 @@ export const PLACES = [
             ],
             ask: 'Kam, be mūsų, dar reikalingos gilės?',
             needs: ['Krepšelis arba kišenės'],
+            small: true,
           },
           {
             title: 'Gilių žmogeliukai',
@@ -1300,6 +1306,7 @@ export const PLACES = [
             ],
             ask: 'Kiek aukštų pavyks pastatyti, kol bokštas nugrius?',
             needs: ['Akmenukai'],
+            small: true,
             water: true,
           },
           {
@@ -1311,7 +1318,7 @@ export const PLACES = [
             why: 'Purvas – geriausia medžiaga vaizduotei: iš jo galima išvirti bet ką.',
             steps: [
               'Kibirėlyje sumaišykite smėlį su vandeniu.',
-              '„Iškepkite“ pyragą ir papuoškite jį lapais, akmenukais, žiedlapiais.',
+              '„Iškepkite“ pyragą ir papuoškite jį lapais, pagaliukais, žiedlapiais.',
               'Pakvieskite vienas kitą pietų ir paragaukite – tik apsimestinai.',
             ],
             ask: 'Kuo šiandien vaišinsi ir kas ateis į svečius?',
@@ -1369,6 +1376,7 @@ export const PLACES = [
             ],
             ask: 'Kodėl mažas akmenukas sunkesnis už didelį lapą?',
             needs: ['Keli radiniai'],
+            small: true,
           },
           {
             title: 'Lietaus matuoklis',
@@ -1539,7 +1547,7 @@ export const PLACES = [
             why: 'Dalytis žaidžiant lengviau – o paskui pavyksta ir iš tikrųjų.',
             steps: [
               'Pasiimkite mėgstamą žaislą ir padenkite jam „stalą“.',
-              'Padalykite obuolį: po skiltelę kiekvienam.',
+              'Padalykite obuolį: po ploną skiltelę kiekvienam, o mažiausiems – sutarkuokite.',
               'Paklauskite žaislo, ar skanu, – tegul vaikas atsako už jį.',
             ],
             ask: 'Kaip padalyti, kad visiems būtų po lygiai?',
@@ -1559,7 +1567,7 @@ export const PLACES = [
             minutes: 15,
             why: 'Ragaujant užsimerkus pabunda skonis ir uoslė – ir atsiranda žodžių jiems apibūdinti.',
             steps: [
-              'Pasiimkite dviejų ar trijų veislių obuolių ir supjaustykite skiltelėmis – peilis suaugusiajam.',
+              'Pasiimkite dviejų ar trijų veislių obuolių ir supjaustykite plonomis skiltelėmis – peilis suaugusiajam.',
               'Ragaukite užsimerkę: saldus, rūgštus, traškus, miltingas?',
               'Išrinkite saldžiausią, rūgščiausią ir traškiausią.',
             ],
@@ -1799,6 +1807,7 @@ export const PLACES = [
             ],
             ask: 'Kodėl didžiausias kamuolys turi būti apačioje?',
             needs: ['Lipnus sniegas', 'Morka', 'Akmenukai', 'Šalikas'],
+            small: true,
           },
           {
             title: 'Sniego angelas',

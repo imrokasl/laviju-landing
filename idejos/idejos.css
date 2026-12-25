@@ -307,8 +307,32 @@ html:not(.js) .i-form {
   animation: i-pop 0.6s var(--ease-spring) both;
 }
 
-.i-done:focus {
+.i-done:focus,
+.i-link:focus {
   outline: none;
+}
+
+/* What the links in the letters open: confirming or leaving, one press each. */
+.i-link {
+  margin-top: 24px;
+  padding: 20px 18px;
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.i-link .i-button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.i-link[data-done="true"] {
+  border-color: var(--sage-2);
+  background: var(--sage-1);
+}
+
+.i-link:not([data-done="true"]) .i-done__title {
+  color: var(--text);
 }
 
 .i-done__title {

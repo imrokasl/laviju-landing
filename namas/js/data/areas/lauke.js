@@ -305,10 +305,11 @@ export default {
           steps: [
             'Sudrėkinkite smėlį laistytuvu, kad formos laikytųsi.',
             'Vaikas prikemša formeles ir apverčia jas.',
-            'Papuoškite pyragus akmenėliais, lapais ir žiedais.',
+            'Papuoškite pyragus lapais, žiedais ir pagaliukais.',
           ],
           ask: 'Kam iškepei šį pyragą?',
           needs: ['Formelės', 'Kibirėlis', 'Kastuvėlis'],
+          note: 'Akmenėliais puoškite tik tada, kai vaikui jau yra 3 metai.',
         },
       ],
       seasons: {
@@ -374,7 +375,7 @@ export default {
             steps: [
               'Ant užsnigtos smėlio dėžės išbandykite formeles.',
               'Pažiūrėkite, ar sniego pyragai laikosi geriau už smėlio.',
-              'Papuoškite juos eglišakėmis ir šermukšnio uogomis.',
+              'Papuoškite juos eglišakėmis ir kankorėžiais.',
             ],
             ask: 'Kas lipnesnis – sniegas ar smėlis?',
             needs: ['Formelės', 'Kibirėlis', 'Šiltos pirštinės'],
@@ -672,10 +673,11 @@ export default {
             steps: [
               'Paimkite minkštą šepetį ir atsisėskite šalia šuns ant kilimo.',
               'Parodykite, kaip šukuoti švelniai ir plauko kryptimi.',
-              'Iššukuotus plaukus sudėkite į maišelį – pavasarį išneškite paukščiams lizdams.',
+              'Susukite iš iššukuotų plaukų mažą kamuoliuką ir palyginkite, kieno plaukai švelnesni.',
             ],
             ask: 'Kaip šuo parodo, kad jam patinka?',
-            needs: ['Minkštas šepetys', 'Maišelis'],
+            needs: ['Minkštas šepetys'],
+            note: 'Prie šuns vaikas būna tik su jumis.',
           },
         ],
       },

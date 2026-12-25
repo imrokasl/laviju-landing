@@ -1,0 +1,534 @@
+{
+ "versija": 1,
+ "rinkiniai": [
+  {
+   "slug": "savaites-gele",
+   "title": "Savaitės gėlė",
+   "area": "visos",
+   "areaName": "Visos sritys",
+   "ages": "2–6 m.",
+   "duration": "visą savaitę",
+   "pages": 1,
+   "needs": [
+    "pieštukai"
+   ],
+   "summary": "Lapas ant šaldytuvo: kasdien viena veikla kartu, o už ją – nuspalvintas žiedlapis.",
+   "picture": "daisy",
+   "file": "laviju-savaites-gele.pdf",
+   "free": true,
+   "isNew": false
+  },
+  {
+   "slug": "snaigiu-karpiniai",
+   "title": "Snaigių karpiniai",
+   "area": "kuriu-ir-isreiskiu",
+   "areaName": "Kūryba",
+   "ages": "4–6 m.",
+   "duration": "20 min.",
+   "pages": 3,
+   "needs": [
+    "žirklės"
+   ],
+   "summary": "Šeši ratai su paruoštais raštais: iškirpkite ratą, sulenkite į šešis sluoksnius, iškirpkite pilkas vietas ir išlankstykite snaigę langui.",
+   "picture": "snowman",
+   "file": "laviju-snaigiu-karpiniai.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "ziemos-bingo",
+   "title": "Žiemos bingo",
+   "area": "tyrineju-ir-pazistu-aplinka",
+   "areaName": "Aplinka",
+   "ages": "3–6 m.",
+   "duration": "30 min. lauke",
+   "pages": 3,
+   "needs": [
+    "žirklės",
+    "pieštukas",
+    "šiltai apsirengti"
+   ],
+   "summary": "Keturios bingo lentos ir 16 šaukimo kortelių: pasivaikščiokite ir ieškokite besmegenio, lesyklėlės, varvekliukų ar sniego žvaigždės.",
+   "picture": "sled",
+   "file": "laviju-ziemos-bingo.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "pirstuku-teatras",
+   "title": "Pirštukų teatras",
+   "area": "as-kalbu-pasaulyje",
+   "areaName": "Kalbų pasaulis",
+   "ages": "3–6 m.",
+   "duration": "20–30 min.",
+   "pages": 4,
+   "needs": [
+    "žirklės",
+    "klijai",
+    "spalvoti pieštukai"
+   ],
+   "summary": "Devyni veikėjai ant pirštų, popierinė pirštinė-kišenė, žiemos scena ir trumpa pjesė „Pamesta pirštinė“ skaityti balsu.",
+   "picture": "puppets",
+   "file": "laviju-pirstuku-teatras.pdf",
+   "free": false,
+   "isNew": true
+  },
+  {
+   "slug": "vardo-traukinukas",
+   "title": "Vardo traukinukas",
+   "area": "as-kalbu-pasaulyje",
+   "areaName": "Kalbų pasaulis",
+   "ages": "3–6 m.",
+   "duration": "20 min.",
+   "pages": 4,
+   "needs": [
+    "žirklės",
+    "klijai",
+    "spalvoti pieštukai"
+   ],
+   "summary": "Visos 32 lietuviškos raidės – po vagoną. Sukabinkite vaiko vardą už garvežio ir pakabinkite virš lovos.",
+   "picture": "train",
+   "file": "laviju-vardo-traukinukas.pdf",
+   "free": false,
+   "isNew": true
+  },
+  {
+   "slug": "garsu-medziokle",
+   "title": "Garsų medžioklė",
+   "area": "as-kalbu-pasaulyje",
+   "areaName": "Kalbų pasaulis",
+   "ages": "4–7 m.",
+   "duration": "10–15 min.",
+   "pages": 4,
+   "needs": [
+    "pieštukas"
+   ],
+   "summary": "Kuo prasideda „žžžuvis“? Pirmieji garsai, žodžių plojimas skiemenimis ir raidžių medžioklė po visus kambarius.",
+   "picture": "microphone",
+   "file": "laviju-garsu-medziokle.pdf",
+   "free": false,
+   "isNew": true
+  },
+  {
+   "slug": "namu-olimpiada",
+   "title": "Namų olimpiada",
+   "area": "musu-sveikata-ir-gerove",
+   "areaName": "Sveikata ir gerovė",
+   "ages": "4–7 m.",
+   "duration": "20–40 min.",
+   "pages": 4,
+   "needs": [
+    "žirklės",
+    "juostelė medaliams",
+    "kojinės, pagalvė, šaukštas",
+    "balionas, kamuolys, 6 plastikiniai buteliai",
+    "mandarinas, kaladėlės"
+   ],
+   "summary": "Dvylika rungčių svetainėje: kojinių metimas, sraigių lenktynės, gandro stovėjimas. Su rezultatų lentele, medaliais ir diplomais.",
+   "picture": "bowling",
+   "file": "laviju-namu-olimpiada.pdf",
+   "free": false,
+   "isNew": true
+  },
+  {
+   "slug": "zirkluciu-mokykla",
+   "title": "Žirklučių mokykla",
+   "area": "kuriu-ir-isreiskiu",
+   "areaName": "Kūryba",
+   "ages": "3–5 m.",
+   "duration": "10–15 min.",
+   "pages": 4,
+   "needs": [
+    "vaikiškos žirklės",
+    "klijai",
+    "siūlas"
+   ],
+   "summary": "Nuo pirmo kirptelėjimo iki besisukančios gyvatėlės: žolė, tiesūs keliai, kalnai, bangos ir figūros, iš kurių išeina paveikslėlis.",
+   "picture": "scissorsGlue",
+   "file": "laviju-zirkluciu-mokykla.pdf",
+   "free": false,
+   "isNew": true
+  },
+  {
+   "slug": "roboto-kelias",
+   "title": "Roboto kelias",
+   "area": "tyrineju-ir-pazistu-aplinka",
+   "areaName": "Aplinka",
+   "ages": "5–7 m.",
+   "duration": "15–20 min.",
+   "pages": 4,
+   "needs": [
+    "pieštukas",
+    "žirklės"
+   ],
+   "summary": "Programavimas be ekrano: skaitykite rodykles, parašykite robotukui kelią ir žaiskite ant didelės lentos su 24 komandų kortelėmis.",
+   "picture": "boxRobot",
+   "file": "laviju-roboto-kelias.pdf",
+   "free": false,
+   "isNew": true
+  },
+  {
+   "slug": "slapti-paveiksleliai",
+   "title": "Slapti paveikslėliai",
+   "area": "kuriu-ir-isreiskiu",
+   "areaName": "Kūryba",
+   "ages": "5–7 m.",
+   "duration": "20–30 min. vienam",
+   "pages": 5,
+   "needs": [
+    "spalvoti pieštukai"
+   ],
+   "summary": "Kiekvienas skaičius – sava spalva. Spalvinkite langelį po langelio, kol pasirodys, kas slepiasi, o paskui sugalvokite savo paveikslėlį.",
+   "picture": "crayons",
+   "file": "laviju-slapti-paveiksleliai.pdf",
+   "free": false,
+   "isNew": true
+  },
+  {
+   "slug": "kelinta-valanda",
+   "title": "Kelinta valanda?",
+   "area": "tyrineju-ir-pazistu-aplinka",
+   "areaName": "Aplinka",
+   "ages": "5–7 m.",
+   "duration": "15–20 min.",
+   "pages": 4,
+   "needs": [
+    "žirklės",
+    "kartonas",
+    "smeigtukas su kojelėmis (neprivaloma)"
+   ],
+   "summary": "Laikrodis, kurio rodykles suka vaikas, jo paties dienos ratas ir užduotys su „lygiai“ bei „pusė“.",
+   "picture": "sun",
+   "file": "laviju-kelinta-valanda.pdf",
+   "free": false,
+   "isNew": true
+  },
+  {
+   "slug": "judesio-kauliukas",
+   "title": "Judesio kauliukas",
+   "area": "musu-sveikata-ir-gerove",
+   "areaName": "Sveikata ir gerovė",
+   "ages": "2–5 m.",
+   "duration": "10–15 min.",
+   "pages": 2,
+   "needs": [
+    "žirklės",
+    "klijai"
+   ],
+   "summary": "Du kauliukai: vienas parodo gyvūną, kitas – kiek kartų ar sekundžių. Šokinėkite kaip varlė ar stovėkite kaip gandras.",
+   "picture": "frog",
+   "file": "laviju-judesio-kauliukas.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "augimo-matuokle",
+   "title": "Augimo matuoklė",
+   "area": "musu-sveikata-ir-gerove",
+   "areaName": "Sveikata ir gerovė",
+   "ages": "2–6 m.",
+   "duration": "20 min. suklijuoti",
+   "pages": 4,
+   "needs": [
+    "žirklės",
+    "klijai arba lipni juosta"
+   ],
+   "summary": "Keturi lapai virsta metro ilgio matuokle nuo 50 iki 150 cm – su vieta datoms ir ūgiui užrašyti.",
+   "picture": "seedling",
+   "file": "laviju-augimo-matuokle.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "nuotaiku-orai",
+   "title": "Nuotaikų orai",
+   "area": "as-ir-bendruomene",
+   "areaName": "Aš ir bendruomenė",
+   "ages": "3–6 m.",
+   "duration": "5 min. kasdien",
+   "pages": 2,
+   "needs": [
+    "žirklės",
+    "klijai",
+    "kartonas",
+    "2 skalbinių segtukai"
+   ],
+   "summary": "Koks oras šiandien viduje? Vaikas segtuku parodo savo nuotaiką, o jūs turite apie ką pasikalbėti.",
+   "picture": "rainbow",
+   "file": "laviju-nuotaiku-orai.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "keliones-zaidimas",
+   "title": "Kelionės žaidimas",
+   "area": "as-ir-bendruomene",
+   "areaName": "Aš ir bendruomenė",
+   "ages": "4–6 m.",
+   "duration": "15–20 min.",
+   "pages": 2,
+   "needs": [
+    "žirklės",
+    "klijai"
+   ],
+   "summary": "Stalo žaidimas visai šeimai: nuo namų iki švyturio per tiltą, pro malūną ir pilį. Kauliukas ir figūrėlės – tame pačiame rinkinyje.",
+   "picture": "boardGame",
+   "file": "laviju-keliones-zaidimas.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "pokalbiu-korteles",
+   "title": "Pokalbių kortelės",
+   "area": "as-kalbu-pasaulyje",
+   "areaName": "Kalbų pasaulis",
+   "ages": "3–6 m.",
+   "duration": "5–10 min.",
+   "pages": 3,
+   "needs": [
+    "žirklės"
+   ],
+   "summary": "24 klausimai vakarienei, kelionei ar prieš miegą – tokie, į kuriuos neatsakysi „gerai“.",
+   "picture": "speechBubbles",
+   "file": "laviju-pokalbiu-korteles.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "pasaku-kauliukai",
+   "title": "Pasakų kauliukai",
+   "area": "as-kalbu-pasaulyje",
+   "areaName": "Kalbų pasaulis",
+   "ages": "4–6 m.",
+   "duration": "10–15 min.",
+   "pages": 3,
+   "needs": [
+    "žirklės",
+    "klijai"
+   ],
+   "summary": "Trys kauliukai – kas, kur ir ką rado. Meskite ir kurkite pasaką, kurios dar niekas negirdėjo.",
+   "picture": "crown",
+   "file": "laviju-pasaku-kauliukai.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "piestuko-takeliai",
+   "title": "Pieštuko takeliai",
+   "area": "as-kalbu-pasaulyje",
+   "areaName": "Kalbų pasaulis",
+   "ages": "3–5 m.",
+   "duration": "10 min.",
+   "pages": 3,
+   "needs": [
+    "pieštukas"
+   ],
+   "summary": "Penkiolika takelių nuo tiesių iki kilpų: palydėkite ežiuką iki obuolio, o raktą – iki pilies. Ranka ruošiasi rašyti.",
+   "picture": "hedgehog",
+   "file": "laviju-piestuko-takeliai.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "lauko-tyrinetojas",
+   "title": "Lauko tyrinėtojo lapai",
+   "area": "tyrineju-ir-pazistu-aplinka",
+   "areaName": "Aplinka",
+   "ages": "3–6 m.",
+   "duration": "30 min. lauke",
+   "pages": 4,
+   "needs": [
+    "pieštukas",
+    "kieta lentelė lapui"
+   ],
+   "summary": "Po lapą kiekvienam metų laikui: ką rasti, ką išgirsti ir ką nupiešti grįžus namo.",
+   "picture": "magnifier",
+   "file": "laviju-lauko-tyrinetojas.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "laivelis",
+   "title": "Laivelis ir vandens bandymai",
+   "area": "tyrineju-ir-pazistu-aplinka",
+   "areaName": "Aplinka",
+   "ages": "3–6 m.",
+   "duration": "20–30 min.",
+   "pages": 3,
+   "needs": [
+    "dar vienas A4 lapas",
+    "žirklės",
+    "klijai",
+    "pieštukai",
+    "dantų krapštukas",
+    "šiaudelis",
+    "dubuo vandens",
+    "monetos ir keli daiktai bandymams"
+   ],
+   "summary": "Sulankstykite laivelį žingsnis po žingsnio, papuoškite vėliavėle ir išbandykite, kas plūduriuoja, o kas skęsta.",
+   "picture": "paperBoat",
+   "file": "laviju-laivelis.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "skaiciu-sodas",
+   "title": "Skaičių sodas",
+   "area": "tyrineju-ir-pazistu-aplinka",
+   "areaName": "Aplinka",
+   "ages": "3–5 m.",
+   "duration": "10–15 min.",
+   "pages": 3,
+   "needs": [
+    "pieštukai"
+   ],
+   "summary": "Skaičiuokite braškes ir boružes nuo 1 iki 10, o paskui patys „pasodinkite“ sodą – nupieškite, kiek paprašyta.",
+   "picture": "strawberry",
+   "file": "laviju-skaiciu-sodas.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "popierinis-namelis",
+   "title": "Popierinis namelis",
+   "area": "kuriu-ir-isreiskiu",
+   "areaName": "Kūryba",
+   "ages": "4–6 m.",
+   "duration": "30 min.",
+   "pages": 2,
+   "needs": [
+    "žirklės",
+    "klijai",
+    "pieštukai"
+   ],
+   "summary": "Nuspalvinkite, iškirpkite ir suklijuokite namelį su kiemu: medžiu, šuns būda ir inkilu.",
+   "picture": "house",
+   "file": "laviju-popierinis-namelis.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "labirintai",
+   "title": "Labirintai",
+   "area": "tyrineju-ir-pazistu-aplinka",
+   "areaName": "Aplinka",
+   "ages": "4–6 m.",
+   "duration": "15–20 min.",
+   "pages": 4,
+   "needs": [
+    "pieštukas"
+   ],
+   "summary": "Šeši labirintai nuo lengvo iki gudraus: ežiukas ieško obuolio, keliautojas – pilies. Paskutiniame lape – atsakymai.",
+   "picture": "treasureMap",
+   "file": "laviju-labirintai.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "atminties-poros",
+   "title": "Atminties poros",
+   "area": "as-ir-bendruomene",
+   "areaName": "Aš ir bendruomenė",
+   "ages": "3–6 m.",
+   "duration": "10–15 min.",
+   "pages": 3,
+   "needs": [
+    "žirklės",
+    "storesnis popierius (neprivaloma)"
+   ],
+   "summary": "24 kortelės – 12 porų, kurios tinka viena kitai: varlė ir lelija, mėnulis ir lova. Su vienodais nugarėlių lapais.",
+   "picture": "puzzle",
+   "file": "laviju-atminties-poros.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "mazasis-detektyvas",
+   "title": "Mažasis detektyvas",
+   "area": "tyrineju-ir-pazistu-aplinka",
+   "areaName": "Aplinka",
+   "ages": "4–6 m.",
+   "duration": "20–30 min.",
+   "pages": 5,
+   "needs": [
+    "pieštukas",
+    "padidinamasis stiklas (neprivaloma)"
+   ],
+   "summary": "Raskite skirtumus, šešėlių poras, svetimą daiktą ir paslėptus lobius – penki lapai užduočių tyrėjui su atsakymų lapu tėvams.",
+   "picture": "camera",
+   "file": "laviju-mazasis-detektyvas.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "dienos-ritmas",
+   "title": "Dienos ritmas",
+   "area": "musu-sveikata-ir-gerove",
+   "areaName": "Sveikata ir gerovė",
+   "ages": "2–6 m.",
+   "duration": "15 min. paruošti",
+   "pages": 3,
+   "needs": [
+    "žirklės",
+    "lipni juosta ar magnetukai"
+   ],
+   "summary": "Lenta „rytas – diena – vakaras“ ir 36 paveikslėlių kortelės. Vaikas pats pasižiūri, kas bus toliau.",
+   "picture": "hourglass",
+   "file": "laviju-dienos-ritmas.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "mandalos",
+   "title": "Spalvinimo mandalos",
+   "area": "kuriu-ir-isreiskiu",
+   "areaName": "Kūryba",
+   "ages": "4–6 m.",
+   "duration": "20–40 min.",
+   "pages": 4,
+   "needs": [
+    "spalvoti pieštukai arba flomasteriai"
+   ],
+   "summary": "Keturios mandalos nuo didelių žiedlapių iki smulkios snaigės. Ramus užsiėmimas, kai namuose per daug triukšmo.",
+   "picture": "palette",
+   "file": "laviju-mandalos.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "kuciu-stalas",
+   "title": "Kūčių stalas",
+   "area": "as-ir-bendruomene",
+   "areaName": "Aš ir bendruomenė",
+   "ages": "3–7 m.",
+   "duration": "visą Kūčių dieną",
+   "pages": 4,
+   "needs": [
+    "spalvoti pieštukai",
+    "žirklės"
+   ],
+   "summary": "Dvylika tuščių lėkščių, kurias pripiešia vaikas, vardų kortelės visai šeimai, šeši seni papročiai ir kūčiukų kepykla mažoms rankoms.",
+   "picture": "gingerbread",
+   "file": "laviju-kuciu-stalas.pdf",
+   "free": false,
+   "isNew": false
+  },
+  {
+   "slug": "kaledu-takelis",
+   "title": "Kalėdų laukimo takelis",
+   "area": "as-ir-bendruomene",
+   "areaName": "Aš ir bendruomenė",
+   "ages": "3–6 m.",
+   "duration": "24 dienos po 10 min.",
+   "pages": 2,
+   "needs": [
+    "spalvoti pieštukai"
+   ],
+   "summary": "Takelis iš 24 žingsnių iki Kūčių: kiekvieną dieną viena maža šeimos idėja ir nuspalvintas žingsnis. Idėjų sąrašas – antrame lape.",
+   "picture": "christmasTree",
+   "file": "laviju-kaledu-takelis.pdf",
+   "free": false,
+   "isNew": false
+  }
+ ]
+}

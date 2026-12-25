@@ -245,13 +245,45 @@ export function createExperience(root, { season: opening, onCelebrate = () => {}
     for (const area of year.areas) areaMarks.setCount(area.id, area.spots.filter((spot) => year.visited.has(spot.id)).length, area.spots.length);
   }
 
+  // The phone's Back button closes what is open instead of leaving the page. Stepping into an area
+  // and opening a spot each add one step to the browser's history; closing by hand takes the step
+  // back out, so Back never has to be pressed twice. What the page itself does at the start, or
+  // while it answers a Back, adds nothing.
+  let answering = false;
+  let leaving = false;
+  const stepsIn = () => window.history.state?.steps || 0;
+  const address = (id) => (id ? `#${id}` : window.location.pathname + window.location.search);
+  function remember(id, deeper) {
+    if (deeper && !answering) window.history.pushState({ steps: stepsIn() + 1 }, '', address(id));
+    else window.history.replaceState(window.history.state, '', address(id));
+  }
+  window.addEventListener('popstate', () => {
+    if (leaving) {
+      // Back at the very first step, whose address may still name a place
+      leaving = false;
+      if (!areaId) window.history.replaceState(null, '', address());
+      return;
+    }
+    if (!rig) return;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    answering = true;
+    if (spotIndex.has(id)) {
+      if (current !== id) openSpot(id);
+    } else if (areaIndex.has(id)) {
+      if (areaId !== id) enterArea(id);
+      else if (card.isOpen) closeSpot();
+    } else if (areaId) leaveArea();
+    answering = false;
+  });
+
   // The visitor stepped into an area: the camera flies to it, its room opens
   // (see world/house.js), and its spots come out in place of the seven areas.
   function enterArea(id, from, { aim = true } = {}) {
     const area = areaOf(id);
     if (!area || !rig) return;
-    if (card.isOpen) closeSpot({ fly: false });
+    if (card.isOpen) closeSpot({ fly: false, write: false });
     if (from) areaOpener = from;
+    const deeper = !areaId;
     areaId = id;
     house.view(PLAN[id].room);
     areaMarks.setShown(false);
@@ -261,12 +293,12 @@ export function createExperience(root, { season: opening, onCelebrate = () => {}
     chrome.toggleList(false);
     if (aim) aimArea(area);
     layout();
-    history.replaceState(null, '', `#${id}`);
+    remember(id, deeper);
   }
 
   // Back to the whole house, shut again, and its areas' markers out
   function leaveArea() {
-    closeSpot({ fly: false });
+    closeSpot({ fly: false, write: false });
     if (!rig) return;
     const was = areaId;
     areaId = null;
@@ -276,7 +308,10 @@ export function createExperience(root, { season: opening, onCelebrate = () => {}
     chrome.setArea(null);
     rig.goHome(1.5);
     layout();
-    history.replaceState(null, '', window.location.pathname + window.location.search);
+    if (!answering && stepsIn()) {
+      leaving = true;
+      window.history.go(-stepsIn());
+    } else remember();
     if (was && areaOpener?.isConnected) areaOpener.focus({ preventScroll: true });
     else if (was) areaMarks.button(was)?.focus({ preventScroll: true });
     areaOpener = null;
@@ -290,6 +325,7 @@ export function createExperience(root, { season: opening, onCelebrate = () => {}
     if (areaId !== area.id) enterArea(area.id, from, { aim: false });
     if (from) spotOpener = from;
     const sameSpot = current === id && !again;
+    const deeper = !card.isOpen;
     current = id;
     year.visited.add(id);
     const marks = spotMarks.get(area.id);
@@ -303,7 +339,7 @@ export function createExperience(root, { season: opening, onCelebrate = () => {}
     root.dataset.card = 'open';
     if (!sameSpot) aimSpot(spot);
     layout();
-    history.replaceState(null, '', `#${id}`);
+    remember(id, deeper);
 
     const finished = year;
     if (year.visited.size === spotIndex.size && !year.done) {
@@ -323,7 +359,7 @@ export function createExperience(root, { season: opening, onCelebrate = () => {}
     }
   }
 
-  function closeSpot({ fly = true } = {}) {
+  function closeSpot({ fly = true, write = true } = {}) {
     const wasOpen = card.isOpen;
     card.close();
     current = null;
@@ -331,7 +367,8 @@ export function createExperience(root, { season: opening, onCelebrate = () => {}
     root.dataset.card = 'closed';
     layout();
     if (!wasOpen) return;
-    history.replaceState(null, '', areaId ? `#${areaId}` : window.location.pathname + window.location.search);
+    if (write && !answering && stepsIn()) window.history.back();
+    else if (write) remember(areaId);
     // Back to the whole room, unless the visitor has been looking around
     if (fly && areaId && rig.inputs === inputsAtAim) aimArea(areaOf(areaId));
     if (spotOpener?.isConnected) spotOpener.focus({ preventScroll: true });
@@ -460,7 +497,9 @@ export function createExperience(root, { season: opening, onCelebrate = () => {}
       container.classList.add('is-ready');
       areaMarks.setShown(true);
       fetchArt(year.areas, ['rainbow']);
+      answering = true;
       if (!follow(window.location.hash)) chrome.showHint();
+      answering = false;
     },
 
     // The visitor took hold of the picture.

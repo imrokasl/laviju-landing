@@ -64,7 +64,7 @@ export default {
             ],
             ask: 'Kuris žaislas buvo nešvariausias?',
             needs: ['Plastikiniai žaislai', 'Šepetėlis', 'Muilas', 'Rankšluostis'],
-            note: 'Žaislus su baterijomis tik nuvalykite drėgna šluoste.',
+            note: 'Prie pripiltos vonios vaiko nepalikite vieno nė akimirkai, o baigę vandenį iškart išleiskite. Žaislus su baterijomis tik nuvalykite drėgna šluoste.',
           },
         ],
         vasara: [
@@ -240,7 +240,7 @@ export default {
           area: 'sveikata',
           age: '1–3 m.',
           minutes: 10,
-          why: 'Mokydamas žaislą naudotis puoduku vaikas pakartoja visą tvarką ir mažiau jaudinasi, kai ateina jo paties eilė.',
+          why: 'Mokydamas žaislą naudotis puoduku vaikas žaisdamas pakartoja visą tvarką: kelnaitės, puodukas, rankos.',
           steps: [
             'Pasodinkite vaiko meškiuką ar lėlę ant puoduko.',
             'Vaikas paaiškina žaislui, ką daryti: nusimauti kelnytes, pasėdėti, pasakyti, kai baigė.',
@@ -589,6 +589,7 @@ export default {
           ],
           ask: 'Kur ančiukų šeima šiandien plauks?',
           needs: ['Guminiai ančiukai'],
+          note: 'Kol vaikas vonioje, būkite šalia – net akimirkai nepalikite jo vieno.',
         },
       ],
       seasons: {

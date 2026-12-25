@@ -20,7 +20,7 @@ export default {
           area: 'sveikata',
           age: '1–6 m.',
           minutes: 20,
-          why: 'Kai vakaras kasdien eina ta pačia tvarka, vaikas jaučiasi saugus ir lengviau užmiega.',
+          why: 'Kai vakaras kasdien eina ta pačia tvarka, vaikas žino, kas bus toliau.',
           steps: [
             'Kartu nupieškite tris korteles: dantys, pižama, pasaka.',
             'Kiekvieną vakarą vaikas apverčia kortelę, kai darbas atliktas.',
@@ -303,7 +303,7 @@ export default {
             area: 'bendruomene',
             age: '2–6 m.',
             minutes: 20,
-            why: 'Gydydamas žaislus vaikas mokosi rūpestingumo ir drąsiau eina pas gydytoją pats.',
+            why: 'Gydydamas žaislus vaikas mokosi rūpestingumo ir gali iš anksto pažaisti, kas vyksta pas gydytoją.',
             steps: [
               'Surinkite „sergančius“ žaislus: su prairusia siūle, be rato ar tiesiog liūdnus.',
               'Vaikas apžiūri ligonius, paklausia, kur skauda, ir aptvarsto juos pleistrais ar skarelėmis.',
@@ -609,7 +609,7 @@ export default {
             area: 'sveikata',
             age: '2–6 m.',
             minutes: 15,
-            why: 'Vasaros saulė kaitina stipriai, o pats išsirinkęs kepurę ir lengvus drabužius vaikas mieliau juos dėvi.',
+            why: 'Vasaros saulė kaitina stipriai, o rinkdamasis kepurę ir lengvus drabužius vaikas mokosi apsirengti pagal orą.',
             steps: [
               'Išdėliokite kelias kepures, šviesių ir tamsių marškinėlių – vaikas pats susideda saulės komplektą.',
               'Paaiškinkite, kodėl kepurė saugo galvą, o šviesūs drabužiai mažiau įkaista.',

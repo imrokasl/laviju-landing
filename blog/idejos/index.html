@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="lt">
+<!-- Written by landing-web/blog/ideas-page.js from /blog/: change it there -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Idėjos iš visų Laviju straipsnių pagal dienos metą: rytui, dienai, vakarui ir prieš miegą." />
+  <meta name="author" content="Laviju" />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#3565B0" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Idėjos nuo pusryčių iki miego – Laviju" />
+  <meta property="og:description" content="Idėjos iš visų Laviju straipsnių pagal dienos metą: rytui, dienai, vakarui ir prieš miegą." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://laviju.lt/blog/idejos/" />
+  <meta property="og:site_name" content="Laviju" />
+  <meta property="og:locale" content="lt_LT" />
+  <meta property="og:image" content="https://laviju.lt/blog/assets/og-blog.jpg" />
+
+  <title>Idėjos nuo pusryčių iki miego – Laviju</title>
+
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="/fonts/fonts.css?v=20261122-1" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=20261225-1" />
+  <link rel="stylesheet" href="/blog/blog.css?v=20261225-1" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="blog blog--index blog--ideas">
+  <div class="tone-canvas" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="/" class="nav__logo" id="nav-logo" aria-label="Laviju pradinis puslapis">
+        <img class="nav__logo-icon" src="/logo.svg" alt="" aria-hidden="true" />
+        <span>Laviju</span>
+      </a>
+      <div class="nav__links" id="nav-links">
+        <a href="/#how-it-works" class="nav__link">Kaip veikia</a>
+        <a href="/#darzeliams" class="nav__link">Darželiams</a>
+        <a href="/veiklos/" class="nav__link">Veiklos</a>
+        <a href="/plus/" class="nav__link">Laviju+</a>
+        <a href="/blog/" class="nav__link nav__link--strong" aria-current="page"><span class="nav__perch">Tinklaraštis<img class="nav__bird" src="/blog/assets/stickers/bird-perched-64.webp" width="73" height="64" alt="" decoding="async" /><img class="nav__notes" src="/blog/assets/stickers/notes-36.webp" width="44" height="36" alt="" decoding="async" /></span></a>
+        <a href="https://admin.laviju.lt" class="nav__link">Prisijungti</a>
+        <a href="https://admin.laviju.lt/register" class="nav__link nav__link--signup">Sukurti paskyrą</a>
+      </div>
+      <button class="nav__menu-btn" id="nav-menu-btn" aria-label="Atidaryti meniu" aria-controls="mobile-menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu overlay -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Pagrindinė navigacija" aria-hidden="true">
+    <a href="/#how-it-works" class="mobile-menu__link">Kaip veikia</a>
+    <a href="/#darzeliams" class="mobile-menu__link">Darželiams</a>
+    <a href="/veiklos/" class="mobile-menu__link">Veiklos</a>
+    <a href="/plus/" class="mobile-menu__link">Laviju+</a>
+    <a href="/blog/" class="mobile-menu__link mobile-menu__link--strong" aria-current="page"><span class="nav__perch">Tinklaraštis<img class="nav__bird" src="/blog/assets/stickers/bird-perched-64.webp" width="73" height="64" alt="" decoding="async" /><img class="nav__notes" src="/blog/assets/stickers/notes-36.webp" width="44" height="36" alt="" decoding="async" /></span></a>
+    <a href="https://admin.laviju.lt" class="mobile-menu__link">Prisijungti</a>
+    <a href="https://admin.laviju.lt/register" class="mobile-menu__link">Sukurti paskyrą</a>
+  </div>
+
+  <main id="main">
+    <section class="b-section ideas" id="idejos" data-tone="sage" aria-labelledby="idejos-title">
+      <div class="section__inner">
+        <div class="b-head b-head--split">
+          <div>
+            <span class="section__tag" data-reveal="up">Idėjos iš straipsnių</span>
+            <h1 class="b-title" id="idejos-title" data-reveal="up">Nuo pusryčių <em class="serif-accent">iki miego</em></h1>
+          </div>
+          <p class="b-head__aside" data-reveal="up">Pasirinkite dienos metą – parodysime idėjas iš visų straipsnių. Paspauskite kortelę ir perskaitykite trumpai, o visą idėją rasite straipsnyje.</p>
+        </div>
+
+        <div class="moments" role="group" aria-label="Dienos metas" data-reveal="up">
+          <button class="moment is-active" type="button" data-moment="all" aria-pressed="true"><img src="/blog/assets/stickers/sprig-c.webp" width="174" height="175" alt="" loading="lazy" decoding="async" />Visos <span class="moment__count">31</span></button>
+          <button class="moment" type="button" data-moment="ryte" data-moment-from="5" data-moment-to="10" aria-pressed="false"><img src="/blog/assets/stickers/sun.webp" width="480" height="475" alt="" loading="lazy" decoding="async" />Ryte <span class="moment__count">5</span></button>
+          <button class="moment" type="button" data-moment="diena" data-moment-from="10" data-moment-to="17" aria-pressed="false"><img src="/blog/assets/stickers/ball.webp" width="476" height="480" alt="" loading="lazy" decoding="async" />Dieną <span class="moment__count">10</span></button>
+          <button class="moment" type="button" data-moment="vakare" data-moment-from="17" data-moment-to="20" aria-pressed="false"><img src="/blog/assets/stickers/book-open.webp" width="480" height="346" alt="" loading="lazy" decoding="async" />Vakare <span class="moment__count">7</span></button>
+          <button class="moment" type="button" data-moment="miegas" data-moment-from="20" data-moment-to="5" aria-pressed="false"><img src="/blog/assets/stickers/moon.webp" width="392" height="480" alt="" loading="lazy" decoding="async" />Prieš miegą <span class="moment__count">2</span></button>
+          <button class="moment" type="button" data-moment="visada" aria-pressed="false"><img src="/blog/assets/stickers/heart.webp" width="382" height="362" alt="" loading="lazy" decoding="async" />Bet kada <span class="moment__count">7</span></button>
+        </div>
+        <p class="library__status" aria-live="polite" data-moment-status>Rodoma 31 idėja</p>
+
+        <ul class="ideas__grid" data-ideas>
+          <li class="idea" data-moments="ryte" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Mažiau veiklų – daugiau kalbėjimosi · Pusryčiai" data-find-keys="virtuvė gaminant pusryčiai maistas obuolys veiksmažodžiai savybės">
+            <a class="idea__link" href="/blog/maziau-veiklu-daugiau-kalbejimosi/#gaminant" data-peek="gaminant">
+              <span class="idea__art art art--peach" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:12%;--y:36%;--w:62%" src="/blog/assets/stickers/bowl.webp" width="300" height="247" alt="" loading="lazy" decoding="async" /><img class="art__stk" style="--x:60%;--y:18%;--w:30%;--r:8deg" src="/blog/assets/stickers/apple.webp" width="366" height="451" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--kasdienybe">Kasdienybė</span><span>07:30 · Pusryčiai</span></span>
+                <span class="idea__title">Virtuvė – kalbos laboratorija</span>
+                <span class="idea__hint">Plauname, pjaustome, maišome – ir garsiai sakome, ką darome.</span>
+                <span class="idea__src idea__src--sky">Mažiau veiklų – daugiau kalbėjimosi</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="ryte" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Mažiau veiklų – daugiau kalbėjimosi · Prieš išeinant" data-find-keys="rengiantis rengimasis apsirengti drabužiai kepurė batai vietos žodžiai ant po į iš pasirinkimai">
+            <a class="idea__link" href="/blog/maziau-veiklu-daugiau-kalbejimosi/#rengiantis" data-peek="rengiantis">
+              <span class="idea__art art art--butter" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:10%;--y:10%;--w:44%;--r:-8deg" src="/blog/assets/stickers/hat-red.webp" width="352" height="403" alt="" loading="lazy" decoding="async" /><img class="art__stk" style="--x:34%;--y:56%;--w:58%" src="/blog/assets/stickers/sneakers.webp" width="435" height="288" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--kasdienybe">Kasdienybė</span><span>08:15 · Prieš išeinant</span></span>
+                <span class="idea__title">Ant, po, į, iš</span>
+                <span class="idea__hint">Rengimasis kaip žaidimas su vietos žodžiais ir mažais pasirinkimais.</span>
+                <span class="idea__src idea__src--sky">Mažiau veiklų – daugiau kalbėjimosi</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="ryte" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Moliūgadienis · 09:00" data-find-keys="moliūgas vonia vanduo plaukia skęsta spėjimas bandymas eksperimentas obuolys bulvė akmenukas raktas">
+            <a class="idea__link" href="/blog/moliugadienis/#plauks" data-peek="m-plauks">
+              <span class="idea__art art art--sky" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:8%;--y:12%;--w:84%" src="/blog/assets/moliugadienis/plauks.webp" width="532" height="485" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--zaidimai">Žaidimai</span><span>09:00 · Rytas</span></span>
+                <span class="idea__title">Plauks ar nuskęs?</span>
+                <span class="idea__hint">Spėkite kartu ir patikrinkite vonioje – moliūgas jus nustebins.</span>
+                <span class="idea__src idea__src--peach">Moliūgadienis</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="ryte" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Vėlinės · Prieš kelionę" data-find-keys="vėlinės kapinės kelionė pasiruošti papasakoti žvakutės daug žmonių išeiti atšvaitas">
+            <a class="idea__link" href="/blog/velines/#kapinese" data-peek="v-kapines">
+              <span class="idea__art art art--lilac" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:24%;--y:8%;--w:52%" src="/blog/assets/velines/zvakes.webp" width="485" height="572" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--tevams">Tėvams</span><span>09:30 · Prieš kelionę</span></span>
+                <span class="idea__title">Prieš kapines – trumpas pasakojimas</span>
+                <span class="idea__hint">Papasakokite, ką vaikas pamatys, ir pasakykite, kad išeiti galima bet kada.</span>
+                <span class="idea__src idea__src--lilac">Vėlinės</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="ryte" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Pyragų diena · Prieš kepant" data-find-keys="pyragas darbai pagal amžių mažos rankos 3 metų 4 metų 5 metų 6 metų nuplauti obuolius įmušti kiaušinį sijoti miltus pjaustyti vaikiškas peilis savarankiškumas virtuvė">
+            <a class="idea__link" href="/blog/pyragu-diena/#darbai" data-peek="p-darbai">
+              <span class="idea__art art art--sky" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:14%;--y:12%;--w:72%;--r:-5deg" src="/blog/assets/pyragu-diena/prijuoste.webp" width="345" height="348" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--kasdienybe">Kasdienybė</span><span>09:45 · Prieš kepant</span></span>
+                <span class="idea__title">Ką gali mažos rankos?</span>
+                <span class="idea__hint">Nuplauti obuolius, įmušti kiaušinį, sijoti miltus – darbų yra kiekvienam amžiui.</span>
+                <span class="idea__src idea__src--crust">Pyragų diena</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="diena" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Pyragų diena · Kepant" data-find-keys="pyragas obuolių pyragas receptas jogurto indelis indelis matuoti skaičiuoti kepti kepame miltai kiaušiniai cukrus aliejus cinamonas obuoliai dubuo">
+            <a class="idea__link" href="/blog/pyragu-diena/#receptas" data-peek="p-receptas">
+              <span class="idea__art art art--butter" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:6%;--y:16%;--w:52%;--r:-6deg" src="/blog/assets/pyragu-diena/miltai.webp" width="319" height="328" alt="" loading="lazy" decoding="async" /><img class="art__stk" style="--x:52%;--y:34%;--w:40%;--r:6deg" src="/blog/assets/pyragu-diena/indelis.webp" width="256" height="268" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--kasdienybe">Kasdienybė</span><span>10:00 · Kepant</span></span>
+                <span class="idea__title">Matuojame jogurto indeliu</span>
+                <span class="idea__hint">Tuščias indelis – vienintelis matas: vaikas pats skaičiuoja, kiek berti ir pilti.</span>
+                <span class="idea__src idea__src--crust">Pyragų diena</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="diena" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Pyragų diena · Kol kepa" data-find-keys="pyragas kol kepa laukti laukimas kantrybė 40 minučių laikmatis orkaitė langelis uostyti kvapai cinamonas citrina tvarkyti kortelė piešti">
+            <a class="idea__link" href="/blog/pyragu-diena/#kol-kepa" data-peek="p-kolkepa">
+              <span class="idea__art art art--sage" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:10%;--y:10%;--w:52%;--r:-6deg" src="/blog/assets/pyragu-diena/laikmatis.webp" width="205" height="248" alt="" loading="lazy" decoding="async" /><img class="art__stk" style="--x:54%;--y:50%;--w:38%" src="/blog/assets/pyragu-diena/citrina.webp" width="228" height="223" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--zaidimai">Žaidimai</span><span>10:30 · Kol kepa</span></span>
+                <span class="idea__title">Kol pyragas kepa</span>
+                <span class="idea__hint">Tvarkome, uostome, žiūrime pro langelį ir piešiame kortelę – po dešimt minučių.</span>
+                <span class="idea__src idea__src--crust">Pyragų diena</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="diena" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Moliūgadienis · 10:30" data-find-keys="moliūgas sveriame svarstyklės sunkus lengvas sunkesnis lengvesnis lyginti daugiau mažiau">
+            <a class="idea__link" href="/blog/moliugadienis/#sunkesnis" data-peek="m-sunkesnis">
+              <span class="idea__art art art--butter" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:8%;--y:14%;--w:84%" src="/blog/assets/moliugadienis/svarstykles.webp" width="532" height="440" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--zaidimai">Žaidimai</span><span>10:30 · Priešpietis</span></span>
+                <span class="idea__title">Kuris sunkesnis?</span>
+                <span class="idea__hint">Pasverkite rankomis: sunkesnis, lengvesnis ar tiek pat?</span>
+                <span class="idea__src idea__src--peach">Moliūgadienis</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="diena" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Advento kalendorius · Tradicija" data-find-keys="sodas šiaudinis sodas šiaudai siūlas rombas verti suverti makaronai tradicija papuošalas kalėdos">
+            <a class="idea__link" href="/blog/advento-kalendorius/#sodas" data-peek="a-sodas">
+              <span class="idea__art art art--sage" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk stk--rock" style="--x:31%;--y:12%;--w:38%;--r:-4deg" src="/blog/assets/advento-kalendorius/lipdukai/08.webp" width="207" height="332" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--kasdienybe">Kasdienybė</span><span>11:00 · Prie stalo</span></span>
+                <span class="idea__title">Kas yra šiaudinis sodas?</span>
+                <span class="idea__hint">Šiaudai, siūlas ir daug kantrybės: senas lietuviškas papuošalas, kurį galima suverti ir iš makaronų.</span>
+                <span class="idea__src idea__src--night">Advento kalendorius</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="diena" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Moliūgadienis · 11:30" data-find-keys="moliūgas kėgliai buteliai ridenti rieda krenta skaičiuoti judesys eilė lauke">
+            <a class="idea__link" href="/blog/moliugadienis/#kegliai" data-peek="m-kegliai">
+              <span class="idea__art art art--sage" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:6%;--y:20%;--w:88%" src="/blog/assets/moliugadienis/kegliai.webp" width="532" height="384" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--zaidimai">Žaidimai</span><span>11:30 · Prieš pietus</span></span>
+                <span class="idea__title">Moliūgų kėgliai</span>
+                <span class="idea__hint">Ridenkite moliūgą į butelius ir skaičiuokite garsiai.</span>
+                <span class="idea__src idea__src--peach">Moliūgadienis</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="diena" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Moliūgadienis · 15:30" data-find-keys="moliūgas veidas piešti dažai flomasteriai jausmai linksmas liūdnas nustebęs kūryba">
+            <a class="idea__link" href="/blog/moliugadienis/#veidas" data-peek="m-veidas">
+              <span class="idea__art art art--lilac" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:8%;--y:10%;--w:84%" src="/blog/assets/moliugadienis/veidas.webp" width="532" height="487" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--zaidimai">Žaidimai</span><span>15:30 · Popietė</span></span>
+                <span class="idea__title">Veidas be peilio</span>
+                <span class="idea__hint">Nupieškite moliūgui veidą ir pasikalbėkite apie jausmus.</span>
+                <span class="idea__src idea__src--peach">Moliūgadienis</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="diena" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Mažiau veiklų – daugiau kalbėjimosi · Popietė" data-find-keys="lauke pasivaikščiojimas kieme klausytis girdi paukštis šuo autobusas lapai pridėti žodį">
+            <a class="idea__link" href="/blog/maziau-veiklu-daugiau-kalbejimosi/#lauke" data-peek="lauke">
+              <span class="idea__art art art--sage" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk stk--hop" style="--x:30%;--y:10%;--w:62%" src="/blog/assets/stickers/bird.webp" width="480" height="354" alt="" loading="lazy" decoding="async" /><img class="art__stk stk--fall" style="--x:10%;--y:46%;--w:24%" src="/blog/assets/stickers/oak-leaf.webp" width="235" height="329" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--kalba">Kalba</span><span>16:30 · Lauke</span></span>
+                <span class="idea__title">Ką girdi?</span>
+                <span class="idea__hint">Sustokite pasiklausyti ir prie vaiko žodžio pridėkite dar vieną.</span>
+                <span class="idea__src idea__src--sky">Mažiau veiklų – daugiau kalbėjimosi</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="diena" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Moliūgadienis · 16:30" data-find-keys="moliūgas sėklos kapstyti slidu lipnu skaičiuoti rūšiuoti jutimai pojūčiai">
+            <a class="idea__link" href="/blog/moliugadienis/#seklos" data-peek="m-seklos">
+              <span class="idea__art art art--peach" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:8%;--y:12%;--w:84%" src="/blog/assets/moliugadienis/seklos.webp" width="532" height="472" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--zaidimai">Žaidimai</span><span>16:30 · Pavakarys</span></span>
+                <span class="idea__title">Sėklų lobis</span>
+                <span class="idea__hint">Slidu, lipnu, keista – kapstydami surinksite daug naujų žodžių.</span>
+                <span class="idea__src idea__src--peach">Moliūgadienis</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="diena" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Mažiau veiklų – daugiau kalbėjimosi · Žaidžiant" data-find-keys="eilė pokalbis paeiliui žaidimas parduotuvė arbatėlė klausytis atsakyti">
+            <a class="idea__link" href="/blog/maziau-veiklu-daugiau-kalbejimosi/#kodel" data-peek="eile">
+              <span class="idea__art art art--butter" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:8%;--y:28%;--w:54%" src="/blog/assets/stickers/basket.webp" width="387" height="395" alt="" loading="lazy" decoding="async" /><img class="art__stk stk--sway" style="--x:62%;--y:26%;--w:28%;--r:12deg" src="/blog/assets/stickers/pear.webp" width="312" height="480" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--zaidimai">Žaidimai</span><span>Žaidžiant</span></span>
+                <span class="idea__title">Tavo eilė, mano eilė</span>
+                <span class="idea__hint">Pokalbis paeiliui – kaip žaidimas parduotuvėje.</span>
+                <span class="idea__src idea__src--sky">Mažiau veiklų – daugiau kalbėjimosi</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="diena" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Vėlinės · Popietė" data-find-keys="vėlinės albumas nuotraukos prisiminimai prosenelė senelis močiutė istorija šeima">
+            <a class="idea__link" href="/blog/velines/#albumas" data-peek="v-albumas">
+              <span class="idea__art art art--peach" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:6%;--y:16%;--w:88%;--r:-4deg" src="/blog/assets/velines/albumas.webp" width="612" height="472" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--tevams">Tėvams</span><span>15:00 · Popietė</span></span>
+                <span class="idea__title">Albumas ant kelių</span>
+                <span class="idea__hint">Pavartykite senas nuotraukas ir papasakokite vieną istoriją apie žmogų, kurio pasiilgstate.</span>
+                <span class="idea__src idea__src--lilac">Vėlinės</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="vakare" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Pyragų diena · Prie stalo" data-find-keys="pyragas dalintis dalijimasis padalinti po lygiai teisingai pusė ketvirtis trupmenos gabaliukai pjaustyti skaičiuoti draugai svečiai stalas">
+            <a class="idea__link" href="/blog/pyragu-diena/#dalinames" data-peek="p-dalinames">
+              <span class="idea__art art art--peach" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:10%;--y:10%;--w:80%" src="/blog/assets/pyragu-diena/pyragas-virsus.webp" width="900" height="900" alt="" loading="lazy" decoding="async" /><img class="art__stk" style="--x:58%;--y:24%;--w:18%;--r:28deg" src="/blog/assets/pyragu-diena/mentele.webp" width="151" height="328" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--zaidimai">Žaidimai</span><span>17:30 · Prie stalo</span></span>
+                <span class="idea__title">Padalinkite po lygiai</span>
+                <span class="idea__hint">Kiek žmonių prie stalo, tiek gabaliukų. Kur pusė, o kur ketvirtis?</span>
+                <span class="idea__src idea__src--crust">Pyragų diena</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="vakare" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Moliūgadienis · 18:00" data-find-keys="moliūgas blyneliai receptas kepti gaminti kartu virtuvė vakarienė maišyti pilti">
+            <a class="idea__link" href="/blog/moliugadienis/#blynai" data-peek="m-blynai">
+              <span class="idea__art art art--butter" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:8%;--y:16%;--w:84%" src="/blog/assets/moliugadienis/blynai.webp" width="532" height="419" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--kasdienybe">Kasdienybė</span><span>18:00 · Vakaras</span></span>
+                <span class="idea__title">Kepame kartu</span>
+                <span class="idea__hint">Moliūgų blyneliai: vaikas trina ir maišo, o jūs kepate.</span>
+                <span class="idea__src idea__src--peach">Moliūgadienis</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="vakare" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Advento kalendorius · Po vakarienės" data-find-keys="adventas advento kalendorius durelės gruodis laukimas kalėdos kūčios nykštukas išdaigos šiaudinis sodas vakaras ritualas">
+            <a class="idea__link" href="/blog/advento-kalendorius/#kalendorius" data-peek="a-dureles">
+              <span class="idea__art art art--sky" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk stk--rock" style="--x:4%;--y:20%;--w:64%;--r:-6deg" src="/blog/assets/advento-kalendorius/durys/09.webp" width="288" height="288" alt="" loading="lazy" decoding="async" /><img class="art__stk" style="--x:50%;--y:6%;--w:46%;--r:8deg" src="/blog/assets/advento-kalendorius/durys/15.webp" width="288" height="288" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--zaidimai">Žaidimai</span><span>18:30 · Po vakarienės</span></span>
+                <span class="idea__title">Vienos durelės per vakarą</span>
+                <span class="idea__hint">Sodas paauga viena dalimi, o nykštukas prisipažįsta, ką iškrėtė naktį.</span>
+                <span class="idea__src idea__src--night">Advento kalendorius</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="vakare" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Advento kalendorius · Be ekrano" data-find-keys="be ekrano darbelis darbeliai vakaras šeima žvakė žibintuvėlis šešėliai makaronai rombas atvirukas lesyklėlė adventas">
+            <a class="idea__link" href="/blog/advento-kalendorius/#kaip" data-peek="a-be-ekrano">
+              <span class="idea__art art art--lilac" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:18%;--y:10%;--w:64%;--r:-3deg" src="/blog/assets/advento-kalendorius/lipdukai/21.webp" width="295" height="332" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--kasdienybe">Kasdienybė</span><span>19:00 · Visa šeima</span></span>
+                <span class="idea__title">Penkios minutės ekrane, visas vakaras be jo</span>
+                <span class="idea__hint">Už durelių – darbelis: makaronų rombas, žibintuvėlio šešėliai ar vakarienė prie žvakės.</span>
+                <span class="idea__src idea__src--night">Advento kalendorius</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="vakare" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Mažiau veiklų – daugiau kalbėjimosi · Vakaras" data-find-keys="knyga paveikslėlių knyga skaitymas klausimai kas nutiks toliau istorija">
+            <a class="idea__link" href="/blog/maziau-veiklu-daugiau-kalbejimosi/#knyga" data-peek="knyga">
+              <span class="idea__art art art--sky" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:6%;--y:38%;--w:62%;--r:-5deg" src="/blog/assets/stickers/book-open.webp" width="480" height="346" alt="" loading="lazy" decoding="async" /><img class="art__stk" style="--x:58%;--y:16%;--w:34%" src="/blog/assets/stickers/teddy.webp" width="352" height="443" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--knygos">Knygos</span><span>19:00 · Vakaras</span></span>
+                <span class="idea__title">Kas nutiks toliau?</span>
+                <span class="idea__hint">Paveikslėlių knyga be skubėjimo: trumpi sakiniai ir paprasti klausimai.</span>
+                <span class="idea__src idea__src--sky">Mažiau veiklų – daugiau kalbėjimosi</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="vakare" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Mažiau veiklų – daugiau kalbėjimosi · Vakaras" data-find-keys="knyga ta pati knyga kartojimas dar kartą skaitymas istorija">
+            <a class="idea__link" href="/blog/maziau-veiklu-daugiau-kalbejimosi/#knyga" data-peek="kartojimas">
+              <span class="idea__art art art--sage" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:8%;--y:20%;--w:84%;--r:-3deg" src="/blog/assets/stickers/book-teddy.webp" width="480" height="401" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--knygos">Knygos</span><span>Vakare</span></span>
+                <span class="idea__title">Ta pati knyga dešimtą kartą? Puiku!</span>
+                <span class="idea__hint">Kodėl kartojimas padeda vaikui drąsiau kalbėti.</span>
+                <span class="idea__src idea__src--sky">Mažiau veiklų – daugiau kalbėjimosi</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="vakare" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Vėlinės · Vakaras" data-find-keys="vėlinės žvakutė žvakė prisiminimas prisimenu sakinys ritualas vakaras">
+            <a class="idea__link" href="/blog/velines/#zvakute" data-peek="v-zvakute">
+              <span class="idea__art art art--butter" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:10%;--y:10%;--w:80%" src="/blog/assets/velines/zvake.webp" width="520" height="520" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--tevams">Tėvams</span><span>18:30 · Vakaras</span></span>
+                <span class="idea__title">Žvakutė prisiminimui</span>
+                <span class="idea__hint">Uždekite žvakutę ir pabaikite sakinį: „Prisimenu, kaip mes…“</span>
+                <span class="idea__src idea__src--lilac">Vėlinės</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="miegas" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Mažiau veiklų – daugiau kalbėjimosi · Prieš miegą" data-find-keys="prieš miegą miegas vakaras dienos istorija prisiminti pasakojimas klausimai">
+            <a class="idea__link" href="/blog/maziau-veiklu-daugiau-kalbejimosi/#pries-miega" data-peek="miegas">
+              <span class="idea__art art art--lilac" aria-hidden="true"><span class="art__stars"></span><span class="art__stage"><span class="art__blob"></span><img class="art__stk stk--rock" style="--x:56%;--y:6%;--w:34%" src="/blog/assets/stickers/moon.webp" width="392" height="480" alt="" loading="lazy" decoding="async" /><img class="art__stk" style="--x:8%;--y:44%;--w:62%;--r:-6deg" src="/blog/assets/stickers/pillow.webp" width="450" height="377" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--kasdienybe">Kasdienybė</span><span>20:30 · Labanakt</span></span>
+                <span class="idea__title">Dienos istorija prieš miegą</span>
+                <span class="idea__hint">Prisiminkite dieną nuo ryto iki vakaro ir padėkite pasirinkti žodžius.</span>
+                <span class="idea__src idea__src--sky">Mažiau veiklų – daugiau kalbėjimosi</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="miegas" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Moliūgadienis · 20:00" data-find-keys="moliūgas prieš miegą dienos istorija bingo pirma paskui pabaigoje pasakojimas">
+            <a class="idea__link" href="/blog/moliugadienis/#istorija" data-peek="m-istorija">
+              <span class="idea__art art art--lilac" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk stk--rock" style="--x:10%;--y:10%;--w:80%" src="/blog/assets/moliugadienis/mieguistas.webp" width="572" height="572" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--kalba">Kalba</span><span>20:00 · Prieš miegą</span></span>
+                <span class="idea__title">Dienos istorija iš jūsų bingo</span>
+                <span class="idea__hint">Pirma, paskui, pabaigoje – istorija susidėlioja pati.</span>
+                <span class="idea__src idea__src--peach">Moliūgadienis</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="visada" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Kalba auga kartu su jumis · Bet kada" data-find-keys="garsai garsažodžiai gyvūnai karvė šuo mūū au au mėgdžioti tartis">
+            <a class="idea__link" href="/blog/kalba-auga-kartu-su-jumis/#garsai" data-peek="garsai">
+              <span class="idea__art art art--butter" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:4%;--y:34%;--w:52%" src="/blog/assets/stickers/cow.webp" width="480" height="403" alt="" loading="lazy" decoding="async" /><img class="art__stk" style="--x:54%;--y:22%;--w:38%" src="/blog/assets/stickers/dog.webp" width="409" height="480" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--zaidimai">Žaidimai</span><span>Bet kada</span></span>
+                <span class="idea__title">Garsažodžių galia</span>
+                <span class="idea__hint">„Mūū!“ – irgi žodis. Paspauskite gyvūną ir pridėkite žodį.</span>
+                <span class="idea__src idea__src--butter">Kalba auga kartu su jumis</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="visada" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Kalba auga kartu su jumis · Bet kada" data-find-keys="plius vienas +1 žodis sakinys pratęsti praplėsti technika">
+            <a class="idea__link" href="/blog/kalba-auga-kartu-su-jumis/#plius-vienas" data-peek="plius">
+              <span class="idea__art art art--sky" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:20%;--y:22%;--w:56%" src="/blog/assets/stickers/dog.webp" width="409" height="480" alt="" loading="lazy" decoding="async" /><span class="entry__plus" style="--x:62%;--y:12%">+1</span></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--kalba">Kalba</span><span>Bet kada</span></span>
+                <span class="idea__title">Technika „+1“</span>
+                <span class="idea__hint">Vaikas sako žodį – jūs pridedate dar vieną. Sakinys auga kartu.</span>
+                <span class="idea__src idea__src--butter">Kalba auga kartu su jumis</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="visada" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Kalba auga kartu su jumis · Bet kada" data-find-keys="be spaudimo kalbinti nereikalauti kartoti palaukti pauzė gestas vanduo">
+            <a class="idea__link" href="/blog/kalba-auga-kartu-su-jumis/#be-spaudimo" data-peek="spaudimas">
+              <span class="idea__art art art--peach" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:10%;--y:28%;--w:48%" src="/blog/assets/stickers/jug.webp" width="378" height="358" alt="" loading="lazy" decoding="async" /><img class="art__stk" style="--x:60%;--y:30%;--w:28%" src="/blog/assets/stickers/glass.webp" width="242" height="332" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--tevams">Tėvams</span><span>Bet kada</span></span>
+                <span class="idea__title">Be spaudimo</span>
+                <span class="idea__hint">Kalbinkite neversdami kartoti – ir palyginkite du pokalbius.</span>
+                <span class="idea__src idea__src--butter">Kalba auga kartu su jumis</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="visada" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Mažiau veiklų – daugiau kalbėjimosi · Bet kada" data-find-keys="priminimai tėvams patarimai lėtai aiškiai pauzė šaldytuvas">
+            <a class="idea__link" href="/blog/maziau-veiklu-daugiau-kalbejimosi/#priminimai" data-peek="priminimai">
+              <span class="idea__art art art--lilac" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk stk--beat" style="--x:22%;--y:22%;--w:56%" src="/blog/assets/stickers/heart.webp" width="382" height="362" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--tevams">Tėvams</span><span>Bet kada</span></span>
+                <span class="idea__title">4 priminimai tėvams</span>
+                <span class="idea__hint">Lėtai. Aiškiai. Su pauze. Mintys, kurias verta prisegti ant šaldytuvo.</span>
+                <span class="idea__src idea__src--sky">Mažiau veiklų – daugiau kalbėjimosi</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="visada" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Moliūgadienis · Visai dienai" data-find-keys="moliūgas bingo kortelė spausdinti žymėti visa diena">
+            <a class="idea__link" href="/blog/moliugadienis/#bingo" data-peek="m-bingo">
+              <span class="idea__art art art--peach" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:6%;--y:12%;--w:88%" src="/blog/assets/moliugadienis/moliugai.webp" width="772" height="691" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--zaidimai">Žaidimai</span><span>Visai dienai</span></span>
+                <span class="idea__title">Moliūgų bingo</span>
+                <span class="idea__hint">Šešios veiklos – viena kortelė. Kiek langelių surinksite iki vakaro?</span>
+                <span class="idea__src idea__src--peach">Moliūgadienis</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="visada" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Pyragų diena · Virtuvėje" data-find-keys="pyragas žodžiai virtuvėje nauji žodžiai veiksmažodžiai sijoti berti įmušti plakti pilti maišyti dėlioti barstyti kepti ataušinti skiemenys gaminant">
+            <a class="idea__link" href="/blog/pyragu-diena/#zodziai" data-peek="p-zodziai">
+              <span class="idea__art art art--lilac" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:44%;--y:8%;--w:46%;--r:14deg" src="/blog/assets/pyragu-diena/plaktuvas.webp" width="286" height="348" alt="" loading="lazy" decoding="async" /><img class="art__stk" style="--x:6%;--y:44%;--w:54%" src="/blog/assets/pyragu-diena/kiausiniai.webp" width="288" height="251" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--kalba">Kalba</span><span>Virtuvėje</span></span>
+                <span class="idea__title">Dešimt žodžių iš vieno pyrago</span>
+                <span class="idea__hint">Sijoti, berti, įmušti, plakti – sakykite garsiai, ką darote.</span>
+                <span class="idea__src idea__src--crust">Pyragų diena</span>
+              </span>
+            </a>
+          </li>
+          <li class="idea" data-moments="visada" data-reveal="up" data-find data-find-kind="Idėja" data-find-meta="Advento kalendorius · Žaidimai" data-find-keys="žaidimai žaidimas snaigės karpyti šešėliai pirštinės poros šiaudai vėrimas kūčiukai pėdsakai rogutės varpeliai melodija adventas">
+            <a class="idea__link" href="/blog/advento-kalendorius/#zaidimai" data-peek="a-zaidimai">
+              <span class="idea__art art art--butter" aria-hidden="true"><span class="art__stage"><span class="art__blob"></span><img class="art__stk" style="--x:4%;--y:50%;--w:60%;--r:-5deg" src="/blog/assets/advento-kalendorius/lipdukai/14.webp" width="332" height="186" alt="" loading="lazy" decoding="async" /><img class="art__stk" style="--x:46%;--y:12%;--w:48%;--r:6deg" src="/blog/assets/advento-kalendorius/lipdukai/02.webp" width="332" height="302" alt="" loading="lazy" decoding="async" /></span></span>
+              <span class="idea__body">
+                <span class="meta idea__meta"><span class="pill pill--zaidimai">Žaidimai</span><span>Bet kada · 5 min.</span></span>
+                <span class="idea__title">Aštuoni žaidimai lentynoje</span>
+                <span class="idea__hint">Snaigių karpykla, šešėlių teatras, rogučių kalnas… Kiekvieną atrakina durelės.</span>
+                <span class="idea__src idea__src--night">Advento kalendorius</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Quick-read content for the preview sheet (also readable without JavaScript via each card's link) -->
+      <div class="peek-data" hidden>
+        <template data-peek-id="advento-kalendorius">
+          <li>24 durelės nuo gruodžio 1-osios iki Kūčių: kas vakarą šiaudinis sodas paauga viena dalimi.</li>
+          <li>Nykštukas kasnakt ką nors iškrečia, o ryte prisipažįsta. Vardą jam išrenka vaikas.</li>
+          <li>Už kiekvienų durelių – vienas darbelis be ekrano visai šeimai, už trylikos – dar ir žaidimas.</li>
+          <li>Niekur nereikia registruotis: atidarytas dureles įsimena tik jūsų įrenginys.</li>
+        </template>
+        <template data-peek-id="pyragu-diena">
+          <li>Vienas lengvas obuolių pyragas, kurį vaikas išmatuoja tuščiu jogurto indeliu.</li>
+          <li>Darbai pagal amžių: trimetis nuplauna obuolius, o šešiametis jau padalina pyragą po lygiai.</li>
+          <li>Dešimt žodžių, kuriuos verta ištarti virtuvėje, ir keturi darbeliai, kol pyragas kepa.</li>
+          <li>Saugiai: žalios tešlos neragaujame, o orkaitę atidaro suaugęs.</li>
+        </template>
+        <template data-peek-id="velines">
+          <li>Sakykite „mirė“ ir paaiškinkite, kas nutinka kūnui: „Jo kūnas nustojo veikti – jam nešalta ir neskauda.“</li>
+          <li>Atsakykite trumpai ir tik į tai, ko vaikas klausia. Klausimai kartosis – tai normalu.</li>
+          <li>Kapinės – kvietimas, ne prievolė: iš anksto papasakokite, ką vaikas pamatys, o tikrą žvakę uždekite patys.</li>
+          <li>Prisiminti galima ir namuose: albumas, piešinys, prisiminimų dėžutė ar žibintas.</li>
+        </template>
+        <template data-peek-id="moliugadienis">
+          <li>Vienas moliūgas – šešios veiklos visai dienai: plukdome, sveriame, ridename, piešiame, kapstome ir kepame.</li>
+          <li>Prie kiekvienos veiklos rasite žodžių, kuriuos verta ištarti, ir klausimą, nuo kurio prasideda pokalbis.</li>
+          <li>Vakare – moliūgų bingo ir dienos istorija prieš miegą.</li>
+          <li>Saugiai: vaikui – vaikiškas peilis, o prie vandens – visada kartu.</li>
+        </template>
+        <template data-peek-id="maziau-veiklu">
+          <li>Nebūtina daryti daug skirtingų veiklų – užtenka jau esamos dienos.</li>
+          <li>Penkios situacijos: gaminant, rengiantis, lauke, su knyga ir prieš miegą.</li>
+          <li>Kartokite tuos pačius žodžius ir kalbėkite apie tai, ką vaikas mato ir daro – čia ir dabar.</li>
+          <li>Duokite laiko atsakyti ir priimkite bet kokį atsakymą: žodį, gestą ar žvilgsnį.</li>
+        </template>
+        <template data-peek-id="kalbos-gidas">
+          <li>Slinkite per dieną: penkios situacijos nuo pusryčių iki miego.</li>
+          <li>Paspauskite gyvūną ir prie garso pridėkite žodį.</li>
+          <li>Technika „+1“: sakinys auga kartu su vaiku – be taisymo ir be spaudimo.</li>
+          <li>Palyginkite du pokalbius: su spaudimu ir be jo.</li>
+        </template>
+        <template data-peek-id="gaminant">
+          <li>Įvardykite veiksmus: „Plauname obuolį. Pjaustau. Tu maišai.“</li>
+          <li>Pasakykite ir daikto savybes: „Obuolys raudonas, kietas, saldus.“</li>
+          <li>Užduokite vieną trumpą klausimą: „Ką dedi į dubenį?“</li>
+          <li>Atsakė vienu žodžiu? Pakartokite ir praplėskite: „Taip, obuolį dedi į dubenį.“</li>
+        </template>
+        <template data-peek-id="rengiantis">
+          <li>Sakykite, ką darote ir kur: „Mauname kojinę. Užsegame striukę. Kepurė ant galvos.“</li>
+          <li>Leiskite rinktis: „Raudoną ar mėlyną kepurę?“</li>
+          <li>Žaiskite su žodžiais ant, po, į, iš: „Pirštinė į ranką, batas po suolu.“</li>
+          <li>3–4 metų vaikai paprastai jau supranta ir vartoja vietos žodžius (<a class="src-link" href="/blog/maziau-veiklu-daugiau-kalbejimosi/#saltinis-asha">ASHA</a>).</li>
+        </template>
+        <template data-peek-id="m-plauks">
+          <li>Pripildykite vonią ar didelį dubenį vandens ir paklauskite: „Kaip manai – plauks ar nuskęs?“</li>
+          <li>Spėjimas – jau pokalbis: vaikas pasako savo nuomonę ir tuoj pat ją patikrina.</li>
+          <li>Moliūgas plaukia! Paskui išbandykite obuolį, bulvę, akmenuką ar raktą.</li>
+          <li>Žodžiai: plaukia, skęsta, sunkus, lengvas, šlapias.</li>
+        </template>
+        <template data-peek-id="m-sunkesnis">
+          <li>Į vieną vaiko ranką – moliūgas, į kitą – obuolys. Kuris sunkesnis?</li>
+          <li>Pasverkite rankomis, o jei turite svarstykles – patikrinkite kartu.</li>
+          <li>Išrikiuokite daiktus nuo lengviausio iki sunkiausio.</li>
+          <li>Žodžiai: sunkesnis, lengvesnis, tiek pat, daugiau, mažiau.</li>
+        </template>
+        <template data-peek-id="m-kegliai">
+          <li>Pastatykite 3–6 tuščius butelius trikampiu, o vaikas teridena moliūgą.</li>
+          <li>Skaičiuokite garsiai: „Vienas, du, trys – nuvirto trys!“</li>
+          <li>Kalbėkite apie judesį: moliūgas rieda, buteliai krenta, vienas liko stovėti.</li>
+          <li>Paskui apsikeiskite – eilė irgi yra pokalbis.</li>
+        </template>
+        <template data-peek-id="m-veidas">
+          <li>Veidą nupieškite dažais ar flomasteriais – išpjauti nereikia.</li>
+          <li>Paklauskite: „Koks jis – linksmas ar liūdnas? O gal nustebęs?“</li>
+          <li>Moliūgo veidas – saugus būdas pakalbėti ir apie paties vaiko jausmus.</li>
+        </template>
+        <template data-peek-id="m-seklos">
+          <li>Suaugęs atpjauna moliūgo viršų, o vaikas kapsto sėklas rankomis ar šaukštu.</li>
+          <li>Slidu, lipnu, keista – daug naujų žodžių apie tai, kokie daiktai, kai juos palieti.</li>
+          <li>Sėklas suskaičiuokite, surūšiuokite pagal dydį ar sudėliokite iš jų gėlę.</li>
+          <li>Likusias sėklas paskrudinkite. Vaikams iki 5 metų duokite tik maltų.</li>
+        </template>
+        <template data-peek-id="lauke">
+          <li>Kalbėkite apie tai, ką abu matote ir girdite: „Šuo bėga. Lapai krenta. Autobusas važiuoja.“</li>
+          <li>Sustokite pasiklausyti: „Ką girdi? Paukštis čiulba.“</li>
+          <li>Vaikas parodė pirštu ar pasakė vieną žodį? Sureaguokite ir pridėkite dar vieną: „Taip, didelis šuo bėga.“</li>
+        </template>
+        <template data-peek-id="eile">
+          <li>Pokalbis paeiliui moko klausytis, atsakyti ir pačiam pradėti bendrauti.</li>
+          <li>Žaiskite parduotuvę ar arbatėlę: pasakykite savo eilę ir palaukite vaiko.</li>
+          <li>Daugiau komentuokite nei klausinėkite: „Čia kriaušė. Kriaušė geltona.“</li>
+          <li>Sekite vaiko susidomėjimą ir džiaukitės kiekvienu bandymu bendrauti.</li>
+        </template>
+        <template data-peek-id="m-blynai">
+          <li>Moliūgų blyneliai – darbas dviem: vaikas trina, pila ir maišo, o jūs kepate.</li>
+          <li>Gaminant žodžiai ateina patys: triname, pilame, maišome, karšta, kvepia.</li>
+          <li>Vaikas iš saugaus atstumo sako, kada apversti blynelį: „Jau!“</li>
+          <li>Visą receptą su vaiko ir jūsų darbais rasite straipsnyje.</li>
+        </template>
+        <template data-peek-id="knyga">
+          <li>Žiūrėkite į paveikslėlius ir kalbėkite trumpais sakiniais: „Meškiukas ieško draugo.“</li>
+          <li>Klauskite: „Kas čia? Ką jis daro? Kas nutiks toliau?“</li>
+          <li>Priimkite bet kokį vaiko atsakymą – žodį, garsą ar gestą – ir tęskite mintį kartu.</li>
+        </template>
+        <template data-peek-id="kartojimas">
+          <li>Kartojami žodžiai padeda vaikui geriau suprasti jų reikšmę ir vėliau juos pavartoti.</li>
+          <li>Pažįstamoje istorijoje vaikas drąsiau įsiterpia: užbaigia sakinį ar pasako, kas bus toliau.</li>
+          <li>Leiskite vaikui „paskaityti“ jums – papasakoti istoriją pagal paveikslėlius.</li>
+        </template>
+        <template data-peek-id="miegas">
+          <li>Prisiminkite dieną nuo pradžios iki pabaigos: „Ryte valgėme pusryčius. Po to ėjome į darželį. Vakare grįžome namo.“</li>
+          <li>Užduokite vieną paprastą klausimą: „Ką matei lauke?“</li>
+          <li>Sunku atsakyti? Padėkite pasirinkti: „Matei šunį ar autobusą?“</li>
+        </template>
+        <template data-peek-id="m-istorija">
+          <li>Vakare prisiminkite dieną nuo pradžios iki pabaigos.</li>
+          <li>Pradėkite patys ir palikite vaikui progą pratęsti: „Pirma moliūgą plukdėme… O kas buvo paskui?“</li>
+          <li>Paklauskite: „Kas buvo pirma? O paskui? Kas labiausiai patiko?“</li>
+        </template>
+        <template data-peek-id="garsai">
+          <li>Mėgdžiokite garsus kartu: „Mūū!“, „Au au!“, „Brrr!“.</li>
+          <li>Garsai padeda vaikui klausytis skirtumų, lavina tartį ir drąsina kalbėti.</li>
+          <li>Prie garso pridėkite žodį: „Mūū! Karvė mūkia.“</li>
+          <li>Linksmi žodeliai ir gyvūnų balsai palaiko vaiko dėmesį – kalbėjimas tampa žaidimu.</li>
+        </template>
+        <template data-peek-id="plius">
+          <li>Kai vaikas parodo pirštu ar pasako vieną žodį, sureaguokite ir pridėkite dar vieną.</li>
+          <li>„Šuo!“ – „Taip, didelis šuo.“ – „Didelis šuo bėga.“</li>
+          <li>Sakinys auga kartu su vaiku – be taisymo ir be spaudimo.</li>
+          <li>Gide išbandykite patys: lauke, virtuvėje ir su knyga.</li>
+        </template>
+        <template data-peek-id="spaudimas">
+          <li>Vaikas rodo į puodelį? Įvardykite jo norą: „Nori vandens? Vanduo.“</li>
+          <li>Trumpam palaukite.</li>
+          <li>Atsakė žvilgsniu, gestu, garsu ar žodžiu – sureaguokite.</li>
+          <li>Nereikalaukite pakartoti: jūsų ramiai pasakytas žodis jau yra geras pavyzdys kitam kartui.</li>
+        </template>
+        <template data-peek-id="priminimai">
+          <li>Kalbėkite lėtai ir aiškiai.</li>
+          <li>Palaukite vaiko atsakymo bent kelias sekundes.</li>
+          <li>Priimkite gestą, žvilgsnį ar garsą kaip atsakymą.</li>
+          <li>Nereikalaukite pakartoti – verčiau duokite gerą pavyzdį.</li>
+        </template>
+        <template data-peek-id="v-kapines">
+          <li>Iš anksto papasakokite: „Ten bus daug žmonių ir žvakučių.“</li>
+          <li>Paklauskite, ar vaikas nori kartu, ir pažadėkite: „Kai pavargsi, pasakyk – išeisime.“</li>
+          <li>Tikrą žvakę uždega suaugęs, o vaikui duokite elektrinę žvakutę.</li>
+          <li>Lapkritį sutemsta anksti – pasiimkite atšvaitą ir žibintuvėlį.</li>
+        </template>
+        <template data-peek-id="v-albumas">
+          <li>Susėskite su senu albumu ar nuotraukomis telefone – puslapius tegul verčia vaikas.</li>
+          <li>Trumpai papasakokite, kas čia ir ką tas žmogus mėgo: „Ji labai mėgo dainuoti.“</li>
+          <li>Ieškokite panašumų: „Pažiūrėk – čia ji tokio amžiaus kaip tu!“</li>
+          <li>Sustokite, kol vaikui dar įdomu.</li>
+        </template>
+        <template data-peek-id="v-zvakute">
+          <li>Uždekite žvakutę ir pradėkite sakinį patys: „Prisimenu, kaip mes…“</li>
+          <li>Vaikas pratęs – užtenka ir vieno žodžio.</li>
+          <li>Nenori kalbėti? Tiesiog kartu pažiūrėkite į liepsnelę.</li>
+          <li>Tikros žvakės nepalikite be priežiūros nė trumpam.</li>
+        </template>
+        <template data-peek-id="p-darbai">
+          <li>3 metų vaikas nuplauna obuolius, išverčia jogurtą, suberia cukrų ir maišo tešlą.</li>
+          <li>4 metų – įmuša kiaušinį į atskirą puodelį, matuoja indeliu ir ištepa formą aliejumi.</li>
+          <li>5–6 metų – sijoja miltus, plaka kiaušinius, dėlioja skilteles ratu ir padalina ataušusį pyragą.</li>
+          <li>Orkaitė, karšta forma, aštrūs peiliai ir elektrinis mikseris – visada suaugusiojo darbai.</li>
+        </template>
+        <template data-peek-id="p-receptas">
+          <li>Jogurtą išverskite į dubenį – tuščias indelis taps matavimo puodeliu.</li>
+          <li>Vaikas matuoja, nubraukia viršų ir skaičiuoja garsiai: „Vienas, du, trys!“</li>
+          <li>Obuolių skilteles sudėliokite ratu, kaip saulės spindulius, ir pabarstykite cinamonu.</li>
+          <li>Straipsnyje tą patį pyragą galite iškepti ir ekrane.</li>
+        </template>
+        <template data-peek-id="p-kolkepa">
+          <li>Padalinkite 40 minučių kaip pyragą: kas dešimt minučių – vis kitas darbelis.</li>
+          <li>Pirma kartu sutvarkykite stalą, paskui spėkite užsimerkę: cinamonas, citrinos žievelė ar obuolys?</li>
+          <li>Įjunkite orkaitės lemputę ir pro langelį iš saugaus atstumo stebėkite, kaip tešla kyla ir ruduoja.</li>
+          <li>Paskutinės dešimt minučių – kortelė tam, kam atiduosite pirmą gabaliuką.</li>
+        </template>
+        <template data-peek-id="p-dalinames">
+          <li>Paklauskite: „Kiek mūsų prie stalo? Kaip padalinti, kad visiems tektų po lygiai?“</li>
+          <li>Dviem – per pusę, keturiems – dar kartą per pusę: štai ir ketvirčiai.</li>
+          <li>Pirmas gabaliukas – kitam: močiutei, kaimynui ar auklėtojai.</li>
+          <li>Straipsnyje pasirinkite, kiek draugų, ir supjaustykite pyragą ekrane.</li>
+        </template>
+        <template data-peek-id="p-zodziai">
+          <li>Kepdami garsiai sakykite, ką darote: „Sijojame miltus. Įmušame kiaušinį. Maišome.“</li>
+          <li>Dešimt žodžių: sijoti, berti, įmušti, plakti, pilti, maišyti, dėlioti, barstyti, kepti, ataušinti.</li>
+          <li>Prie kiekvieno žodžio – klausimas, pavyzdžiui: „Kas liko sietelyje?“ ar „Kodėl negalima pjauti iš karto?“</li>
+        </template>
+        <template data-peek-id="a-dureles">
+          <li>Kiekvieną gruodžio vakarą atsirakina vienos naujos durelės – iki Kūčių jų bus 24.</li>
+          <li>Nykštukas pririša prie sodo naują dalį: rombą, paukštelį ar varpelį. Pasukite sodą ir suraskite, kur ji kabo.</li>
+          <li>Praleidote vakarą? Durelės niekur nedings – atidarysite rytoj.</li>
+          <li>Norite daugiau stebuklo? Nykštuko išdaigą pakartokite namuose, kol vaikai miega.</li>
+        </template>
+        <template data-peek-id="a-zaidimai">
+          <li>Kiekvieną žaidimą nykštukas paslepia už durelių. Atidarėte – žaidimas lieka lentynoje ir laukia, kada sugrįšite.</li>
+          <li>Snaigių karpykla, šešėlių teatras, pirštinių poros, šiaudų vėrimas, kūčiukų gaudynės, pėdsakai sniege, rogučių kalnas ir varpelių melodija.</li>
+          <li>Penki žaidimai turi ir antrą, sunkesnį lygį – jis laukia už vėlesnių durelių.</li>
+          <li>Pažaidę padėkite telefoną: už tų pačių durelių laukia ir užduotis be ekrano.</li>
+        </template>
+        <template data-peek-id="a-be-ekrano">
+          <li>Ekrane – tik penkios minutės: atidarote dureles, pažiūrite, kaip paaugo sodas, ir padedate telefoną.</li>
+          <li>Už kiekvienų durelių – užduotis visai šeimai: ką iškirpti, ką paslėpti, ko paklausti prie stalo.</li>
+          <li>Užgesinkite šviesą ir žibintuvėliu parodykite ant sienos paukštį iš delnų. Paskui – šunį ir zuikį.</li>
+          <li>Vieną vakarą vakarieniaukite prie žvakės, be lempų: kol ji dega, kiekvienas papasakoja, kas šiemet buvo geriausia. Žvakę uždega suaugęs ir nepalieka jos be priežiūros.</li>
+        </template>
+        <template data-peek-id="a-sodas">
+          <li>Sodas – iš šiaudelių suvertas erdvinis papuošalas. Menkiausias oro dvelksmas – ir jis ima suktis.</li>
+          <li>Lietuvoje sodą nuo seno kabina virš kūdikio lopšio, vestuvių ar šeimos stalo – kad namuose būtų darna.</li>
+          <li>2023 metais sodų rišimo tradiciją <a class="src-link" href="/blog/advento-kalendorius/#saltinis-unesco">UNESCO</a> įrašė į žmonijos nematerialaus kultūros paveldo sąrašą.</li>
+          <li>Pabandykite patys: suverkite ant siūlo keturis makaronų vamzdelius ir suriškite galus – išeis rombas.</li>
+        </template>
+        <template data-peek-id="m-bingo">
+          <li>Šešios Moliūgadienio veiklos – viena bingo kortelė.</li>
+          <li>Pažymėkite, ką jau išbandėte: kiek langelių surinksite iki vakaro?</li>
+          <li>Kortelę galite atsispausdinti ir prisegti ant šaldytuvo.</li>
+        </template>
+      </div>
+    </section>
+
+    <section class="cta b-cta" id="cta" data-tone="base">
+      <div class="cta__inner b-cta__inner" data-reveal="scale">
+        <div class="cta__bg">
+          <div class="cta__orb cta__orb--1"></div>
+          <div class="cta__orb cta__orb--2"></div>
+        </div>
+        <img class="b-cta__stk b-cta__stk--boat" src="/blog/assets/stickers/sailboat.webp" width="422" height="451" alt="" loading="lazy" decoding="async" />
+        <img class="b-cta__stk b-cta__stk--sun" src="/blog/assets/stickers/sun.webp" width="480" height="475" alt="" loading="lazy" decoding="async" />
+        <div class="cta__content">
+          <h2 class="cta__title">Daugiau idėjų kiekvienai dienai</h2>
+          <p class="cta__subtitle">Laviju programėlėje kasdien rasite po veiklą su vaiku, savaitės planą ir straipsnius. Tėvams ji nemokama – tinka ir be darželio.</p>
+          <div class="b-cta__actions">
+            <a href="https://play.google.com/store/apps/details?id=com.laviju.app" class="store-badge b-cta__store magnetic" data-store="google-play" target="_blank" rel="noopener noreferrer" aria-label="Atsisiųsti Laviju iš Google Play">
+              <svg class="store-badge__icon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#34A853" d="M3.2 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l8.6-9.4-8.6-9.4z"/>
+                <path fill="#FBBC04" d="m14.5 9.1-2.7 2.9 2.7 2.9 3.6-2c1.2-.7 1.2-1.1 0-1.8l-3.6-2z"/>
+                <path fill="#4285F4" d="M3.2 2.6 14.5 9.1 11.8 12 3.2 2.6z"/>
+                <path fill="#EA4335" d="m3.2 21.4 8.6-9.4 2.7 2.9L3.2 21.4z"/>
+              </svg>
+              <span>
+                <small>Atsisiųsti dabar</small>
+                Google Play
+              </span>
+            </a>
+            <a href="https://apps.apple.com/lt/app/laviju/id6840569679" class="store-badge b-cta__store magnetic" data-store="app-store" target="_blank" rel="noopener noreferrer" aria-label="Atsisiųsti Laviju iš App Store">
+              <svg class="store-badge__icon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M16.4 12.6c0-2.7 2.2-4 2.3-4.1-1.3-1.9-3.2-2.1-3.9-2.2-1.7-.2-3.2 1-4.1 1-.8 0-2.1-1-3.5-.9-1.8 0-3.4 1-4.3 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.3 2.5 1.3-.1 1.8-.8 3.4-.8s2.1.8 3.5.8c1.4 0 2.4-1.2 3.2-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.6-1-2.6-3.7zM13.7 4.6c.7-.9 1.2-2.1 1.1-3.3-1.1 0-2.4.7-3.1 1.6-.7.8-1.3 2-1.1 3.2 1.2.1 2.4-.6 3.1-1.5z"/>
+              </svg>
+              <span>
+                <small>Atsisiųsti dabar</small>
+                App Store
+              </span>
+            </a>
+            <a href="mailto:info@laviju.lt?subject=Laviju%20demonstracija" class="btn btn--white magnetic">
+              <span>Darželiams: demonstracija</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick-read sheet -->
+  <dialog class="peek" id="peek" aria-labelledby="peek-title">
+    <div class="peek__sheet" data-peek-sheet>
+      <span class="peek__grab" aria-hidden="true"></span>
+      <button class="peek__close" type="button" data-peek-close aria-label="Uždaryti">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="peek__art" data-peek-art aria-hidden="true"></div>
+      <div class="peek__body">
+        <p class="meta" data-peek-meta></p>
+        <h2 class="peek__title" id="peek-title" data-peek-title></h2>
+        <ol class="peek__points" data-peek-points></ol>
+        <div class="peek__actions">
+          <a class="btn btn--primary" href="#" data-peek-link>
+            <span>Plačiau straipsnyje</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <button class="btn btn--ghost" type="button" data-peek-close>Grįžti</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="/" class="footer__logo" aria-label="Laviju pradinis puslapis">
+            <img class="footer__logo-icon" src="/logo.svg" alt="" aria-hidden="true" />
+            <span>Laviju</span>
+          </a>
+          <p class="footer__tagline">Ugdymo kompanionas jūsų šeimai</p>
+        </div>
+        <div class="footer__links">
+          <div class="footer__col">
+            <h4 class="footer__col-title">Navigacija</h4>
+            <a href="/#features" class="footer__link">Funkcijos</a>
+            <a href="/#principles" class="footer__link">Principai</a>
+            <a href="/#how-it-works" class="footer__link">Kaip veikia</a>
+            <a href="/#domains" class="footer__link">Ugdymosi sritys</a>
+            <a href="/blog/" class="footer__link">Tinklaraštis</a>
+            <a href="/docs" class="footer__link">Dokumentacija</a>
+          </div>
+          <div class="footer__col">
+            <h4 class="footer__col-title">Kontaktai</h4>
+            <a href="mailto:info@laviju.lt" class="footer__link">info@laviju.lt</a>
+            <a href="mailto:kotryna@laviju.lt" class="footer__link">kotryna@laviju.lt</a>
+            <a href="mailto:rokas@laviju.lt" class="footer__link">rokas@laviju.lt</a>
+          </div>
+          <div class="footer__col">
+            <h4 class="footer__col-title">Teisinė informacija</h4>
+            <a href="/privacy/" class="footer__link">Privatumo politika</a>
+            <a href="/terms/" class="footer__link">Naudojimo sąlygos</a>
+            <a href="/data-rights/" class="footer__link">Duomenų teisės</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright footer__company">
+          <span>&copy; 2026 MB „Koro“</span>
+          <span>juridinio asmens kodas 307918633</span>
+          <span>Ūtos g. 86, Šeškų k., LT-38418 Panevėžio r.</span>
+          <span><a href="mailto:info@laviju.lt">info@laviju.lt</a></span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=20261205-1"></script>
+  <script src="/blog/blog.js?v=20261224-2"></script>
+  <script src="/insights.js?v=20261225-1"></script>
+</body>
+</html>

@@ -5084,6 +5084,27 @@ a:hover .art__stk:nth-of-type(even) { translate: 0 -3px; scale: 1.06; }
     height: 180px;
   }
 
+  /* A long quick read scrolls under its two buttons, which always show */
+  .peek__body {
+    padding-bottom: 0;
+  }
+
+  .peek__actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    flex-wrap: nowrap;
+    margin: 0 -22px;
+    padding: 12px 22px calc(16px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    box-shadow: 0 -14px 18px -14px rgba(30, 42, 58, 0.22);
+  }
+
+  .peek__actions .btn--primary {
+    flex: 1;
+    justify-content: center;
+  }
+
   .b-cta__inner {
     border-radius: 32px;
   }
@@ -7585,6 +7606,11 @@ html.in-app .blog main {
   margin-top: calc(48px - var(--nav-h));
 }
 
+/* /blog/idejos/ has no hero, so its section keeps the room for the menu itself */
+.blog--ideas .b-section.ideas {
+  padding-top: calc(var(--nav-h) + clamp(28px, 5vw, 64px));
+}
+
 /* What stays on screen while reading sits where the menu was, below the buttons while they show */
 html.in-app .toc {
   top: calc(24px + var(--app-bar));
@@ -7608,5 +7634,52 @@ html.in-app .day.is-pinned .day__sticky {
 
   html.in-app .why__stage-wrap {
     top: calc(-6px + var(--app-bar));
+  }
+}
+
+/* =============================================
+   PRINT: the whole text at once (nothing waits to be scrolled to), without the
+   menu, the moving pictures and the closing card
+   ============================================= */
+@media print {
+  .js [data-reveal],
+  .js .b-line__inner,
+  .js .b-hero__lede,
+  .js .b-hero__actions {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .nav,
+  .mobile-menu,
+  .toc,
+  .chapter-rail,
+  .tone-canvas,
+  .cta,
+  .footer,
+  .stk,
+  audio,
+  video {
+    display: none !important;
+  }
+
+  .b-section {
+    padding-block: 12mm 0 !important;
+  }
+
+  h2,
+  h3,
+  figure,
+  li {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
   }
 }

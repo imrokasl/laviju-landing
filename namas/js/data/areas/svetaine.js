@@ -328,6 +328,7 @@ export default {
             ],
             ask: 'Kur ant eglutės kabinsi savo žaisliuką?',
             needs: ['Miltai ir druska', 'Formelės', 'Dažai', 'Virvelė'],
+            note: 'Druskos tešla – ne maistas: joje labai daug druskos, todėl žiūrėkite, kad vaikas jos nevalgytų.',
           },
         ],
       },

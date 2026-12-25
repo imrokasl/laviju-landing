@@ -381,12 +381,13 @@ export default {
             minutes: 15,
             why: 'Pavasarį paukščiai ieško, iš ko susukti lizdą, o vaikas gali jiems padėti ir stebėti, kas atskrenda pasiimti.',
             steps: [
-              'Paieškokite dėžėse vilnos siūlų galiukų, žiemą iššukuotų šuns plaukų ir sausos žolės.',
+              'Prisirinkite sausos žolės, samanų ir plonų šakelių.',
               'Vaikas sukiša viską į tinklinį maišelį ar seną lesyklėlę.',
               'Pakabinkite ją ant šakos ir stebėkite, kurie paukščiai atskrenda pasiimti medžiagų.',
             ],
             ask: 'Kuris paukštis pasiėmė daugiausia?',
-            needs: ['Vilnos galiukai', 'Sausa žolė', 'Tinklinis maišelis'],
+            needs: ['Sausa žolė ir samanos', 'Plonos šakelės', 'Tinklinis maišelis'],
+            note: 'Siūlų ir šuns plaukų nedėkite: siūluose paukščiai įsipainioja, o plaukuose lieka vaistų nuo blusų.',
           },
         ],
         vasara: [

@@ -2156,3 +2156,13 @@ html.in-app .p-dock {
     animation: none;
   }
 }
+
+/* On paper nothing is scrolled to: the facts and the jobs are simply there */
+@media print {
+  .js .p-facts__rows li,
+  .js .p-age .p-jobs li {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

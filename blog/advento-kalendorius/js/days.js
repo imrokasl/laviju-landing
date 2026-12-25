@@ -28,7 +28,7 @@ export const DAYS = [
   },
   {
     prank: '{vardas} pabėrė trupinių ant palangės. Ne sau – zylėms. Bet pusę suvalgė pats.',
-    task: 'Pakabinkite lesyklėlę arba paberkite saulėgrąžų už lango. Kas atskris pirmas: zylė ar žvirblis?',
+    task: 'Pakabinkite lesyklėlę arba suaugęs tegul paberia nesūdytų saulėgrąžų ant išorinės palangės ir uždaro langą. Kas atskris pirmas: zylė ar žvirblis?',
     thing: 'Lesyklėlė',
   },
   {
@@ -39,7 +39,7 @@ export const DAYS = [
   },
   {
     prank: '{vardas} bandė suskaičiuoti visus šviečiančius miesto langus. Užmigo ties septyniasdešimt trečiu.',
-    task: 'Sutemus išeikite į lauką ir suskaičiuokite šviečiančius langus. Kuris šviečia šilčiausiai?',
+    task: 'Sutemus prisisekite atšvaitus, išeikite į lauką ir suskaičiuokite šviečiančius langus. Kuris šviečia šilčiausiai?',
     thing: 'Namukas',
   },
   {
@@ -78,7 +78,7 @@ export const DAYS = [
   },
   {
     prank: '{vardas} leidosi nuo pagalvių kalno keptuvėje. Keptuvė sveika. Vazonas – beveik.',
-    task: 'Yra sniego? Rogutės! Nėra? Susikraukite pagalvių kalną ir surenkite čiuožimo ant kilimo varžybas.',
+    task: 'Yra sniego? Rogutės! Rinkitės nestatų kalniuką be medžių ir toliau nuo kelio. Nėra sniego? Susikraukite pagalvių kalną ir surenkite čiuožimo ant kilimo varžybas.',
     thing: 'Rogutės',
     game: ['rogutes', 1],
   },
@@ -105,8 +105,8 @@ export const DAYS = [
     game: ['snaiges', 2],
   },
   {
-    prank: '{vardas} vėrė spragėsių girliandą: vieną ant siūlo, du į burną. Girlianda išėjo trumpa.',
-    task: 'Suverkite girliandą iš spragėsių, džiovintų obuolių ar popierinių žiedų. Vienas veria, kitas skaičiuoja.',
+    prank: '{vardas} vėrė popierinių žiedų girliandą: vieną ant siūlo, du ant kepurės. Girlianda išėjo trumpa.',
+    task: 'Suverkite girliandą iš džiovintų obuolių, popierinių žiedų ar spragėsių. Adatą valdo suaugęs, vaikas skaičiuoja. Spragėsių vaikams iki 5 metų valgyti neduokite.',
     thing: 'Girlianda',
   },
   {
@@ -117,7 +117,7 @@ export const DAYS = [
   },
   {
     prank: 'Dabar pačios trumpiausios metų dienos. {vardas} vieną jų pramiegojo visą ir sako, kad taip nesąžininga.',
-    task: 'Šįvakar vakarieniaukite prie žvakės, be lempų. Kol ji dega, kiekvienas papasakoja, kas šiemet buvo geriausia.',
+    task: 'Šįvakar vakarieniaukite prie žvakės, be lempų. Žvakę uždega suaugęs ir nepalieka jos be priežiūros. Kol ji dega, kiekvienas papasakoja, kas šiemet buvo geriausia.',
     thing: 'Žvakė',
   },
   {
